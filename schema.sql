@@ -3,7 +3,7 @@ CREATE TABLE `User` (
     user_id INT PRIMARY KEY AUTO_INCREMENT,
     username VARCHAR(25) NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+);
 
 CREATE TABLE Restaurant (
     restaurant_id INT PRIMARY KEY AUTO_INCREMENT,
@@ -21,12 +21,12 @@ CREATE TABLE Restaurant (
     CONSTRAINT chk_restaurant_longitude CHECK (longitude BETWEEN -180 AND 180),
     -- Proposed convention: 1 = $, 2 = $$, 3 = $$$, 4 = $$$$.
     CONSTRAINT chk_restaurant_price CHECK (price_range BETWEEN 1 AND 4)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+);
 
 CREATE TABLE Cuisine (
     cuisine_id INT PRIMARY KEY AUTO_INCREMENT,
     cuisine_name VARCHAR(100) NOT NULL UNIQUE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+);
 
 -- At most one submitting user per restaurant.
 -- Imported restaurants have no row in this table.
@@ -38,7 +38,7 @@ CREATE TABLE adds_restaurant (
         REFERENCES Restaurant (restaurant_id) ON DELETE CASCADE,
     CONSTRAINT fk_added_user FOREIGN KEY (user_id)
         REFERENCES `User` (user_id) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+);
 
 CREATE TABLE Restaurant_Hours (
     restaurant_id INT NOT NULL,
@@ -54,7 +54,7 @@ CREATE TABLE Restaurant_Hours (
     CONSTRAINT chk_hours_close CHECK (close_time >= '00:00:00' AND close_time < '24:00:00')
     -- Closed days have no row. An earlier close time means next-day closing.
     -- Team must decide how to represent 24-hour opening versus equal times.
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+);
 
 CREATE TABLE Serves (
     restaurant_id INT NOT NULL,
@@ -65,7 +65,7 @@ CREATE TABLE Serves (
     -- Prevent deleting a cuisine while restaurants still reference it.
     CONSTRAINT fk_serves_cuisine FOREIGN KEY (cuisine_id)
         REFERENCES Cuisine (cuisine_id) ON DELETE RESTRICT
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+);
 
 CREATE TABLE Review (
     review_id INT PRIMARY KEY AUTO_INCREMENT,
@@ -80,7 +80,7 @@ CREATE TABLE Review (
         REFERENCES `User` (user_id) ON DELETE CASCADE,
     CONSTRAINT fk_review_restaurant FOREIGN KEY (restaurant_id)
         REFERENCES Restaurant (restaurant_id) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+);
 
 CREATE TABLE Restaurant_Photo (
     photo_id INT PRIMARY KEY AUTO_INCREMENT,
@@ -93,7 +93,7 @@ CREATE TABLE Restaurant_Photo (
         REFERENCES `User` (user_id) ON DELETE CASCADE,
     CONSTRAINT fk_restaurant_photo_restaurant FOREIGN KEY (restaurant_id)
         REFERENCES Restaurant (restaurant_id) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+);
 
 CREATE TABLE Meal (
     restaurant_id INT NOT NULL,
@@ -102,7 +102,7 @@ CREATE TABLE Meal (
     PRIMARY KEY (restaurant_id, meal_name),
     CONSTRAINT fk_meal_restaurant FOREIGN KEY (restaurant_id)
         REFERENCES Restaurant (restaurant_id) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+);
 
 CREATE TABLE Favorites_Restaurant (
     user_id INT NOT NULL,
@@ -112,7 +112,7 @@ CREATE TABLE Favorites_Restaurant (
         REFERENCES `User` (user_id) ON DELETE CASCADE,
     CONSTRAINT fk_favorite_restaurant_restaurant FOREIGN KEY (restaurant_id)
         REFERENCES Restaurant (restaurant_id) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+);
 
 CREATE TABLE Review_Photo (
     review_id INT NOT NULL,
@@ -122,7 +122,7 @@ CREATE TABLE Review_Photo (
     PRIMARY KEY (review_id, review_photo_url),
     CONSTRAINT fk_review_photo_review FOREIGN KEY (review_id)
         REFERENCES Review (review_id) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+);
 
 CREATE TABLE Favorites_Meal (
     user_id INT NOT NULL,
@@ -134,7 +134,7 @@ CREATE TABLE Favorites_Meal (
     CONSTRAINT fk_favorite_meal_meal FOREIGN KEY (restaurant_id, meal_name)
         REFERENCES Meal (restaurant_id, meal_name)
         ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+);
 
 
 -- Implementation notes:
