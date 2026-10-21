@@ -1,0 +1,2 @@
+-- Need to further clean/collect data
+-- and then write it into db using sql
