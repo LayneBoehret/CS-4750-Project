@@ -1,0 +1,5252 @@
+{
+  "type": "FeatureCollection",
+  "generator": "overpass-turbo",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "timestamp": "2026-10-21T20:15:41Z",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "relation/14391614",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1210",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Avon Street",
+        "amenity": "restaurant",
+        "building": "retail",
+        "name": "Brown's",
+        "type": "multipolygon",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4819315,
+          38.0200666
+        ]
+      },
+      "id": "relation/14391614"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/254093108",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "420",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "building": "commercial",
+        "check_date": "2026-05-18",
+        "cuisine": "steak_house",
+        "name": "Black Cow Chophouse",
+        "opening_hours": "We-Su 16:30-21:15",
+        "phone": "+1-434-270-0333",
+        "website": "https://www.blackcowchophouse.com",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4875421,
+          38.030651
+        ]
+      },
+      "id": "way/254093108"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/254093109",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "333",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "building": "commercial",
+        "check_date": "2026-05-18",
+        "cuisine": "american",
+        "name": "Tavern & Grocery",
+        "opening_hours": "We-Th 17:00-21:00; Fr-Sa 17:00-22:00; Sa-Su 10:00-14:00",
+        "phone": "+1-434-293-7403",
+        "website": "https://www.tavernandgrocery.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4863662,
+          38.0307617
+        ]
+      },
+      "id": "way/254093109"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/263739573",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1185",
+        "addr:postcode": "22901",
+        "addr:state": "VA",
+        "addr:street": "Seminole Trail",
+        "amenity": "restaurant",
+        "building": "yes",
+        "cuisine": "chinese;sushi",
+        "name": "Hibachi Grill Supreme Buffet",
+        "phone": "+1-434-973-8889",
+        "website": "https://hibachigrill29.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4851878,
+          38.0683317
+        ]
+      },
+      "id": "way/263739573"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/291629338",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "108",
+        "addr:postcode": "22911",
+        "addr:state": "VA",
+        "addr:street": "Town and Country Lane",
+        "amenity": "restaurant",
+        "building": "yes",
+        "cuisine": "mexican",
+        "description": "Founded in 1988, Guadalajara is a beloved Mexican restaurant in Charlottesville, VA, that proudly serves the greater surrounding area. We specialize in authentic Mexican cuisine, offering flavorful tacos, nachos, enchiladas, sizzling fajitas & much more.",
+        "email": "guad8390@gmail.com",
+        "mobile": "+1 434-960-4468",
+        "name": "Guadalajara",
+        "opening_hours": "Mo-Fr 11:00-22:00; Sa 11:30-22:00; Su 11:30-21:00",
+        "payment:american_express": "yes",
+        "payment:apple_pay": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "payment:discover_card": "yes",
+        "payment:mastercard": "yes",
+        "payment:samsung_pay": "yes",
+        "payment:visa": "yes",
+        "phone": "+1 434-293-3538",
+        "source": "esri_USDOT_Virginia",
+        "website": "https://www.guadalajaramexicanva.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4494375,
+          38.0338684
+        ]
+      },
+      "id": "way/291629338"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/324126440",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "515",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "Water Street East",
+        "amenity": "restaurant",
+        "bar": "yes",
+        "building": "commercial",
+        "building:levels": "2",
+        "check_date": "2026-05-18",
+        "cocktails": "yes",
+        "cuisine": "american",
+        "delivery": "no",
+        "name": "C&O Restaurant",
+        "opening_hours": "17:00-22:00,22:30-01:00",
+        "outdoor_seating": "no",
+        "phone": "+1 434 971 7044",
+        "smoking": "no",
+        "website": "https://www.candorestaurant.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4781685,
+          38.0290313
+        ]
+      },
+      "id": "way/324126440"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/324623530",
+        "addr:housenumber": "1429",
+        "addr:street": "Hazel Street",
+        "amenity": "restaurant",
+        "building": "yes",
+        "check_date": "2026-06-12",
+        "cuisine": "burger",
+        "indoor_seating": "yes",
+        "name": "Riverside Lunch",
+        "opening_hours": "Mo-Fr 09:00-21:00; Sa 11:00-21:00; Su 11:00-20:30",
+        "outdoor_seating": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "phone": "+1-434-971-3546",
+        "smoking": "no",
+        "source:opening_hours": "entrance",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4626088,
+          38.0332463
+        ]
+      },
+      "id": "way/324623530"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/324623543",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1404",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "East High Street",
+        "amenity": "restaurant",
+        "building": "yes",
+        "contact:facebook": "https://www.facebook.com/p/Jak-N-Jil-100049818762819/",
+        "cuisine": "burger",
+        "name": "Jak 'n' Jil",
+        "opening_hours": "Mo-Sa 11:00-19:00; Su off",
+        "phone": "+1-434-293-7213",
+        "smoking": "no",
+        "source": "esri_USDOT_Virgina",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4629977,
+          38.0324634
+        ]
+      },
+      "id": "way/324623543"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/332914587",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "805",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "East Market Street",
+        "amenity": "restaurant",
+        "building": "yes",
+        "cuisine": "mexican",
+        "delivery": "no",
+        "name": "Guadalajara",
+        "opening_hours": "Mo-Fr 11:00-22:00; Sa 11:30-22:00; Su 11:30-21:00",
+        "phone": "+1-434-977-2676",
+        "smoking": "no",
+        "website": "https://www.guadalajaramexicanva.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4754497,
+          38.0299505
+        ]
+      },
+      "id": "way/332914587"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/337899126",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1412",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "East High Street",
+        "amenity": "restaurant",
+        "building": "commercial",
+        "cuisine": "deli;sandwich",
+        "name": "Tubby's",
+        "opening_hours": "Mo-Fr 10:30-19:00; Sa-Su off",
+        "phone": "+1-434-293-3825",
+        "source": "esri_Virginia",
+        "website": "https://www.tubbyscville.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4641959,
+          38.0319006
+        ]
+      },
+      "id": "way/337899126"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/377360791",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "2018",
+        "addr:postcode": "22901",
+        "addr:state": "VA",
+        "addr:street": "Holiday Drive",
+        "amenity": "restaurant",
+        "building": "yes",
+        "capacity": "50",
+        "cuisine": "steak_house",
+        "delivery": "no",
+        "name": "Aberdeen Barn",
+        "opening_hours": "Mo-Su 05:00-22:00",
+        "phone": "+1-434-296-4630",
+        "smoking": "outside",
+        "website": "https://www.aberdeenbarn.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4931275,
+          38.0586854
+        ]
+      },
+      "id": "way/377360791"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/377812673",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "415",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Roosevelt Brown Boulevard",
+        "amenity": "restaurant",
+        "building": "yes",
+        "contact:facebook": "https://www.facebook.com/KornerRestaurant/",
+        "cuisine": "american",
+        "name": "Korner Restaurant",
+        "opening_hours": "Mo-Th 05:30-16:00; Fr 05:30-20:00; Sa 05:30-15:00; Su off",
+        "phone": "+1-434-977-9535",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4954628,
+          38.0290767
+        ]
+      },
+      "id": "way/377812673"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/385201875",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "205",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Monticello Road",
+        "amenity": "restaurant",
+        "building": "commercial",
+        "cuisine": "pizza",
+        "name": "Lampo",
+        "website": "https://www.lampopizza.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4768667,
+          38.0273426
+        ]
+      },
+      "id": "way/385201875"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/385964939",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "109",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "2nd Street Southeast",
+        "amenity": "restaurant",
+        "building": "yes",
+        "check_date": "2024-05-15",
+        "contact:website": "https://www.jackbrownsjoint.com/locations/charlottesville/",
+        "cuisine": "burger",
+        "internet_access": "no",
+        "name": "Jack Brown’s Beer & Burger Joint",
+        "opening_hours": "Mo-Su 00:00-02:00,11:00-24:00",
+        "payment:credit_cards": "yes",
+        "phone": "+1-434-244-0073",
+        "smoking": "no",
+        "website": "https://www.jackbrownsjoint.com/locations/charlottesville/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4810929,
+          38.0301895
+        ]
+      },
+      "id": "way/385964939"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/386115143",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "200",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "West Market Street",
+        "amenity": "restaurant",
+        "building": "yes",
+        "cuisine": "kebab",
+        "disused:amenity": "restaurant",
+        "name": "Afghan Kabob House",
+        "opening_hours": "Mo-Th 11:00-21:00; Fr-Sa 11:30-21:30; Su 11:30-20:00",
+        "phone": "+1-434-202-2545",
+        "website": "https://afghankabob-house.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4820783,
+          38.0316679
+        ]
+      },
+      "id": "way/386115143"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/391138923",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "576",
+        "addr:postcode": "22901",
+        "addr:state": "VA",
+        "addr:street": "Branchlands Boulevard",
+        "amenity": "restaurant",
+        "branch": "Wood Grill Buffet",
+        "brand": "Western Sizzlin'",
+        "brand:wikidata": "Q7988295",
+        "building": "retail",
+        "cuisine": "american;steak",
+        "name": "Western Sizzlin'",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4793547,
+          38.074571
+        ]
+      },
+      "id": "way/391138923"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/395709828",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "202",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "10th Street Northwest",
+        "amenity": "restaurant",
+        "building": "commercial",
+        "cuisine": "barbecue",
+        "name": "Red Hub Food Co.",
+        "takeaway": "only",
+        "website": "https://redhubfoodco.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4936862,
+          38.033963
+        ]
+      },
+      "id": "way/395709828"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/545349969",
+        "addr:city": "Charlottesville",
+        "addr:county": "Albemarle County",
+        "addr:housenumber": "455",
+        "addr:postcode": "22901",
+        "addr:state": "VA",
+        "addr:street": "Albemarle Square",
+        "amenity": "restaurant",
+        "brand": "Texas Roadhouse",
+        "brand:wikidata": "Q7707945",
+        "building": "yes",
+        "building:levels": "1",
+        "check_date": "2023-04-27",
+        "cuisine": "steak_house",
+        "name": "Texas Roadhouse",
+        "opening_hours": "Mo-Th 15:00-22:00; Fr-Sa 11:30-23:00; Su 11:30-22:00",
+        "phone": "+1 434-973-4700",
+        "source": "esri_Virginia",
+        "takeaway": "yes",
+        "website": "https://www.texasroadhouse.com/locations/568-charlottesvilleva",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4724462,
+          38.0830563
+        ]
+      },
+      "id": "way/545349969"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/676722006",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "400",
+        "addr:street": "Emmet Street North",
+        "amenity": "restaurant",
+        "building": "yes",
+        "check_date": "2023-04-27",
+        "cuisine": "afghan",
+        "name": "Afghan Kabob",
+        "opening_hours": "Mo-Sa 11:00-22:00; Su off",
+        "phone": "+1 434-245-0095",
+        "website": "https://www.afghankabobcville.com",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.5049473,
+          38.0437094
+        ]
+      },
+      "id": "way/676722006"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/676942056",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "2203",
+        "addr:postcode": "22903",
+        "addr:street": "Jefferson Park Avenue",
+        "amenity": "restaurant",
+        "building": "retail",
+        "building:levels": "1",
+        "cuisine": "chicken;fried_chicken",
+        "name": "Wayside Takeout And Catering",
+        "opening_hours": "Mo-Sa 09:00-21:00",
+        "outdoor_seating": "yes",
+        "phone": "+1-434-977-5000",
+        "roof:levels": "0",
+        "smoking": "no",
+        "takeaway": "yes",
+        "website": "https://www.waysidechicken.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.515291,
+          38.0253748
+        ]
+      },
+      "id": "way/676942056"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/905558300",
+        "alt_name": "Meadow Run Mill and General Store",
+        "amenity": "restaurant",
+        "building": "yes",
+        "cuisine": "american",
+        "landuse": "retail",
+        "name": "Michie Tavern",
+        "operator": "Michie Tavern",
+        "shop": "gift",
+        "tourism": "museum",
+        "website": "https://www.michietavern.com/",
+        "wikidata": "Q6837378",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4636412,
+          38.0086727
+        ]
+      },
+      "id": "way/905558300"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/914054318",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "156",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "Carlton Road",
+        "amenity": "restaurant",
+        "cuisine": "american",
+        "delivery": "no",
+        "name": "Beer Run",
+        "opening_hours": "We-Sa 08:00-23:00; Mo,Tu 08:00-22:00; Su 11:00-22:00",
+        "smoking": "no",
+        "website": "https://www.beerrun.com/",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4684073,
+          38.0246294
+        ]
+      },
+      "id": "node/914054318"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/921765514",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "2006",
+        "addr:postcode": "22901",
+        "addr:state": "VA",
+        "addr:street": "Holiday Drive",
+        "amenity": "restaurant",
+        "building": "yes",
+        "cuisine": "chinese",
+        "name": "Szechuan Restaurant",
+        "phone": "+1-434-296-9090",
+        "website": "http://www.szechuanva.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4919359,
+          38.0581178
+        ]
+      },
+      "id": "way/921765514"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1049712476",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1101",
+        "addr:postcode": "22901",
+        "addr:state": "VA",
+        "addr:street": "Seminole Trail",
+        "amenity": "restaurant",
+        "brand": "Outback Steakhouse",
+        "brand:wikidata": "Q1064893",
+        "building": "yes",
+        "check_date": "2023-04-27",
+        "cuisine": "american;steak",
+        "name": "Outback Steakhouse",
+        "opening_hours": "Mo-Th 11:00-22:00; Fr-Sa 11:00-23:00; Su 11:00-21:00",
+        "phone": "+1 434-975-4329",
+        "website": "https://locations.outback.com/virginia/charlottesville/1101-seminole-trail",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4872598,
+          38.0658639
+        ]
+      },
+      "id": "way/1049712476"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1049747736",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1551",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "East High Street",
+        "amenity": "restaurant",
+        "building": "yes",
+        "cuisine": "pizza",
+        "name": "Fabio's NY Pizza",
+        "opening_hours": "Mo-Th 11:00-21:00; Fr-Sa 11:00-22:00; Su off",
+        "phone": "+1-434-872-0070",
+        "source": "USA_NAD_Addresses",
+        "website": "https://www.fabiosnypizza.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4607117,
+          38.0342346
+        ]
+      },
+      "id": "way/1049747736"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1054215081",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "571",
+        "addr:postcode": "22901",
+        "addr:state": "VA",
+        "addr:street": "Branchlands Boulevard",
+        "amenity": "restaurant",
+        "building": "yes",
+        "check_date": "2023-03-26",
+        "cuisine": "mexican",
+        "description": "Welcome to Mexico Viejo Grill, a vibrant Mexican restaurant nestled in the heart of Charlottesville, VA, that has been serving up a delightful array of authentic dishes since 2025. Our culinary team expertly crafts traditional favorites & more.",
+        "email": "mexicoviejocharlottesville@gmail.com",
+        "mobile": "+1 701-730-5869",
+        "name": "Mexico Viejo Grill",
+        "opening_hours": "Fr-Su 11:00-23:00, Mo-Th 11:00-22:00",
+        "phone": "+1 434-964-0461",
+        "website": "https://mexicoviejogrillva.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4805523,
+          38.0731346
+        ]
+      },
+      "id": "way/1054215081"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1088921232",
+        "addr:housenumber": "1817",
+        "addr:street": "Emmet Street North",
+        "amenity": "restaurant",
+        "building": "yes",
+        "check_date": "2023-04-27",
+        "cuisine": "indian",
+        "name": "Milan Indian Cuisine",
+        "opening_hours": "11:30-14:30,17:00-21:30",
+        "phone": "+1 434-984-2828",
+        "website": "https://www.milan-indian-cuisine.com",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4933262,
+          38.0605836
+        ]
+      },
+      "id": "way/1088921232"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1118214712",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1420",
+        "addr:postcode": "22911",
+        "addr:state": "VA",
+        "addr:street": "Richmond Road",
+        "amenity": "restaurant",
+        "building": "yes",
+        "cuisine": "american",
+        "name": "Tip Top",
+        "opening_hours": "Mo-Sa 06:00-21:00; Su 07:00-15:00",
+        "phone": "+1-434-244-3424",
+        "source": "esri_USDOT_Virginia",
+        "website": "https://tiptoprestaurant.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4467641,
+          38.0326589
+        ]
+      },
+      "id": "way/1118214712"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1133334390",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "120",
+        "addr:postcode": "22901",
+        "addr:state": "VA",
+        "addr:street": "Riverbend Drive",
+        "amenity": "restaurant",
+        "building": "yes",
+        "cuisine": "chinese",
+        "name": "East Garden",
+        "opening_hours": "Mo-Su 11:00-21:30",
+        "phone": "+1-434-295-2888",
+        "website": "https://www.eastgardenva.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.455542,
+          38.0330033
+        ]
+      },
+      "id": "way/1133334390"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1230759379",
+        "addr:city": "Charlottesville",
+        "addr:county": "Albemarle County",
+        "addr:housenumber": "495",
+        "addr:postcode": "22901",
+        "addr:state": "VA",
+        "addr:street": "Premier Circle",
+        "amenity": "restaurant",
+        "brand": "Waffle House",
+        "brand:wikidata": "Q1701206",
+        "building": "yes",
+        "check_date": "2024-09-24",
+        "check_date:opening_hours": "2024-09-24",
+        "cuisine": "american",
+        "name": "Waffle House",
+        "opening_hours": "24/7",
+        "phone": "+1 434-975-5860",
+        "source": "esri_Virginia",
+        "website": "https://locations.wafflehouse.com/charlottesville-va-1325/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4810267,
+          38.0745225
+        ]
+      },
+      "id": "way/1230759379"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1292502367",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1138",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "East High Street",
+        "amenity": "restaurant",
+        "building": "yes",
+        "cuisine": "mexican",
+        "source": "esri/Virginia_building",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4668729,
+          38.0317597
+        ]
+      },
+      "id": "way/1292502367"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1307264034",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "2244",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Old Ivy Road",
+        "amenity": "restaurant",
+        "building": "yes",
+        "cuisine": "american",
+        "name": "Ivy Inn Restaurant",
+        "opening_hours": "Tu-Sa 17:00-21:00",
+        "phone": "+1-434-977-1222",
+        "website": "https://www.ivyinnrestaurant.com",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.5162999,
+          38.0459277
+        ]
+      },
+      "id": "way/1307264034"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1393864526",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1133",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Emmet Street North",
+        "amenity": "restaurant",
+        "cuisine": "mexican",
+        "name": "Brazos",
+        "opening_hours": "Mo-We 08:00-20:00; Th-Sa 08:00-21:00; Su 08:00-20:00",
+        "source": "esri_Virginia",
+        "website": "https://brazostacos.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.5005385,
+          38.0519127
+        ]
+      },
+      "id": "node/1393864526"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1523622997",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "107",
+        "addr:postcode": "22903-2605",
+        "addr:state": "VA",
+        "addr:street": "Elliewood Avenue",
+        "amenity": "restaurant",
+        "cuisine": "asian",
+        "name": "Marco and Luca",
+        "opening_hours": "Mo-Sa 10:30-15:00",
+        "phone": "+1-434-284-7963",
+        "website": "https://www.marcoandluca.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.500807,
+          38.035653
+        ]
+      },
+      "id": "node/1523622997"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1523623347",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "221",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "Carlton Road",
+        "addr:unit": "11",
+        "amenity": "restaurant",
+        "cuisine": "mexican",
+        "name": "Cactus Mexican Restuarant",
+        "opening_hours": "Mo 10:00-22:00; Tu-Th 10:00-21:00; Fr-Su 10:00-22:00",
+        "phone": "+1-434-295-4748",
+        "website": "https://cactuscvillerest.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.470253,
+          38.022956
+        ]
+      },
+      "id": "node/1523623347"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1523630738",
+        "addr:city": "Charlottesville",
+        "addr:county": "Albemarle County",
+        "addr:housenumber": "2005",
+        "addr:postcode": "22901",
+        "addr:state": "VA",
+        "addr:street": "Commonwealth Drive",
+        "amenity": "restaurant",
+        "cuisine": "thai",
+        "name": "Thai Cuisine & Noodle House",
+        "opening_hours": "Mo off; Tu-Su 11:00-14:30,16:30-21:00",
+        "source": "esri_Virginia",
+        "website": "https://thaicuisinecville.square.site/home"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4953109,
+          38.0670638
+        ]
+      },
+      "id": "node/1523630738"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2448757807",
+        "addr:housenumber": "212",
+        "addr:street": "East Main Street",
+        "amenity": "restaurant",
+        "cuisine": "burger",
+        "name": "Citizen Burger Bar",
+        "opening_hours": "Mo-Su 08:00-21:00",
+        "phone": "+1-434-979-9944",
+        "website": "http://citizenburgerbar.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4803858,
+          38.0303074
+        ]
+      },
+      "id": "node/2448757807"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2600843565",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1321",
+        "addr:postcode": "22903-2825",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "brand": "Mellow Mushroom",
+        "brand:wikidata": "Q17021360",
+        "cuisine": "pizza",
+        "name": "Mellow Mushroom",
+        "opening_hours": "Su-Th 11:00-21:30; Fr-Sa 11:00-22:00",
+        "phone": "+1-434-972-9366",
+        "website": "https://www.mellowmushroom.com/locations/va/charlottesville/1321-w-main-st/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.498614,
+          38.033648
+        ]
+      },
+      "id": "node/2600843565"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2633347575",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "909",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "cuisine": "chinese",
+        "name": "Box'd Kitchen",
+        "opening_hours": "Mo-Su 11:00-21:30",
+        "phone": "+1-434-202-2749",
+        "website": "http://boxdkitchen.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4942669,
+          38.0326154
+        ]
+      },
+      "id": "node/2633347575"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2633347585",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1327",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "bar": "yes",
+        "check_date": "2026-02-22",
+        "cuisine": "mexican;tex-mex",
+        "description": "Asado Wing & Taco Company, located in Charlottesville, VA, serves Albemarle, Fluvanna, Nelson, Louisa, and Greene Counties. Specializing in bold Tex-Mex cuisine, we feature hickory-smoked wings, jumbo tacos, creative starters, decadent desserts, and more.",
+        "email": "asadocharlottesville@gmail.com",
+        "mobile": "+1 703-981-7428",
+        "name": "Asado Wing & Taco Company",
+        "opening_hours": "Su 12:00-22:00; Mo-Fr 11:00-24:00; Sa 12:00-24:00",
+        "outdoor_seating": "yes",
+        "phone": "+1-434-234-3486",
+        "toilets": "yes",
+        "website": "https://asadocville.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4990809,
+          38.0338776
+        ]
+      },
+      "id": "node/2633347585"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2633347587",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1395",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "check_date": "2026-02-22",
+        "cuisine": "asian",
+        "name": "Got Dumplings",
+        "opening_hours": "Su-Th 11:00-22:00; Fr-Sa 11:00-23:00",
+        "phone": "+1-434-244-3040",
+        "website": "http://www.gotdumplingsandtea.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4993007,
+          38.0339888
+        ]
+      },
+      "id": "node/2633347587"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2633347588",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "102",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "14th Street Northwest",
+        "amenity": "restaurant",
+        "cuisine": "burger",
+        "name": "Boylan Heights",
+        "opening_hours": "Mo 17:00-02:00; Tu-Su 11:30-02:00",
+        "phone": "+1-434-984-5707",
+        "website": "https://boylanheights.co"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.499414,
+          38.034079
+        ]
+      },
+      "id": "node/2633347588"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2633347590",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1407",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "University Avenue",
+        "amenity": "restaurant",
+        "cuisine": "burger",
+        "name": "The Spot",
+        "opening_hours": "Mo 08:00-16:00; Tu-Sa 08:00-02:00; Su off",
+        "phone": "+1-434-295-9899",
+        "website": "https://www.thespotuva.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.499756,
+          38.03427
+        ]
+      },
+      "id": "node/2633347590"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2633347594",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "100",
+        "addr:postcode": "22903-2715",
+        "addr:state": "VA",
+        "addr:street": "14th Street Northwest",
+        "amenity": "restaurant",
+        "cuisine": "pizza",
+        "name": "Christian's Pizza",
+        "opening_hours": "Su-We 11:00-02:00, Th-Sa 11:00-03:00",
+        "phone": "+1-434-872-0436",
+        "website": "https://www.orderchristianspizza.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.49936,
+          38.034172
+        ]
+      },
+      "id": "node/2633347594"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2633347597",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1331",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "cuisine": "regional",
+        "name": "FIG Bistro & Bar",
+        "opening_hours": "Th-Fr 11:00-14:00; Th-Sa 17:00-21:00; Sa-Su 09:00-14:00",
+        "phone": "+1-434-995-5047",
+        "website": "https://www.figuva.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4992356,
+          38.0339596
+        ]
+      },
+      "id": "node/2633347597"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2641546148",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "707",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "check_date": "2026-05-18",
+        "cuisine": "mediterranean",
+        "name": "Smyrna",
+        "opening_hours": "Su-Mo 17:00-21:00; We-Sa 17:00-21:30; Tu off",
+        "phone": "+1-434-956-4250",
+        "website": "https://smyrnacville.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.489964,
+          38.031597
+        ]
+      },
+      "id": "node/2641546148"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2641546154",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "416",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "check_date": "2026-05-18",
+        "cuisine": "mediterranean",
+        "name": "Orzo Kitchen and Wine Bar",
+        "opening_hours": "Mo-Su 16:00-21:00",
+        "phone": "+1-434-975-6796",
+        "website": "http://orzokitchen.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.487101,
+          38.030563
+        ]
+      },
+      "id": "node/2641546154"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2641546160",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "811",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "check_date": "2026-05-18",
+        "cuisine": "tex-mex",
+        "name": "Continental Divide",
+        "opening_hours": "Su-Fr 17:00-22:00;Sa off",
+        "phone": "+1-434-984-0143",
+        "website": "https://continental-divide.square.site/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4910901,
+          38.0318838
+        ]
+      },
+      "id": "node/2641546160"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2646122225",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "249",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Ridge McIntire Road",
+        "amenity": "restaurant",
+        "cuisine": "barbecue",
+        "name": "Vision BBQ",
+        "opening_hours": "Mo-Su 11:00-23:00",
+        "phone": "+1-434-443-4352",
+        "website": "https://www.visionbbqcville.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4851029,
+          38.0324085
+        ]
+      },
+      "id": "node/2646122225"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2689303933",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1139",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "5th Street Southwest",
+        "amenity": "restaurant",
+        "cuisine": "asian",
+        "name": "Jade Garden",
+        "opening_hours": "Mo-Th 11:00-21:00; Fr,Sa 11:00-21:30; Su off",
+        "phone": "+1-434-979-3512",
+        "website": "https://www.jadegardencharlottesville.net/l9qzw017/jade-garden-charlottesville-22902/order-online"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.503344,
+          38.012911
+        ]
+      },
+      "id": "node/2689303933"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2705023892",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "117",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Maury Avenue",
+        "amenity": "restaurant",
+        "country": "US",
+        "cuisine": "chinese",
+        "name": "Yuan Ho Gao",
+        "opening_hours": "Mo-Fr 11:00-22:00",
+        "payment:cash": "yes",
+        "payment:discover": "yes",
+        "payment:mastercard": "yes",
+        "payment:visa": "yes",
+        "phone": "+1-434-977-7878",
+        "website": "https://yuanhogaotogo.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.5160034,
+          38.0268329
+        ]
+      },
+      "id": "node/2705023892"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2725380311",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "109",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "check_date": "2026-05-19",
+        "cuisine": "burger;american;grill;fries;fish_and_chips;dessert",
+        "name": "Miller's Downtown",
+        "opening_hours": "Mo-Su 17:00-02:00",
+        "opening_hours:kitchen": "Mo-Su 17:00-01:30",
+        "phone": "+1-434-971-8511",
+        "website": "https://millersdowntown.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.481797,
+          38.030993
+        ]
+      },
+      "id": "node/2725380311"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2727039026",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "106",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "5th Street Southeast",
+        "amenity": "restaurant",
+        "cuisine": "thai",
+        "name": "Thai Fresh",
+        "opening_hours": "Mo-Sa 11:00-20:00",
+        "phone": "+1-434-249-5291",
+        "website": "https://thaifreshva.wixsite.com/website"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.478556,
+          38.02953
+        ]
+      },
+      "id": "node/2727039026"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2784023032",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1521",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "University Avenue",
+        "amenity": "restaurant",
+        "cuisine": "american",
+        "name": "The Virginian",
+        "opening_hours": "Mo-Sa 11:00-02:00; Su 10:00-02:00",
+        "phone": "+1-434-984-4667",
+        "website": "https://www.thevirginiancville.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.500705,
+          38.03525
+        ]
+      },
+      "id": "node/2784023032"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2784023035",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1609",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "University Avenue",
+        "amenity": "restaurant",
+        "cuisine": "bagel",
+        "name": "Bodo's Bagels",
+        "opening_hours": "Mo-Fr 07:00-15:00; Sa-Su 08:00-15:00",
+        "phone": "+1-434-293-6021",
+        "website": "http://www.bodosbagels.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.5009338,
+          38.0356609
+        ]
+      },
+      "id": "node/2784023035"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/2953627037",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "32",
+        "addr:postcode": "22902",
+        "addr:street": "Mill Creek Drive",
+        "amenity": "restaurant",
+        "cuisine": "chinese",
+        "name": "Hong Kong",
+        "opening_hours": "Mo-We 11:00-22:00; Th-Sa 11:00-22:30; Su 12:00-21:00",
+        "website": "https://www.hongkongmillcreek.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4963535,
+          38.0015554
+        ]
+      },
+      "id": "node/2953627037"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3036989990",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "421",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "East Main Street",
+        "amenity": "restaurant",
+        "cuisine": "american",
+        "diet:vegan": "yes",
+        "diet:vegetarian": "yes",
+        "name": "Botanical Plant Based Fare",
+        "opening_hours": "Tu 09:00-15:00; We-Th 09:00-20:00; Fr 09:00-21:00; Sa 09:00-15:00",
+        "phone": "+1-434-217-4496",
+        "website": "https://www.botanicalfare.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4787,
+          38.030027
+        ]
+      },
+      "id": "node/3036989990"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3036989992",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "303",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "East Main Street",
+        "amenity": "restaurant",
+        "check_date": "2025-05-15",
+        "contact:website": "https://www.rapturerestaurant.com/",
+        "cuisine": "regional",
+        "name": "Rapture",
+        "opening_hours": "Tu-Sa 11:00-26:00; Su 11:00-15:00; Mo off",
+        "phone": "+1-434-293-9526",
+        "website": "https://rapturecville.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.479834,
+          38.030373
+        ]
+      },
+      "id": "node/3036989992"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3036989993",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "317",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "East Main Street",
+        "amenity": "restaurant",
+        "check_date": "2026-05-18",
+        "contact:website": "https://www.cafefrankcville.com/",
+        "cuisine": "french;italian",
+        "description": "A Franco-Italian restaurant and cocktail bar located on Charlottesville, Virginia’s historic downtown pedestrian mall.",
+        "name": "Café Frank",
+        "opening_hours": "Tu-Su 16:00-22:00; Mo off",
+        "phone": "+1-434-825-9496",
+        "website": "https://www.cafefrankcville.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.479551,
+          38.030287
+        ]
+      },
+      "id": "node/3036989993"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3036989994",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "415",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "East Main Street",
+        "amenity": "restaurant",
+        "check_date": "2026-05-18",
+        "contact:email": "since1951@thenookcville.com",
+        "contact:website": "https://thenookcville.com/",
+        "cuisine": "american",
+        "name": "The Nook",
+        "opening_hours": "Mo-Su 08:00-15:00",
+        "phone": "+1-434-295-6665",
+        "website": "https://www.thenookcville.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.478788,
+          38.030056
+        ]
+      },
+      "id": "node/3036989994"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3086769554",
+        "amenity": "restaurant",
+        "cuisine": "thai",
+        "name": "Lime Leaf"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4741591,
+          38.0884873
+        ]
+      },
+      "id": "node/3086769554"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3093102993",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1104",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Emmet Street North",
+        "amenity": "restaurant",
+        "cuisine": "sushi",
+        "name": "Poke Sushi Bowl",
+        "opening_hours": "Mo-Su 11:00-21:00",
+        "phone": "+1-434-284-5466",
+        "source": "esri_Virginia",
+        "website": "https://www.pokesushibowl.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.501828,
+          38.051958
+        ]
+      },
+      "id": "node/3093102993"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3093103204",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "2162",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Barracks Road",
+        "amenity": "restaurant",
+        "cuisine": "chinese",
+        "name": "Peter Chang's China Grill",
+        "opening_hours": "Mo-Su 11:30-20:45",
+        "phone": "+1-434-244-9818",
+        "website": "https://peterchangtogo.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.500593,
+          38.055174
+        ]
+      },
+      "id": "node/3093103204"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3093117592",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "2045",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Barracks Road",
+        "amenity": "restaurant",
+        "cuisine": "mexican",
+        "name": "El Puerto Mexican Restaurant",
+        "opening_hours": "Mo-Th 11:00-22:00; Fr 11:00-23:00; Sa 11:00-22:00; Su 11:30-21:00",
+        "website": "https://www.elpuertomexicancville.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4988583,
+          38.0514145
+        ]
+      },
+      "id": "node/3093117592"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3101273593",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1836",
+        "addr:postcode": "22911",
+        "addr:state": "VA",
+        "addr:street": "Abbey Road",
+        "amenity": "restaurant",
+        "cuisine": "japanese;sushi",
+        "name": "Kabuto Sushi and Teppanyaki",
+        "opening_hours": "Su-Th 11:00-21:00; Fr-Sa 11:00-22:00",
+        "phone": "+1-434-973-1585",
+        "source": "esri_USDOT_Virginia",
+        "website": "https://kabuto-cville.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4468032,
+          38.0300454
+        ]
+      },
+      "id": "node/3101273593"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3101284666",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "594",
+        "addr:postcode": "22911",
+        "addr:state": "VA",
+        "addr:street": "Pantops Center",
+        "amenity": "restaurant",
+        "cuisine": "barbecue",
+        "name": "Lazy Parrot Backyard BBQ",
+        "opening_hours": "Tu-Sa 11:00-23:00; Su 12:00-22:00",
+        "phone": "+1-434-244-0723",
+        "website": "https://www.lazyparrotwingsandbrews.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4559838,
+          38.0314821
+        ]
+      },
+      "id": "node/3101284666"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3101284685",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "312",
+        "addr:postcode": "22911",
+        "addr:state": "VA",
+        "addr:street": "Pantops Center",
+        "amenity": "restaurant",
+        "contact:facebook": "https://www.facebook.com/micasitacharlottesville/",
+        "cuisine": "salvadoran",
+        "name": "Mi Casita",
+        "opening_hours": "Tu-Su 09:00-21:00",
+        "phone": "+1-434-984-1551",
+        "website": "https://www.micasitacharlottesville.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4578282,
+          38.0327145
+        ]
+      },
+      "id": "node/3101284685"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3119582874",
+        "addr:housenumber": "2035",
+        "addr:street": "Bond Street",
+        "amenity": "restaurant",
+        "brand": "Noodles & Company",
+        "brand:wikidata": "Q7049673",
+        "check_date": "2023-04-27",
+        "cuisine": "pasta",
+        "name": "Noodles & Company",
+        "opening_hours": "Mo-We,Su 11:00-21:00; Th-Sa 11:00-22:00",
+        "phone": "+1 434-984-9621",
+        "website": "https://locations.noodles.com/va/charlottesville/2035-bond-st.html"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4916476,
+          38.0641853
+        ]
+      },
+      "id": "node/3119582874"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3119582876",
+        "addr:housenumber": "2010",
+        "addr:street": "Bond Street",
+        "amenity": "restaurant",
+        "check_date": "2023-04-27",
+        "contact:facebook": "https://www.facebook.com/burtonsgrillcharlottesvilleva",
+        "cuisine": "american;burger",
+        "name": "Burton's Grill and Bar of Charlottesville",
+        "opening_hours": "Mo-Th 11:30-21:30; Fr-Sa 11:30-22:30; Su 11:30-21:00",
+        "phone": "+1 434-977-1111",
+        "website": "https://burtonsgrill.com/locations/va/charlottesville/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.490338,
+          38.0642175
+        ]
+      },
+      "id": "node/3119582876"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3200840903",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1232",
+        "addr:postcode": "22903-4838",
+        "addr:state": "VA",
+        "addr:street": "Emmet Street North",
+        "amenity": "restaurant",
+        "check_date": "2023-04-27",
+        "cuisine": "thai",
+        "name": "Chang Thai Cville",
+        "opening_hours": "Mo-Fr 11:00-15:00,17:00-21:00; Sa-Su 12:00-15:00,17:00-21:00",
+        "phone": "+1-434-984-9998",
+        "website": "https://www.changthaicville.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.497926,
+          38.053725
+        ]
+      },
+      "id": "node/3200840903"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3207831065",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "2005",
+        "addr:postcode": "22911",
+        "addr:state": "VA",
+        "addr:street": "Abbey Road",
+        "amenity": "restaurant",
+        "brand": "Applebee's Neighborhood Grill & Bar",
+        "brand:wikidata": "Q621532",
+        "cuisine": "american",
+        "name": "Applebee's",
+        "official_name": "Applebee's Neighborhood Grill & Bar",
+        "opening_hours": "Mo-Su 11:00-24:00",
+        "phone": "+1 434-293-3208",
+        "website": "https://restaurants.applebees.com/en-us/va/charlottesville/2005-abbey-road-83023",
+        "website:menu": "https://www.applebees.com/en/menu?StoreNumber=83023&action=viewmenu"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.445985,
+          38.0311259
+        ]
+      },
+      "id": "node/3207831065"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3327769594",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1329",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "cuisine": "salad",
+        "name": "Roots Natural Kitchen",
+        "opening_hours": "Mo-Fr 10:30-21:00; Sa-Su 11:00-21:00",
+        "phone": "+1-434-529-6229",
+        "website": "https://www.rootsnaturalkitchen.com/locations/charlottesville/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.499147,
+          38.033905
+        ]
+      },
+      "id": "node/3327769594"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3455072148",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "10",
+        "addr:postcode": "22904",
+        "addr:state": "VA",
+        "addr:street": "Bonnycastle Drive",
+        "amenity": "restaurant",
+        "cuisine": "mediterranean",
+        "name": "The Castle",
+        "opening_hours": "Mo-Th 11:00-18:30; Fr 11:00-17:00"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.510543,
+          38.0356976
+        ]
+      },
+      "id": "node/3455072148"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3855933557",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "820",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Cherry Avenue",
+        "amenity": "restaurant",
+        "cuisine": "american",
+        "name": "Royalty Eats",
+        "opening_hours": "Tu-Fr 12:00-20:00; Mo,Sa off",
+        "phone": "+1-434-923-3287",
+        "website": "https://www.royaltyeatsllc.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.494224,
+          38.028446
+        ]
+      },
+      "id": "node/3855933557"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3855933563",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "816",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Cherry Avenue",
+        "amenity": "restaurant",
+        "cuisine": "filipino",
+        "name": "Little Manila Resto",
+        "website": "https://www.littlemanilacville.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4937603,
+          38.0283099
+        ]
+      },
+      "id": "node/3855933563"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3887187276",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "221",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "Carlton Road",
+        "addr:unit": "16",
+        "amenity": "restaurant",
+        "cuisine": "chinese",
+        "name": "Red Lantern",
+        "opening_hours": "Tu-Th 11:00-22:30; Fr-Sa 11:00-23:30; Su 12:00-22:30",
+        "phone": "+1-434-979-9968"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.47037,
+          38.023214
+        ]
+      },
+      "id": "node/3887187276"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3891823089",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "101",
+        "addr:postcode": "22901",
+        "addr:state": "VA",
+        "addr:street": "Seminole Court",
+        "amenity": "restaurant",
+        "cuisine": "mexican",
+        "name": "Plaza Azteca",
+        "website": "https://www.plazaaztecacville.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4867528,
+          38.0663688
+        ]
+      },
+      "id": "node/3891823089"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3893005455",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "118",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "check_date": "2026-05-18",
+        "cuisine": "pizza",
+        "name": "Christian's Pizza",
+        "opening_hours": "Mo-Th 11:00-21:00; Fr-Sa 11:00-22:00; Su 11:00-21:00",
+        "phone": "+1-434-977-9688",
+        "website": "https://www.orderchristianspizza.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.482203,
+          38.03089
+        ]
+      },
+      "id": "node/3893005455"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3893014172",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "108",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "2nd Street Southwest",
+        "amenity": "restaurant",
+        "check_date": "2023-04-27",
+        "cuisine": "french",
+        "name": "The Alley Light",
+        "not:brand:wikidata": "Q126456355",
+        "opening_hours": "Mo-Tu off; We-Su 17:00-22:00",
+        "phone": "+1 434-296-5003",
+        "website": "https://alleylight.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.482392,
+          38.0305259
+        ]
+      },
+      "id": "node/3893014172"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3893064885",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "310",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "East Main Street",
+        "amenity": "restaurant",
+        "check_date": "2026-05-18",
+        "cuisine": "italian",
+        "name": "Vita Nova Pizza & Pasta Bar",
+        "phone": "+1-434-977-0162",
+        "website": "http://www.vitanovapizzapasta.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.479316,
+          38.030255
+        ]
+      },
+      "id": "node/3893064885"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3894487063",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "512",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "East Main Street",
+        "amenity": "restaurant",
+        "check_date": "2026-05-18",
+        "contact:phone": "+1 434-984-1862",
+        "contact:website": "https://www.baggbys.com/",
+        "cuisine": "sandwich",
+        "name": "Baggby's Gourmet Sandwiches",
+        "opening_hours": "Mo-Fr 11:00-15:00",
+        "payment:apple_pay": "yes",
+        "payment:credit_cards": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4781342,
+          38.0296183
+        ]
+      },
+      "id": "node/3894487063"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3894487065",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "520",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "East Main Street",
+        "amenity": "restaurant",
+        "check_date": "2024-05-15",
+        "contact:website": "https://himalayanfusion.com/",
+        "cuisine": "indian",
+        "name": "Himalayan Fusion",
+        "opening_hours": "Mo-Fr 11:30-14:00,16:00-20:00; Sa 14:00-20:00; Su off",
+        "payment:apple_pay": "yes",
+        "payment:credit_cards": "yes",
+        "payment:diners_club": "yes",
+        "payment:google_pay": "yes",
+        "payment:jcb": "yes",
+        "payment:samsung_pay": "yes",
+        "phone": "+1-434-293-3120",
+        "website": "https://www.himalayanfusion.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.477974,
+          38.029567
+        ]
+      },
+      "id": "node/3894487065"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3894506452",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "401",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "East Main Street",
+        "amenity": "restaurant",
+        "check_date": "2026-05-18",
+        "cuisine": "indian",
+        "name": "Lazeez",
+        "opening_hours": "Tu-Th 11:30-14:30,16:00-21:00; Fr-Sa 11:30-14:30,16:00-21:30; Su 11:30-14:30,16:00-21:00",
+        "website": "https://www.lazeezrva.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4791134,
+          38.0301678
+        ]
+      },
+      "id": "node/3894506452"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3894519555",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "201",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "East Main Street",
+        "amenity": "restaurant",
+        "cuisine": "french",
+        "name": "Petit Pois",
+        "opening_hours": "Tu-Th 11:30-16:00,17:00-20:00; Fr-Sa 11:30-16:00,17:00-21:00",
+        "phone": "+1-434-979-7647",
+        "website": "https://www.petitpoisrestaurant.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.480493,
+          38.030801
+        ]
+      },
+      "id": "node/3894519555"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3894520058",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "201",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "East Main Street",
+        "amenity": "restaurant",
+        "check_date": "2024-05-15",
+        "contact:email": "zocalogm@gmail.com",
+        "contact:website": "https://www.zocalo-restaurant.com/",
+        "cuisine": "american",
+        "name": "Zocalo",
+        "opening_hours": "Mo-We 17:00-21:30; Th-Fr 17:00-26:00; Sa 10:30-14:30,17:00-26:00; Su 10:30-14:30,17:00-21:30",
+        "phone": "+1-434-977-4944"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.480389,
+          38.030766
+        ]
+      },
+      "id": "node/3894520058"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3894530755",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "119",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "check_date": "2026-05-18",
+        "contact:email": "bizoudowntown@gmail.com",
+        "contact:website": "https://www.bizoudowntown.com/",
+        "cuisine": "american",
+        "name": "Bizou",
+        "opening_hours": "Mo-Th 11:30-14:00,17:00-21:00; Fr 11:30-14:00,17:00-22:00; Sa 11:00-14:00,17:00-22:00; Su 11:00-14:00,17:00-21:00",
+        "phone": "+1-434-977-1818",
+        "website": "https://www.bizoudowntown.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.482061,
+          38.031072
+        ]
+      },
+      "id": "node/3894530755"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3894530756",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "225",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "check_date": "2026-05-18",
+        "cuisine": "mexican",
+        "name": "The Bebedero",
+        "opening_hours": "Mo-Sa 12:00-02:00",
+        "website": "https://thebebedero.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4822809,
+          38.0311414
+        ]
+      },
+      "id": "node/3894530756"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3894530762",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "225",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "check_date": "2026-05-18",
+        "cuisine": "american;southern",
+        "name": "The Whiskey Jar",
+        "opening_hours": "Mo-We 11:00-23:00; Th 11:00-24:00; Fr-Sa 11:00-02:00",
+        "website": "https://www.thewhiskeyjarcville.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4828246,
+          38.0313598
+        ]
+      },
+      "id": "node/3894530762"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3928062057",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "633",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "check_date": "2026-05-18",
+        "cuisine": "southern",
+        "name": "Maya Restaurant",
+        "opening_hours": "Mo-Sa 16:30-21:00",
+        "outdoor_seating": "yes",
+        "phone": "+1-434-979-6292",
+        "website": "https://www.maya-restaurant.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4895529,
+          38.0314992
+        ]
+      },
+      "id": "node/3928062057"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3993304247",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "923",
+        "addr:postcode": "22903-4446",
+        "addr:state": "VA",
+        "addr:street": "Preston Avenue",
+        "amenity": "restaurant",
+        "cuisine": "chinese",
+        "name": "Cafe 88",
+        "phone": "+1-434-293-9888"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.489919,
+          38.03885
+        ]
+      },
+      "id": "node/3993304247"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3993304373",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1703",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Allied Lane",
+        "amenity": "restaurant",
+        "contact:facebook": "https://www.facebook.com/p/El-Ciruelo-Restaurant-100057417940417/",
+        "cuisine": "latin_american",
+        "name": "El Ciruelo",
+        "phone": "+1-434-296-8661"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.477527,
+          38.041302
+        ]
+      },
+      "id": "node/3993304373"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3994615705",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "109",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "14th Street Northwest",
+        "amenity": "restaurant",
+        "cuisine": "bubble_tea",
+        "name": "Moge Tee",
+        "opening_hours": "Mo-Su 11:00-21:00",
+        "phone": "+1-434-284-7941",
+        "website": "https://www.mogeteeusa.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.499425,
+          38.03463
+        ]
+      },
+      "id": "node/3994615705"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3994615709",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "104",
+        "addr:postcode": "22903-2765",
+        "addr:state": "VA",
+        "addr:street": "14th Street Northwest",
+        "addr:unit": "6",
+        "amenity": "restaurant",
+        "cuisine": "asian",
+        "name": "Lemongrass",
+        "opening_hours": "Tu-Fr 11:00-20:00; Sa 12:00-20:00",
+        "phone": "+1-434-244-8424",
+        "website": "https://lemongrasscharlottesville.hrpos.heartland.us/menu"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4991709,
+          38.0345726
+        ]
+      },
+      "id": "node/3994615709"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4119084708",
+        "addr:county": "Albemarle County",
+        "addr:housenumber": "1740",
+        "addr:state": "VA",
+        "addr:street": "Rio Hill Center",
+        "amenity": "restaurant",
+        "brand": "IHOP",
+        "brand:wikidata": "Q1185675",
+        "check_date": "2023-04-27",
+        "cuisine": "breakfast;pancake",
+        "name": "IHOP",
+        "opening_hours": "24/7",
+        "phone": "+1 434-234-8440",
+        "source": "esri_Virginia",
+        "website": "https://restaurants.ihop.com/en-us/va/charlottesville/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4720134,
+          38.0863421
+        ]
+      },
+      "id": "node/4119084708"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4119094394",
+        "addr:city": "Charlottesville",
+        "addr:county": "Albemarle County",
+        "addr:housenumber": "1864",
+        "addr:postcode": "22901",
+        "addr:state": "VA",
+        "addr:street": "Rio Hill Center",
+        "amenity": "restaurant",
+        "cuisine": "japanese",
+        "name": "Kyoto",
+        "source": "esri_Virginia"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.474899,
+          38.0873863
+        ]
+      },
+      "id": "node/4119094394"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4141777189",
+        "addr:housenumber": "395",
+        "addr:street": "Greenbrier Drive",
+        "amenity": "restaurant",
+        "check_date": "2023-04-27",
+        "cuisine": "mexican",
+        "name": "Guadalajara Mexican Restaurant",
+        "opening_hours": "Mo-Fr 11:00-23:00; Sa 11:30-22:00; Su 11:30-21:00",
+        "phone": "+1 434-978-4313",
+        "website": "https://www.guadalajaramexicanva.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4855714,
+          38.0704463
+        ]
+      },
+      "id": "node/4141777189"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4555908290",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "100",
+        "addr:postcode": "22901-2857",
+        "addr:state": "VA",
+        "addr:street": "Zan Road",
+        "amenity": "restaurant",
+        "check_date": "2023-04-27",
+        "cuisine": "asian",
+        "name": "Seoul Korean BBQ and Hotpot",
+        "opening_hours": "Mo-Th,Su 12:00-22:00; Fr-Sa 12:00-23:00",
+        "phone": "+1 434-956-4113",
+        "website": "https://seoul.restaurant/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.489614,
+          38.063499
+        ]
+      },
+      "id": "node/4555908290"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5521229636",
+        "addr:housenumber": "2015",
+        "addr:street": "Bond Street",
+        "amenity": "restaurant",
+        "brand": "Mezeh",
+        "brand:wikidata": "Q130470118",
+        "check_date": "2023-04-27",
+        "cuisine": "mediterranean",
+        "diet:vegetarian": "yes",
+        "name": "Mezeh Mediterranean Grill",
+        "opening_hours": "11:00-22:00",
+        "phone": "+1 434-202-1446",
+        "website": "https://mezeh.com/charlottesville-va/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4912071,
+          38.0640239
+        ]
+      },
+      "id": "node/5521229636"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5521229638",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "2055",
+        "addr:postcode": "22901",
+        "addr:state": "VA",
+        "addr:street": "Bond Street",
+        "amenity": "restaurant",
+        "cuisine": "pizza",
+        "name": "Matchbox",
+        "opening_hours": "Mo-Th 11:30-21:00; Fr-Sa 11:00-22:00; Su 11:00-21:00",
+        "phone": "+1-434-284-8874",
+        "website": "https://www.matchboxrestaurants.com/charlottesville"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4923926,
+          38.0649278
+        ]
+      },
+      "id": "node/5521229638"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5768259047",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "501",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "East Water Street",
+        "alt_name": "Melting Pot",
+        "amenity": "restaurant",
+        "brand": "The Melting Pot",
+        "brand:wikidata": "Q7750948",
+        "check_date": "2026-05-18",
+        "cuisine": "fondue",
+        "name": "The Melting Pot",
+        "opening_hours": "Mo-Th 17:00-22:00; Fr 17:00-23:00; Sa 12:00-23:00; Su 12:00-21:00",
+        "phone": "+1-434-244-3463",
+        "website": "https://www.meltingpot.com/charlottesville-va"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4786073,
+          38.0292135
+        ]
+      },
+      "id": "node/5768259047"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5791954501",
+        "addr:city": "Charlottesville",
+        "addr:county": "Albemarle County",
+        "addr:housenumber": "915",
+        "addr:postcode": "22901",
+        "addr:state": "VA",
+        "addr:street": "Gardens Boulevard",
+        "amenity": "restaurant",
+        "cuisine": "thai",
+        "name": "Thai '99 II Restaurant & Bar",
+        "phone": "+1 434-964-1212",
+        "source": "esri_Virginia",
+        "website": "https://www.thai99charlottesville.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4698987,
+          38.0849267
+        ]
+      },
+      "id": "node/5791954501"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5973094426",
+        "addr:housenumber": "3924",
+        "addr:street": "Lenox Avenue",
+        "amenity": "restaurant",
+        "brand": "BJ's",
+        "brand:wikidata": "Q4835755",
+        "check_date": "2024-09-22",
+        "check_date:opening_hours": "2023-04-28",
+        "contact:facebook": "https://www.facebook.com/BJs-Restaurant-Brewhouse-336026556735965",
+        "cuisine": "american",
+        "name": "BJ's",
+        "official_name": "BJ's Restaurant & Brewhouse",
+        "opening_hours": "Mo-Th,Su 11:00-23:00; Fr-Sa 11:00-24:00",
+        "phone": "+1 434-422-5170",
+        "website": "https://www.bjsrestaurants.com/locations/va/charlottesville"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4879677,
+          38.0670321
+        ]
+      },
+      "id": "node/5973094426"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6176835631",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1106",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "cuisine": "southern",
+        "name": "The Ridley",
+        "old_name": "Renewal",
+        "opening_hours": "Fr-Sa 07:00-24:00; Su-Th 07:00-22:00",
+        "outdoor_seating": "yes",
+        "phone": "+1-434-984-8010",
+        "website": "https://www.ridleyva.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4961778,
+          38.0327513
+        ]
+      },
+      "id": "node/6176835631"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6302700657",
+        "addr:city": "Charlottesville",
+        "addr:county": "Albemarle County",
+        "addr:housenumber": "365",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Merchant Walk Square",
+        "addr:unit": "400",
+        "amenity": "restaurant",
+        "cuisine": "asian;thai",
+        "name": "Chimm",
+        "opening_hours": "Mo 16:30-20:00; Tu-Th 11:30-14:30,16:30-20:00; Fr-Su 11:30-14:30,16:30-20:30",
+        "source": "esri_Virginia",
+        "website": "https://www.chimmtaste.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.5000229,
+          38.0117317
+        ]
+      },
+      "id": "node/6302700657"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6302700658",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "365",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Merchant Walk Square",
+        "addr:unit": "300",
+        "amenity": "restaurant",
+        "cuisine": "hawaiian",
+        "name": "Mochiko",
+        "opening_hours": "Tu-Th,Su 11:30-19:30; Fr,Sa 11:30-20:00",
+        "website": "https://www.hawaiianfoodcville.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.5001066,
+          38.0118063
+        ]
+      },
+      "id": "node/6302700658"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6302700666",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "245",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Merchant Walk Avenue",
+        "addr:unit": "100",
+        "amenity": "restaurant",
+        "check_date": "2026-09-05",
+        "cuisine": "american",
+        "name": "Timberwood Tap House",
+        "opening_hours": "Mo-We,Su 11:00-22:00; Th-Sa 11:00-23:00",
+        "website": "https://timberwoodtaphouse.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4997512,
+          38.0103954
+        ]
+      },
+      "id": "node/6302700666"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6345782333",
+        "addr:city": "Charlottesville",
+        "addr:county": "Albemarle County",
+        "addr:housenumber": "610",
+        "addr:postcode": "22901",
+        "addr:state": "VA",
+        "addr:street": "Albemarle Square",
+        "amenity": "restaurant",
+        "cuisine": "chinese",
+        "name": "Taste of China",
+        "source": "esri_Virginia",
+        "website": "https://www.tasteofchinavirginia.com/xgdqpkq5/taste-of-china-charlottesville-22901/order-online"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4712471,
+          38.0836332
+        ]
+      },
+      "id": "node/6345782333"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6345782336",
+        "addr:county": "Albemarle County",
+        "addr:housenumber": "622",
+        "addr:state": "VA",
+        "addr:street": "Albemarle Square",
+        "amenity": "restaurant",
+        "contact:instagram": "https://www.instagram.com/deensbistro/",
+        "cuisine": "middle_eastern",
+        "disused:shop": "yes",
+        "name": "Deen's Bistro",
+        "source": "esri_Virginia"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4716546,
+          38.0837895
+        ]
+      },
+      "id": "node/6345782336"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6345811390",
+        "addr:city": "Charlottesville",
+        "addr:county": "Albemarle County",
+        "addr:housenumber": "400",
+        "addr:postcode": "22911",
+        "addr:state": "VA",
+        "addr:street": "Twentyninth Place",
+        "addr:unit": "Court",
+        "amenity": "restaurant",
+        "cuisine": "italian",
+        "name": "Carmello's Restaurant",
+        "opening_hours": "Tu-Th 17:00-21:00; Fr-Su 17:00-21:30",
+        "source": "esri_Virginia",
+        "website": "https://carmellosrestaurantandwinebar.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4803842,
+          38.0773257
+        ]
+      },
+      "id": "node/6345811390"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6345811392",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "230",
+        "addr:postcode": "22901",
+        "addr:state": "VA",
+        "addr:street": "Twentyninth Place Court",
+        "amenity": "restaurant",
+        "brand": "Pizza Hut",
+        "brand:wikidata": "Q191615",
+        "check_date": "2023-04-27",
+        "cuisine": "pizza",
+        "name": "Pizza Hut",
+        "opening_hours": "Mo-Th,Su 11:00-23:00; Fr-Sa 11:00-24:00",
+        "phone": "+1 434-975-0510",
+        "website": "https://locations.pizzahut.com/va/charlottesville/230-twentyninth-place"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4798554,
+          38.0762318
+        ]
+      },
+      "id": "node/6345811392"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6561544027",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "925",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "2nd Street Southeast",
+        "amenity": "restaurant",
+        "cuisine": "mexican",
+        "dish": "tacos",
+        "name": "Brazos Tacos",
+        "opening_hours": "Su-We 08:00-20:00; Th-Sa 08:00-21:00",
+        "phone": "+1-434-984-1163",
+        "website": "https://store.brazostacos.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.483112,
+          38.024824
+        ]
+      },
+      "id": "node/6561544027"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/6879654785",
+        "access": "private",
+        "amenity": "restaurant",
+        "brand": "Bento Sushi",
+        "brand:wikidata": "Q134445293",
+        "cuisine": "sushi",
+        "drive_through": "no",
+        "level": "-2",
+        "name": "Bento Sushi",
+        "private": "students"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.5067041,
+          38.0356866
+        ]
+      },
+      "id": "node/6879654785"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/8148165917",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "12",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Elliewood Avenue",
+        "amenity": "restaurant",
+        "cuisine": "sushi",
+        "name": "Kuma Sushi Noodles & Bar",
+        "phone": "+1-434-328-2741"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.500246,
+          38.036184
+        ]
+      },
+      "id": "node/8148165917"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/9102027932",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "701",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "check_date": "2026-05-18",
+        "cuisine": "korean",
+        "name": "DOMA",
+        "opening_hours": "Tu-Sa 11:00-15:00,17:00-22:00; Su 17:00-22:00",
+        "phone": "+1-434-202-1956",
+        "website": "https://domakoreankitchen.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4897614,
+          38.0315504
+        ]
+      },
+      "id": "node/9102027932"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/9294621453",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "385",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Merchant Walk Square",
+        "addr:unit": "400",
+        "amenity": "restaurant",
+        "cuisine": "indian",
+        "name": "Kanak Indian Restaurant",
+        "opening_hours": "Mo-Su 11:30-14:30,17:00-21:30",
+        "website": "http://www.kanakcville.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4988632,
+          38.0117997
+        ]
+      },
+      "id": "node/9294621453"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/9685605548",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "104",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "14th Street Northwest",
+        "addr:unit": "4",
+        "amenity": "restaurant",
+        "cuisine": "american",
+        "name": "7 Days Jr. Deli & Bar",
+        "opening_hours": "Th-Sa 15:00-03:00",
+        "phone": "+1-434-465-2460"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4992748,
+          38.034394
+        ]
+      },
+      "id": "node/9685605548"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/9807472495",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1200",
+        "addr:postcode": "22903-5090",
+        "addr:state": "VA",
+        "addr:street": "Emmet Street North",
+        "addr:unit": "110",
+        "amenity": "restaurant",
+        "brand": "CAVA",
+        "brand:wikidata": "Q85751038",
+        "check_date": "2023-04-27",
+        "cuisine": "mediterranean",
+        "name": "CAVA",
+        "opening_hours": "Mo-Su 10:45-22:00",
+        "phone": "+1-434-227-4800",
+        "website": "https://cava.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.498603,
+          38.052682
+        ]
+      },
+      "id": "node/9807472495"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/9895096917",
+        "addr:housenumber": "3912",
+        "addr:street": "Lenox Avenue",
+        "addr:unit": "320",
+        "amenity": "restaurant",
+        "check_date": "2023-04-28",
+        "cuisine": "sushi",
+        "name": "Akira Level Sushi & Ramen",
+        "opening_hours": "Mo,We-Th 11:00-21:00; Tu off; Fr-Sa 11:00-22:00; Su 11:30-21:00",
+        "phone": "+1 434-422-8982; +1 434-465-2161",
+        "survey:date": "2022-07-18",
+        "website": "https://www.akiralevel.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4879946,
+          38.0681534
+        ]
+      },
+      "id": "node/9895096917"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/9895127388",
+        "addr:housenumber": "3912",
+        "addr:street": "Lenox Avenue",
+        "addr:unit": "330",
+        "amenity": "restaurant",
+        "check_date": "2023-04-28",
+        "cuisine": "american;barbecue",
+        "name": "Mission BBQ",
+        "opening_hours": "Mo-Sa 11:00-21:00; Su 11:30-20:00",
+        "outdoor_seating": "yes",
+        "phone": "+1 434-260-7740",
+        "takeaway": "yes",
+        "website": "https://mission-bbq.com/locations-and-menu/charlottesville-va/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4881308,
+          38.0679927
+        ]
+      },
+      "id": "node/9895127388"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/9980004115",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "2104",
+        "addr:postcode": "22901-2716",
+        "addr:state": "VA",
+        "addr:street": "Angus Road",
+        "amenity": "restaurant",
+        "cuisine": "american",
+        "name": "Canipe Brothers Bar & Grill",
+        "phone": "+1-434-293-6333",
+        "website": "https://www.canipebrothersbarandgrill.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.494662,
+          38.05962
+        ]
+      },
+      "id": "node/9980004115"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/10224856374",
+        "amenity": "restaurant",
+        "brand": "Buffalo Wild Wings",
+        "brand:wikidata": "Q509255",
+        "cuisine": "wings",
+        "name": "Buffalo Wild Wings",
+        "short_name": "BW3",
+        "website": "https://www.buffalowildwings.com/locations/us/va/charlottesville/431-gander-drive/sports-bar-1541/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4673052,
+          38.0898713
+        ]
+      },
+      "id": "node/10224856374"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/10261529219",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "115",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Elliewood Avenue",
+        "amenity": "restaurant",
+        "cuisine": "sandwich",
+        "name": "Take It Away",
+        "opening_hours": "Mo-Su 10:00-15:00",
+        "phone": "+1-434-295-1899",
+        "website": "https://www.takeitawaysandwichshop.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.5007669,
+          38.0357185
+        ]
+      },
+      "id": "node/10261529219"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/10261535114",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "101",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "14th Street Northwest",
+        "amenity": "restaurant",
+        "cuisine": "sushi",
+        "name": "Poke Sushi Bowl",
+        "opening_hours": "Mo-Fr 11:00-20:30; Sa-Su 12:00-21:00",
+        "phone": "+1-434-328-8833",
+        "website": "https://www.pokesushibowl.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.499537,
+          38.034437
+        ]
+      },
+      "id": "node/10261535114"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/10261535115",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1409",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "University Avenue",
+        "amenity": "restaurant",
+        "brand": "Insomnia Cookies",
+        "brand:wikidata": "Q16997024",
+        "cuisine": "dessert",
+        "name": "Insomnia Cookies",
+        "opening_hours": "Su 12:00-01:00; Mo-We 11:00-01:00; Th-Fr 11:00-03:00; Sa 12:00-03:00",
+        "phone": "+1-434-205-3513",
+        "shop": "pastry",
+        "website": "https://insomniacookies.com/store/charlottesville"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4998251,
+          38.0343144
+        ]
+      },
+      "id": "node/10261535115"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/10304868491",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1001",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "cuisine": "chinese;noodle",
+        "name": "Q Noodles",
+        "opening_hours": "Su-Th 11:00-21:00; Fr-Sa 11:00-21:30",
+        "phone": "+1-434-235-5055",
+        "website": "https://qnoodlesva.kwickmenu.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.495077,
+          38.032885
+        ]
+      },
+      "id": "node/10304868491"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/10608571184",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "225",
+        "addr:postcode": "22902-5047",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "bar": "yes",
+        "check_date": "2026-05-18",
+        "cuisine": "seafood;american",
+        "level": "2",
+        "name": "Brightside Beach Pub",
+        "opening_hours": "Mo-Su 16:00-01:00",
+        "phone": "+1-434-202-8122",
+        "website": "https://cvillebrightside.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.482771,
+          38.031308
+        ]
+      },
+      "id": "node/10608571184"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/10699983754",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1209",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "cuisine": "southern",
+        "name": "Farm Bell Kitchen",
+        "opening_hours": "Mo-Su 08:00-14:00",
+        "phone": "+1-434-205-1538",
+        "website": "https://farmbellkitchen.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4971606,
+          38.033283
+        ]
+      },
+      "id": "node/10699983754"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/10705064137",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "522",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "2nd Street Southeast",
+        "addr:unit": "E",
+        "amenity": "restaurant",
+        "cuisine": "ramen;japanese",
+        "name": "Bad Luck Ramen",
+        "opening_hours": "Mo-Th 11:30-21:00; Fr-Sa 11:30-22:00; Su 11:30-21:00",
+        "phone": "+1-434-767-8105",
+        "website": "https://www.badluckramen.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.48209,
+          38.025962
+        ]
+      },
+      "id": "node/10705064137"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/10773946591",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "171",
+        "addr:postcode": "22901",
+        "addr:state": "VA",
+        "addr:street": "Seminole Court",
+        "amenity": "restaurant",
+        "check_date": "2023-04-28",
+        "cuisine": "sushi",
+        "disused:name": "Sushi King",
+        "name": "M Sushi",
+        "opening_hours": "Mo-Th 11:00-15:00,17:00-21:30; Fr 11:00-15:00,17:00-22:30; Sa 11:00-22:30; Su 12:00-21:30",
+        "phone": "+1 434-978-1199",
+        "website": "https://msushi.kwickmenu.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4852312,
+          38.0651776
+        ]
+      },
+      "id": "node/10773946591"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/10776662439",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "378",
+        "addr:postcode": "22901",
+        "addr:state": "VA",
+        "addr:street": "Hillsdale Drive",
+        "amenity": "restaurant",
+        "cuisine": "indian",
+        "name": "Maharaja Indian Cuisine",
+        "opening_hours": "Tu-Su 11:30-14:00,17:00-21:00",
+        "website": "https://www.maharaja-indian-restaurant.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4886856,
+          38.0643064
+        ]
+      },
+      "id": "node/10776662439"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/10778798449",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "176",
+        "addr:postcode": "22901",
+        "addr:state": "VA",
+        "addr:street": "Zan Road",
+        "amenity": "restaurant",
+        "cuisine": "asian",
+        "name": "Marco & Luca Dumplings",
+        "phone": "+1-434-244-0149",
+        "website": "http://cvilleshop.com/store/marco-luca"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.489037,
+          38.0631
+        ]
+      },
+      "id": "node/10778798449"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/10866376312",
+        "access": "private",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1400",
+        "addr:postcode": "22901",
+        "addr:state": "VA",
+        "addr:street": "Pen Park Road",
+        "amenity": "restaurant",
+        "cuisine": "american",
+        "name": "The Grill at Meadowcreek",
+        "phone": "+1-434-296-6069",
+        "website": "https://thegrillatmeadowcreek.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.451598,
+          38.049752
+        ]
+      },
+      "id": "node/10866376312"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/10972297659",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "630",
+        "addr:postcode": "22911",
+        "addr:state": "VA",
+        "addr:street": "Riverside Shops Way",
+        "addr:unit": "100",
+        "amenity": "restaurant",
+        "cuisine": "thai",
+        "name": "Maple Pine Breakfast & Thai Kitchen",
+        "website": "https://www.maplepinecville.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.450334,
+          38.038011
+        ]
+      },
+      "id": "node/10972297659"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/11006388365",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "315",
+        "addr:postcode": "22901",
+        "addr:state": "VA",
+        "addr:street": "Rivanna Plaza Drive",
+        "addr:unit": "100",
+        "amenity": "restaurant",
+        "cuisine": "vietnamese",
+        "name": "Pho 3 Pho",
+        "website": "https://pho3photogo.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4692438,
+          38.0911698
+        ]
+      },
+      "id": "node/11006388365"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/11018956305",
+        "addr:housenumber": "111",
+        "addr:street": "Water Street West",
+        "amenity": "restaurant",
+        "check_date": "2026-05-18",
+        "cuisine": "turkish",
+        "name": "Otto",
+        "opening_hours": "Su-Th 11:00-20:00; Fr-Sa 11:00-21:00",
+        "website": "https://otto-cville.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4824757,
+          38.0303406
+        ]
+      },
+      "id": "node/11018956305"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/11899235898",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "929",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "2nd Street Southeast",
+        "amenity": "restaurant",
+        "cuisine": "pizza",
+        "name": "Lampo2Go",
+        "takeaway": "only",
+        "website": "https://www.lampopizza.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4830285,
+          38.0247243
+        ]
+      },
+      "id": "node/11899235898"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/11902369837",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "853",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "addr:unit": "C",
+        "amenity": "restaurant",
+        "cuisine": "asian",
+        "name": "Domoishi",
+        "opening_hours": "Mo-Th 11:00-21:00; Fr-Sa 11:00-22:00; Su 12:00-21:00",
+        "website": "https://domoishi.com/locations/va/uva/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4930931,
+          38.0323338
+        ]
+      },
+      "id": "node/11902369837"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/11902384146",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "719",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "check_date": "2026-05-18",
+        "cuisine": "fish;chicken",
+        "disused:name": "Mel's Cafe",
+        "name": "Dillishus Fish & Chik'n",
+        "opening_hours": "Mo-Th 11:00-20:00; Fr-Sa 11:00-21:00",
+        "phone": "+1-434-244-3599",
+        "website": "https://diilishusfishchikn.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4904908,
+          38.0317825
+        ]
+      },
+      "id": "node/11902384146"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/11902446561",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "2214",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Ivy Road",
+        "addr:unit": "111",
+        "amenity": "restaurant",
+        "cuisine": "sandwich",
+        "name": "Pico Wrap",
+        "opening_hours": "Mo-Fr 07:00-16:00; Sa 08:00-15:00",
+        "website": "https://www.picowrap.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.5171653,
+          38.044927
+        ]
+      },
+      "id": "node/11902446561"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/11902513798",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "2206",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Ivy Road",
+        "amenity": "restaurant",
+        "cuisine": "sandwich",
+        "name": "Ivy Provisions",
+        "opening_hours": "Mo-Sa 07:00-19:00; Su 08:00-16:00",
+        "outdoor_seating": "yes",
+        "website": "https://www.ivyprovisions.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.5147701,
+          38.0442036
+        ]
+      },
+      "id": "node/11902513798"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/11902531982",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "105",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "14th Street Northwest",
+        "amenity": "restaurant",
+        "cuisine": "peruvian",
+        "name": "Inka Grill",
+        "opening_hours": "Su-Tu 11:00-21:00; We 10:00-21:00; Th-Sa 11:00-22:00",
+        "phone": "+1-434-284-5494",
+        "website": "https://www.inkagrill.pe"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.499497,
+          38.034507
+        ]
+      },
+      "id": "node/11902531982"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/11908119687",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "104",
+        "addr:postcode": "22903-2765",
+        "addr:state": "VA",
+        "addr:street": "14th Street Northwest",
+        "addr:unit": "2",
+        "amenity": "restaurant",
+        "cuisine": "lebanese",
+        "name": "Thyme and Co",
+        "opening_hours": "Mo-Sa 11:00-20:00; Su off",
+        "phone": "+1-434-282-2436",
+        "website": "https://www.thyme-co.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.499096,
+          38.034284
+        ]
+      },
+      "id": "node/11908119687"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/11908119689",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "20",
+        "addr:postcode": "22903-2604",
+        "addr:state": "VA",
+        "addr:street": "Elliewood Avenue",
+        "amenity": "restaurant",
+        "cuisine": "pizza",
+        "name": "Crozet Pizza at Buddhist Biker Bar",
+        "opening_hours": "Tu-We,Su 15:00-21:00; Th 15:00-22:00; Fr-Sa 15:00-02:00",
+        "phone": "+1-434-202-0592",
+        "website": "https://www.crozetpizzacville.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.500406,
+          38.036656
+        ]
+      },
+      "id": "node/11908119689"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/11916436969",
+        "amenity": "restaurant",
+        "contact:facebook": "InkaGrillPeruvianCuisine",
+        "contact:instagram": "inkagrill.charlottesville",
+        "cuisine": "peruvian",
+        "email": "info@inkagrill.pe",
+        "name": "Inka Grill",
+        "opening_hours": "Mo-Th 11:00-21:00; Fr-Sa 11:00-22:00; Su 11:00-20:00",
+        "phone": "+1-434-234-3196",
+        "website": "https://www.inkagrill.pe/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.5002017,
+          38.0118242
+        ]
+      },
+      "id": "node/11916436969"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/11981654118",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1820",
+        "addr:postcode": "22911",
+        "addr:state": "VA",
+        "addr:street": "Abbey Road",
+        "amenity": "restaurant",
+        "cuisine": "kebab",
+        "name": "Sticks Kebob Shop",
+        "opening_hours": "Mo-Sa 11:00-20:00; Su 12:00-20:00",
+        "phone": "+1-434-295-5212",
+        "source": "esri_USDOT_Virginia",
+        "website": "https://www.stickskebobshop.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4469583,
+          38.0301104
+        ]
+      },
+      "id": "node/11981654118"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/11981675473",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1875",
+        "addr:postcode": "22901",
+        "addr:state": "VA",
+        "addr:street": "Seminole Trail",
+        "amenity": "restaurant",
+        "contact:facebook": "https://www.facebook.com/ElTizonRotisserieChicken",
+        "cuisine": "mexican",
+        "email": "eltizonchicken@gmail.com",
+        "name": "El Tizon Rotisserie Chicken",
+        "opening_hours": "Mo-Su 11:00-21:00",
+        "payment:american_express": "yes",
+        "payment:android_pay": "yes",
+        "payment:apple_pay": "yes",
+        "payment:cash_app": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "payment:discover_card": "yes",
+        "payment:mastercard": "yes",
+        "payment:venmo": "yes",
+        "payment:visa": "yes",
+        "phone": "+1-434-964-1052",
+        "source": "esri_USDOT_Virginia",
+        "website": "https://www.eltizonchicken.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.469649,
+          38.0870995
+        ]
+      },
+      "id": "node/11981675473"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/11997823902",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "2210",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Fontaine Avenue",
+        "amenity": "restaurant",
+        "cuisine": "thai",
+        "name": "Silk Thai",
+        "opening_hours": "Su-Th 11:00-21:30; Fr,Sa 11:00-22:30",
+        "phone": "+1-434-977-8424",
+        "takeaway": "yes",
+        "website": "https://charlottesville.silkthairestaurant.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.516285,
+          38.025629
+        ]
+      },
+      "id": "node/11997823902"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/11999821741",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1035",
+        "addr:postcode": "22903-4866",
+        "addr:state": "VA",
+        "addr:street": "Millmont Street",
+        "amenity": "restaurant",
+        "cuisine": "american",
+        "name": "Sedona Taphouse",
+        "opening_hours": "Mo-Th 11:30-21:00; Fr,Sa 11:30-22:00; Su 11:00-21:00",
+        "phone": "+1-434-296-2337",
+        "source": "esri_Virginia",
+        "website": "https://sedonataphouse.com/locations/charlottesville-va/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.505618,
+          38.050998
+        ]
+      },
+      "id": "node/11999821741"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/11999821754",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1114",
+        "addr:postcode": "22903-4841",
+        "addr:state": "VA",
+        "addr:street": "Emmet Street North",
+        "addr:unit": "B",
+        "amenity": "restaurant",
+        "brand": "First Watch",
+        "brand:wikidata": "Q5454064",
+        "cuisine": "american;breakfast",
+        "name": "First Watch",
+        "official_name": "First Watch The Daytime Cafe",
+        "opening_hours": "Mo-Su 07:00-14:30",
+        "phone": "+1-434-202-5383",
+        "source": "esri_Virginia",
+        "website": "https://firstwatch.com/locations/barracks/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.501314,
+          38.051382
+        ]
+      },
+      "id": "node/11999821754"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/11999840264",
+        "addr:county": "Albemarle County",
+        "addr:housenumber": "620",
+        "addr:state": "VA",
+        "addr:street": "Albemarle Square",
+        "amenity": "restaurant",
+        "cuisine": "kebab",
+        "name": "Chopan Kebab Express",
+        "source": "esri_Virginia",
+        "website": "https://www.chopankabobexpress.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4715754,
+          38.0837585
+        ]
+      },
+      "id": "node/11999840264"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/11999852527",
+        "addr:county": "Albemarle County",
+        "addr:housenumber": "1966",
+        "addr:state": "VA",
+        "addr:street": "Rio Hill Center",
+        "amenity": "restaurant",
+        "cuisine": "pizza",
+        "disused:name": "Ferro's Brick Oven",
+        "name": "Popitos Pizza",
+        "source": "esri_Virginia",
+        "website": "https://www.popitospizza.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4740716,
+          38.0885731
+        ]
+      },
+      "id": "node/11999852527"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12008940997",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "365",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Merchant Walk Square",
+        "addr:unit": "500",
+        "amenity": "restaurant",
+        "cuisine": "mexican",
+        "name": "Al Carbon",
+        "website": "https://www.alcarbonva.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4998983,
+          38.0117322
+        ]
+      },
+      "id": "node/12008940997"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12029992517",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "309",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "Avon Street",
+        "amenity": "restaurant",
+        "cuisine": "tapas;spanish",
+        "name": "Bar Tomas",
+        "smoking": "no",
+        "takeaway": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.477381,
+          38.026886
+        ]
+      },
+      "id": "node/12029992517"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12031014569",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "113",
+        "addr:postcode": "22902-5024",
+        "addr:state": "VA",
+        "addr:street": "West Market Street",
+        "amenity": "restaurant",
+        "cuisine": "thai",
+        "name": "Monsoon Siam",
+        "opening_hours": "Mo-Fr 11:30-14:30,17:00-21:00; Sa-Su 12:00-14:30,16:30-21:00",
+        "phone": "+1-434-971-1515",
+        "website": "https://www.monsoonsiamcville.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.481715,
+          38.031841
+        ]
+      },
+      "id": "node/12031014569"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12092488624",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "722",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Preston Avenue",
+        "addr:unit": "Suite 103",
+        "amenity": "restaurant",
+        "cuisine": "thai",
+        "name": "Pineapples Thai Kitchen",
+        "opening_hours": "Mo-Su 11:00-15:00,17:00-21:00",
+        "phone": "+1-434-202-1682",
+        "website": "https://www.pineapplescville.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.487986,
+          38.035723
+        ]
+      },
+      "id": "node/12092488624"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12092510978",
+        "amenity": "restaurant",
+        "cuisine": "pasta",
+        "name": "Basta Pasta",
+        "opening_hours": "Mo-Su 11:00-21:00",
+        "website": "https://www.bastapastava.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4915216,
+          38.0381201
+        ]
+      },
+      "id": "node/12092510978"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12092510979",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "946",
+        "addr:postcode": "22903-4424",
+        "addr:state": "VA",
+        "addr:street": "Grady Avenue",
+        "amenity": "restaurant",
+        "cuisine": "thai",
+        "name": "I Am Thai",
+        "opening_hours": "Su-Th 11:00-21:00; Fr-Sa 11:00-22:00",
+        "phone": "+1-434-207-8488",
+        "website": "https://www.dairymarketcville.com/stalls/chimms"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.49098,
+          38.037948
+        ]
+      },
+      "id": "node/12092510979"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12092510981",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "946",
+        "addr:postcode": "22903-4424",
+        "addr:state": "VA",
+        "addr:street": "Grady Avenue",
+        "amenity": "restaurant",
+        "cuisine": "pizza",
+        "name": "Dino's Wood-Fired Pizza and Grill",
+        "opening_hours": "Mo-Su 11:00-21:00",
+        "phone": "+1-434-422-8543",
+        "website": "https://www.dinos.restaurant/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.491013,
+          38.03803
+        ]
+      },
+      "id": "node/12092510981"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12092510982",
+        "amenity": "restaurant",
+        "cuisine": "indian;nepalese",
+        "name": "Currylicious",
+        "opening_hours": "Su-Th 11:00-21:00; Fr-Sa 11:00-22:00",
+        "website": "https://www.dairymarketcville.com/stalls/grn-burger-1"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4910299,
+          38.0378747
+        ]
+      },
+      "id": "node/12092510982"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12092510984",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "946",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Grady Avenue Street",
+        "amenity": "restaurant",
+        "cuisine": "mexican",
+        "name": "Maizal",
+        "opening_hours": "Mo-Th,Su 10:30-21:00; Fr-Sa 10:30-22:00",
+        "phone": "+1-434-227-4984",
+        "website": "https://maizalgrill.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.491096,
+          38.037921
+        ]
+      },
+      "id": "node/12092510984"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12092510985",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "946",
+        "addr:postcode": "22903-4424",
+        "addr:state": "VA",
+        "addr:street": "Grady Avenue",
+        "amenity": "restaurant",
+        "cuisine": "japanese",
+        "name": "Mashu Festival",
+        "opening_hours": "Mo-Th,Su 11:00-21:00; Fr-Sa 11:00-22:00",
+        "phone": "+1-434-400-9778",
+        "website": "https://www.dairymarketcville.com/stalls/mashu-festival"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.49153,
+          38.038019
+        ]
+      },
+      "id": "node/12092510985"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12092539481",
+        "amenity": "restaurant",
+        "cuisine": "mediterranean",
+        "name": "Aromas Cafe and Catering",
+        "opening_hours": "Mo-Fr 09:30-14:30",
+        "website": "https://www.aromascafeandcatering.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.5316869,
+          38.0220773
+        ]
+      },
+      "id": "node/12092539481"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12092559596",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "2208",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Fontaine Avenue",
+        "amenity": "restaurant",
+        "contact:facebook": "https://www.facebook.com/mashuramen/",
+        "cuisine": "japanese",
+        "name": "Mashumen",
+        "opening_hours": "Mo-Th,Su 11:00-21:30; Fr-Sa 11:00-22:30",
+        "phone": "+1-434-400-9007",
+        "website": "https://mashumen.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.516031,
+          38.025667
+        ]
+      },
+      "id": "node/12092559596"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12102710890",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "110",
+        "addr:postcode": "22902-5014",
+        "addr:state": "VA",
+        "addr:street": "2nd Street Northwest",
+        "amenity": "restaurant",
+        "cuisine": "italian",
+        "name": "Luce",
+        "opening_hours": "Mo-Su 16:00-21:00",
+        "phone": "+1-434-293-9537",
+        "website": "https://www.lucepasta.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.481967,
+          38.031376
+        ]
+      },
+      "id": "node/12102710890"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12102798127",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "201",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Avon Street",
+        "amenity": "restaurant",
+        "cuisine": "mexican",
+        "name": "Barbie's Burrito Barn",
+        "opening_hours": "Tu-Th 11:00-17:00; Fr 11:00-19:00",
+        "phone": "+1-434-328-8020",
+        "website": "http://www.barbiesburritobarn.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.477429,
+          38.028131
+        ]
+      },
+      "id": "node/12102798127"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12108796923",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1221",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "East Market Street",
+        "amenity": "restaurant",
+        "contact:facebook": "https://www.facebook.com/HollysDinerCville/",
+        "cuisine": "american",
+        "name": "Holly's Diner",
+        "opening_hours": "We-Sa 17:00-02:00; Mo-Tu,Su off",
+        "phone": "+1-434-234-4436",
+        "website": "https://hollysgrill.blogspot.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.467622,
+          38.026648
+        ]
+      },
+      "id": "node/12108796923"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12117289705",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "904",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Monticello Road",
+        "amenity": "restaurant",
+        "cuisine": "spanish",
+        "name": "Mas Tapas",
+        "opening_hours": "Mo-Sa 04:45-22:00",
+        "website": "https://www.mastapas.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4743251,
+          38.024251
+        ]
+      },
+      "id": "node/12117289705"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12117289721",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "816",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Hinton Avenue",
+        "amenity": "restaurant",
+        "check_date": "2025-05-27",
+        "cuisine": "mexican;oaxacan",
+        "name": "Conmole",
+        "opening_hours": "Mo-Sa 17:00-21:00; Su off",
+        "opening_hours:signed": "yes",
+        "phone": "+1-434-328-2519",
+        "source:opening_hours": "entrance; website",
+        "website": "https://www.conmole.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4757833,
+          38.0246466
+        ]
+      },
+      "id": "node/12117289721"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12117289722",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "824",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Hinton Avenue",
+        "amenity": "restaurant",
+        "check_date": "2025-05-27",
+        "cuisine": "american",
+        "name": "The Local Restaurant and Catering",
+        "opening_hours": "Su-Th 17:00-21:00; Fr-Sa 17:00-22:00",
+        "opening_hours:signed": "no",
+        "phone": "+1 434-984-9749",
+        "source:opening_hours": "website",
+        "website": "https://thelocal-cville.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4755481,
+          38.0244737
+        ]
+      },
+      "id": "node/12117289722"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12117289723",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "826",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Hinton Avenue",
+        "amenity": "restaurant",
+        "check_date": "2025-05-27",
+        "cuisine": "italian",
+        "name": "Tavola Restaurant",
+        "opening_hours": "Mo-Sa 17:00-21:00; Su off",
+        "opening_hours:signed": "no",
+        "phone": "+1 434-972-9463",
+        "source:opening_hours": "website",
+        "website": "https://tavolavino.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.475459,
+          38.0244301
+        ]
+      },
+      "id": "node/12117289723"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12117959537",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "221",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "East Main Street",
+        "amenity": "restaurant",
+        "check_date": "2024-05-15",
+        "contact:email": "salscharlottesville@gmail.com",
+        "contact:website": "https://www.salscaffeitalia.com/",
+        "cuisine": "italian",
+        "name": "Sal's Caffe Italia",
+        "opening_hours": "Mo-Th 17:00-21:00; Fr 17:00-21:30; Sa 12:00-14:30,17:00-21:30; Su 16:00-20:00",
+        "phone": "+1-434-295-8484",
+        "website": "https://www.salscaffeitalia.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.480154,
+          38.030502
+        ]
+      },
+      "id": "node/12117959537"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12117959539",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "120",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "East Main Street",
+        "addr:unit": "2nd floor",
+        "amenity": "restaurant",
+        "cuisine": "sushi",
+        "name": "Ten",
+        "opening_hours": "Tu-Th 17:00-20:15; Fr-Sa 17:00-21:15",
+        "phone": "+1-434-295-6691",
+        "website": "https://ten-sushi.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.481031,
+          38.030439
+        ]
+      },
+      "id": "node/12117959539"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12117959541",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "108",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "2nd Street Southwest",
+        "amenity": "restaurant",
+        "cuisine": "soup",
+        "name": "Revolutionary Soup",
+        "opening_hours": "Mo-Fr 10:00-20:00",
+        "phone": "+1-434-296-7687",
+        "website": "https://revolutionarysoup.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.482325,
+          38.030682
+        ]
+      },
+      "id": "node/12117959541"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12119277027",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "333",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "2nd Street Southeast",
+        "amenity": "restaurant",
+        "check_date": "2024-08-18",
+        "cuisine": "kebab",
+        "name": "Sultan Kebab",
+        "opening_hours": "Mo-Su 11:00-21:00",
+        "phone": "+1-434-981-0090",
+        "website": "https://sultankebabcville.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.481308,
+          38.02858
+        ]
+      },
+      "id": "node/12119277027"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12125681940",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "114",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "10th Street Northwest",
+        "amenity": "restaurant",
+        "check_date": "2025-12-31",
+        "cuisine": "latin_american",
+        "internet_access": "wlan",
+        "internet_access:fee": "customers",
+        "name": "Guajiros Miami Eatery",
+        "opening_hours": "Su-Tu 08:00-15:00; We-Sa 08:00-20:00",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "phone": "+1-434-465-2108",
+        "source:opening_hours": "website",
+        "website": "https://www.guajiroscville.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.494195,
+          38.033249
+        ]
+      },
+      "id": "node/12125681940"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12134539518",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1304",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "East Market Street",
+        "amenity": "restaurant",
+        "cuisine": "american",
+        "name": "Firefly",
+        "opening_hours": "Tu-Sa 11:00-21:00; Mo,Su off",
+        "phone": "+1-434-202-1050",
+        "website": "https://www.fireflycville.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.467113,
+          38.025781
+        ]
+      },
+      "id": "node/12134539518"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12136187514",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "101",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "check_date": "2026-05-18",
+        "cuisine": "american",
+        "name": "Hamiltons' at First & Main",
+        "opening_hours": "Tu 16:00-20:00; We-Sa 11:30-14:30,16:00-20:00; Su 11:00-14:00",
+        "phone": "+1-434-295-6649",
+        "website": "https://www.hamiltonsrestaurant.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.481532,
+          38.030922
+        ]
+      },
+      "id": "node/12136187514"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12136201072",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "511",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "cuisine": "american",
+        "indoor_seating": "yes",
+        "name": "Oakhart Social Restaurant",
+        "opening_hours": "Tu-Sa 16:30-20:30",
+        "outdoor_seating": "yes",
+        "phone": "+1-434-995-5449",
+        "website": "https://www.oakhartsocial.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.488071,
+          38.031281
+        ]
+      },
+      "id": "node/12136201072"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12136201073",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "513",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "check_date": "2026-05-18",
+        "cuisine": "seafood",
+        "name": "Public Fish and Oyster",
+        "opening_hours": "Mo-Th,Su 16:00-21:00; Fr-Sa 16:00-21:30",
+        "phone": "+1-434-995-5542",
+        "website": "https://www.publicfo.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.488213,
+          38.031178
+        ]
+      },
+      "id": "node/12136201073"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12162413944",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "2244",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Ivy Road",
+        "amenity": "restaurant",
+        "cuisine": "italian",
+        "name": "Vivace Italian Ristorante",
+        "opening_hours": "Mo-Su 16:30-21:30",
+        "website": "https://www.vivacecville.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.5178659,
+          38.0449947
+        ]
+      },
+      "id": "node/12162413944"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12164575769",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "2171",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Ivy Road",
+        "addr:unit": "Ste 13",
+        "amenity": "restaurant",
+        "cuisine": "salvadoran",
+        "name": "El Tio",
+        "opening_hours": "Mo-Sa 08:00-21:00",
+        "website": "https://eltiorestauranteytienda.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.5129966,
+          38.0440646
+        ]
+      },
+      "id": "node/12164575769"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12187362614",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "213",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "2nd Street Southwest",
+        "amenity": "restaurant",
+        "cuisine": "asian",
+        "diet:vegan": "yes",
+        "diet:vegetarian": "yes",
+        "name": "Bang!",
+        "opening_hours": "Su-Th 17:00-21:30; Fr-Sa 17:00-22:00",
+        "phone": "+1-434-984-2264",
+        "source": "esri/USA_NAD_Addresses",
+        "website": "https://www.bangrestaurant.net/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.48305,
+          38.029743
+        ]
+      },
+      "id": "node/12187362614"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12187373119",
+        "addr:city": "Charlottesville",
+        "addr:county": "Albemarle County",
+        "addr:housenumber": "32",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "Mill Creek Drive",
+        "addr:unit": "#102",
+        "amenity": "restaurant",
+        "contact:instagram": "https://www.instagram.com/tangerineskitchen/?hl=en",
+        "cuisine": "thai",
+        "name": "Tangerine's Kitchen"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4962703,
+          38.0012659
+        ]
+      },
+      "id": "node/12187373119"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12187373228",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "2115",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Jefferson Park Avenue",
+        "amenity": "restaurant",
+        "cuisine": "pizza",
+        "name": "Pi-Napo Pizzeria",
+        "opening_hours": "Mo-Su 11:00-21:00",
+        "phone": "+1-434-235-5125",
+        "source": "esri/USA_NAD_Addresses",
+        "website": "https://pinapopizza.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.514925,
+          38.02618
+        ]
+      },
+      "id": "node/12187373228"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12204933595",
+        "addr:county": "Albemarle County",
+        "addr:housenumber": "900",
+        "addr:state": "VA",
+        "addr:street": "Gardens Boulevard",
+        "addr:unit": "500",
+        "amenity": "restaurant",
+        "cuisine": "vietnamese",
+        "name": "Nguyen's Kitchen",
+        "website": "https://www.nguyenskitchenva.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4708307,
+          38.0846035
+        ]
+      },
+      "id": "node/12204933595"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12230226145",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "104",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "14th Street Northwest",
+        "amenity": "restaurant",
+        "cuisine": "chinese",
+        "name": "Beijing Station",
+        "opening_hours": "Mo-Su 11:00-20:30",
+        "phone": "+1-434-234-3877",
+        "website": "https://beijingstation.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4992618,
+          38.0343334
+        ]
+      },
+      "id": "node/12230226145"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12460949551",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "202",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "2nd Street Northwest",
+        "amenity": "restaurant",
+        "cuisine": "sushi",
+        "name": "Now and Zen",
+        "opening_hours": "Tu-Th 17:00-21:00; Fr-Sa 17:00-22:00; Su 17:00-21:00",
+        "phone": "+1-434-971-1177",
+        "website": "https://nowandzencville.square.site/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.481703,
+          38.031999
+        ]
+      },
+      "id": "node/12460949551"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12492581024",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "917",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Preston Avenue",
+        "amenity": "restaurant",
+        "cuisine": "kebab",
+        "name": "Sticks Kebob Shop",
+        "opening_hours": "Mo-Sa 11:00-20:00; Su 12:00-20:00",
+        "phone": "+1-434-295-5262",
+        "website": "https://www.stickskebobshop.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.489766,
+          38.038404
+        ]
+      },
+      "id": "node/12492581024"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12572264952",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "111",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "Water Street East",
+        "addr:unit": "A",
+        "amenity": "restaurant",
+        "cuisine": "vietnamese",
+        "diet:vegan": "yes",
+        "diet:vegetarian": "yes",
+        "email": "julie@vunoodles.com",
+        "name": "Vu Noodles",
+        "opening_hours": "Tu-Sa 11:00-15:00",
+        "phone": "+1-434-465-1267",
+        "website": "https://www.vunoodles.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.481267,
+          38.0306
+        ]
+      },
+      "id": "node/12572264952"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12869852235",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "421",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "Monticello Road",
+        "amenity": "restaurant",
+        "check_date": "2025-05-27",
+        "contact:website": "https://www.mockingbird-cville.com/",
+        "cuisine": "american;southern",
+        "name": "Mockingbird",
+        "note:opening_hours": "Website lists Fr-Sa closing times as 10pm, entrance says 9pm. Going w/ on-the-ground truth (entrance).",
+        "opening_hours": "We-Su 17:00-21:00; Mo-Tu off",
+        "phone": "+1-434-465-6131",
+        "source:opening_hours": "entrance",
+        "website": "https://www.mockingbird-cville.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.474985,
+          38.024543
+        ]
+      },
+      "id": "node/12869852235"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12869852237",
+        "amenity": "restaurant",
+        "check_date": "2025-05-27",
+        "contact:website": "https://www.ciacciashop.com/",
+        "cuisine": "pizza",
+        "name": "Ciaccia Pizza and Focaccia",
+        "opening_hours": "Tu-Th 11:00-15:00; Fr-Sa 11:00-18:00",
+        "opening_hours:signed": "no",
+        "outdoor_seating": "yes",
+        "source:opening_hours": "website"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4752714,
+          38.0249285
+        ]
+      },
+      "id": "node/12869852237"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12869852238",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "814",
+        "addr:postcode": "22902-5728",
+        "addr:state": "VA",
+        "addr:street": "Hinton Avenue",
+        "amenity": "restaurant",
+        "check_date": "2025-05-27",
+        "contact:phone": "+1 434-284-6988",
+        "contact:website": "https://www.thesoutherncrescent.com/",
+        "cuisine": "cajun",
+        "name": "Southern Crescent",
+        "note:opening_hours": "Website (\"Open 4:30 - 9 Wednesday through Sunday\") does not match Fri-Sat closing times posted at the entrance (\"10:00\"). Going w/ on-the-ground truth (entrance).",
+        "opening_hours": "Su,We-Th 16:30-21:00; Fr-Sa 16:30-22:00; Mo-Tu off",
+        "opening_hours:signed": "yes",
+        "outdoor_seating": "yes",
+        "phone": "+1-434-284-5101",
+        "source:opening_hours": "entrance",
+        "website": "https://www.thesoutherncrescent.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.475872,
+          38.024705
+        ]
+      },
+      "id": "node/12869852238"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/12904003431",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "625",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "check_date": "2026-05-18",
+        "cuisine": "mexican",
+        "name": "Mariscos El Barco",
+        "opening_hours": "Mo-Su 11:00-22:00",
+        "outdoor_seating": "yes",
+        "phone": "+1-434-202-2953",
+        "website": "https://www.mariscoselbarcova.com"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.489232,
+          38.031567
+        ]
+      },
+      "id": "node/12904003431"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/13613154669",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "909",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "check_date": "2026-05-18",
+        "cuisine": "asian",
+        "name": "Asian Express",
+        "opening_hours": "Mo,We-Su 10:30-22:00",
+        "phone": "+1-434-979-1888",
+        "website": "http://www.newasianexpress.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4943472,
+          38.0326395
+        ]
+      },
+      "id": "node/13613154669"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/13613154670",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "852",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "addr:unit": "110",
+        "amenity": "restaurant",
+        "check_date": "2026-05-19",
+        "cuisine": "mexican",
+        "name": "Mejicali",
+        "opening_hours": "Mo 17:00-22:00; Tu-We 12:00-22:00; Th-Fr 12:00-01:00; Sa 10:00-01:00; Su 10:00-22:00",
+        "phone": "+1-434-244-2679",
+        "website": "https://mejicalirestaurant.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.492728,
+          38.0319794
+        ]
+      },
+      "id": "node/13613154670"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/13613154691",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "905",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "East Market Street",
+        "amenity": "restaurant",
+        "cuisine": "mexican",
+        "name": "Taqueria El Comalito",
+        "opening_hours": "Tu-Fr 11:00-20:00; Sa 09:00-20:00; Su 09:00-18:00",
+        "phone": "+1-434-227-1936"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4746551,
+          38.0298771
+        ]
+      },
+      "id": "node/13613154691"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/13619316582",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "508",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "Stewart Street",
+        "amenity": "restaurant",
+        "cuisine": "latin_american",
+        "name": "La Michoacana",
+        "not:brand:wikidata": "Q17118857"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4646028,
+          38.0314661
+        ]
+      },
+      "id": "node/13619316582"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/13626812215",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "930",
+        "addr:postcode": "22911",
+        "addr:state": "VA",
+        "addr:street": "Olympia Drive",
+        "addr:unit": "106",
+        "amenity": "restaurant",
+        "brand": "Buffalo Wild Wings",
+        "brand:wikidata": "Q509255",
+        "cuisine": "wings",
+        "name": "Buffalo Wild Wings",
+        "short_name": "BW3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4486613,
+          38.0336306
+        ]
+      },
+      "id": "node/13626812215"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/13650618975",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "245",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "Merchant Walk Avenue",
+        "addr:unit": "200",
+        "amenity": "restaurant",
+        "cuisine": "asian",
+        "name": "Bambu",
+        "not:brand:wikidata": "Q83437245",
+        "website": "https://bambudumplinghouse.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4995597,
+          38.0103629
+        ]
+      },
+      "id": "node/13650618975"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/13818544620",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "1145",
+        "addr:postcode": "22902",
+        "addr:state": "VA",
+        "addr:street": "5th Street Southwest",
+        "amenity": "restaurant",
+        "cuisine": "mexican",
+        "description": "El Ranchero Restaurant Charlottesville, founded in 2023, brings authentic Mexican cuisine to the surrounding areas. We specialize in birthday parties, work events, lunch, dinner, and to-go orders, tacos, quesabirria, carne asada, fajitas, nachos & more.",
+        "email": "elrancherobargrill@gmail.com",
+        "mobile": "+1 434-234-2146",
+        "name": "El Ranchero Restaurant Charlottesville",
+        "opening_hours": "Su 11:30-21:00, Mo-Sa 11:00-22:00",
+        "payment:american_express": "yes",
+        "payment:apple_pay": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "payment:discover_card": "yes",
+        "payment:mastercard": "yes",
+        "payment:samsung_pay": "yes",
+        "payment:visa": "yes",
+        "phone": "+1 434-202-2788",
+        "website": "https://elrancherorestaurantcharlottesvilleva.com/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.5029382,
+          38.0132902
+        ]
+      },
+      "id": "node/13818544620"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/13983890592",
+        "addr:city": "Charlottesville",
+        "addr:housenumber": "416,418",
+        "addr:postcode": "22903",
+        "addr:state": "VA",
+        "addr:street": "West Main Street",
+        "amenity": "restaurant",
+        "cuisine": "korean",
+        "name": "Six Ko Korean Eats"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4873069,
+          38.0304971
+        ]
+      },
+      "id": "node/13983890592"
+    }
+  ]
+}
