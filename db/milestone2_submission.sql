@@ -1,19 +1,15 @@
--- ============================================================================
--- CS 4750 Milestone 2 — Combined SQL submission
--- Project: Charlottesville Restaurant Review App ("Cville Eats")
--- Team: Anthony Gao (ffa9kw), Layne Boehret (jmj7kw), Isaac Lee (chn9bm),
---       Peyton Via (prw3qz)
+-- CS 4750 Milestone 2 - combined SQL submission
+-- Project: Cville Eats (Charlottesville restaurant review app)
+-- Team: Anthony Gao (ffa9kw), Layne Boehret (jmj7kw), Isaac Lee (chn9bm), Peyton Via (prw3qz)
 --
--- Load order: schema -> seed data -> advanced (triggers + procedures) -> app
--- queries (parameterized retrieve/add/update/delete). Run top to bottom to
--- recreate the database used on Google Cloud SQL (MySQL 8.0).
---
+-- Load order: schema, seed data, advanced (triggers + procedures), app queries.
 --   CREATE DATABASE cville_eats CHARACTER SET utf8mb4;
 --   USE cville_eats;
 --   SOURCE this_file.sql;
--- ============================================================================
 
--- ####################### 1. SCHEMA (CREATE TABLE) #######################
+-- 1. Schema
+-- Schema for Cville Eats (12 tables, BCNF). Derived values (avg_rating,
+-- review_count, favorite_count, distance) are computed in queries, not stored.
 
 CREATE TABLE `User` (
     user_id INT PRIMARY KEY AUTO_INCREMENT,
@@ -35,7 +31,7 @@ CREATE TABLE Restaurant (
     CONSTRAINT uq_restaurant_address UNIQUE (name, street, zip_code),
     CONSTRAINT chk_restaurant_latitude CHECK (latitude BETWEEN -90 AND 90),
     CONSTRAINT chk_restaurant_longitude CHECK (longitude BETWEEN -180 AND 180),
-    -- Proposed convention: 1 = $, 2 = $$, 3 = $$$, 4 = $$$$.
+    -- price_range: 1 = $, 2 = $$, 3 = $$$, 4 = $$$$.
     CONSTRAINT chk_restaurant_price CHECK (price_range BETWEEN 1 AND 4)
 );
 
@@ -44,8 +40,7 @@ CREATE TABLE Cuisine (
     cuisine_name VARCHAR(100) NOT NULL UNIQUE
 );
 
--- At most one submitting user per restaurant.
--- Imported restaurants have no row in this table.
+-- One submitting user per restaurant; imported restaurants have no row.
 CREATE TABLE adds_restaurant (
     restaurant_id INT PRIMARY KEY,
     user_id INT NOT NULL,
@@ -64,12 +59,10 @@ CREATE TABLE Restaurant_Hours (
     PRIMARY KEY (restaurant_id, day_of_week),
     CONSTRAINT fk_hours_restaurant FOREIGN KEY (restaurant_id)
         REFERENCES Restaurant (restaurant_id) ON DELETE CASCADE,
-    -- Proposed convention: Monday = 1 through Sunday = 7.
+    -- day_of_week: Monday = 1 through Sunday = 7. Closed days have no row.
     CONSTRAINT chk_hours_day CHECK (day_of_week BETWEEN 1 AND 7),
     CONSTRAINT chk_hours_open CHECK (open_time >= '00:00:00' AND open_time < '24:00:00'),
     CONSTRAINT chk_hours_close CHECK (close_time >= '00:00:00' AND close_time < '24:00:00')
-    -- Closed days have no row. An earlier close time means next-day closing.
-    -- Team must decide how to represent 24-hour opening versus equal times.
 );
 
 CREATE TABLE Serves (
@@ -78,7 +71,6 @@ CREATE TABLE Serves (
     PRIMARY KEY (restaurant_id, cuisine_id),
     CONSTRAINT fk_serves_restaurant FOREIGN KEY (restaurant_id)
         REFERENCES Restaurant (restaurant_id) ON DELETE CASCADE,
-    -- Prevent deleting a cuisine while restaurants still reference it.
     CONSTRAINT fk_serves_cuisine FOREIGN KEY (cuisine_id)
         REFERENCES Cuisine (cuisine_id) ON DELETE RESTRICT
 );
@@ -132,8 +124,7 @@ CREATE TABLE Favorites_Restaurant (
 
 CREATE TABLE Review_Photo (
     review_id INT NOT NULL,
-    -- Bound the URL length because it participates in the primary key.
-    -- Binary collation preserves case distinctions in URL paths.
+    -- Bounded length (part of the PK); binary collation keeps URL case distinct.
     review_photo_url VARCHAR(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
     PRIMARY KEY (review_id, review_photo_url),
     CONSTRAINT fk_review_photo_review FOREIGN KEY (review_id)
@@ -152,23 +143,7 @@ CREATE TABLE Favorites_Meal (
         ON DELETE CASCADE ON UPDATE CASCADE
 );
 
-
--- Implementation notes:
--- 1. Derive average ratings, review counts, favorite counts, and distance in queries.
--- 2. These foreign keys do NOT enforce that every restaurant has a cuisine.
---    Enforce restaurant creation with at least one Serves row, and prevent
---    removal of its last cuisine, through a controlled workflow.
--- 3. Review edit/delete authorization belongs in the application or a controlled
---    database access layer; a user_id foreign key does not check the acting user.
--- 4. Deleting a User also deletes their reviews, photos, favorites, and submission
---    attribution rows. Restaurants and meals remain. Review this proposed policy.
--- 5. Deleting the last favorite does not delete the Meal; hide it in app queries.
--- 6. Lengths, price/day encodings, and unspecified deletion rules are draft choices.
--- 7. CHECK constraints count as ONE advanced command type for the assignment.
---    A second distinct type (such as a trigger or stored procedure) is still needed.
--- 8. This is schema only: dataset inserts, app queries, and migrations are separate.
-
--- ####################### 2. SEED DATA (INSERT) #########################
+-- 2. Seed data
 -- Seed data for the Charlottesville restaurant review app.
 -- Real restaurant/cuisine/hours data: OSM Charlottesville export.
 -- User-generated content (users, reviews, photos, meals, favorites)
@@ -4318,26 +4293,10 @@ INSERT INTO Favorites_Meal (user_id, restaurant_id, meal_name) VALUES
 
 SET FOREIGN_KEY_CHECKS = 1;
 
--- ############ 3. ADVANCED SQL (TRIGGERS + STORED PROCEDURES) ###########
--- ============================================================================
--- Advanced SQL for the Charlottesville restaurant review app.
---
--- The assignment requires at least TWO different advanced command types. This
--- file provides THREE:
---   1. CHECK constraints      -- defined in schema.sql (rating, price, lat/lon,
---                                day_of_week, open/close bounds).
---   2. TRIGGERS               -- below (Meal lifecycle + minimum-cuisine rule).
---   3. STORED PROCEDURES      -- below (atomic add-restaurant, add-review,
---                                restaurant summary).
---
--- MySQL does not implement SQL-standard ASSERTION, so the equivalent
--- cross-row business rules are enforced here with triggers and procedures.
---
--- NOTE for Google Cloud SQL: creating triggers/functions may require the
--- instance flag  log_bin_trust_function_creators = On  (set it in the
--- Cloud SQL instance Flags, or run  SET GLOBAL log_bin_trust_function_creators=1
--- if you have the privilege). Stored procedures do not need the flag.
--- ============================================================================
+-- 3. Advanced SQL (triggers + stored procedures)
+-- Advanced SQL for Cville Eats: triggers and stored procedures.
+-- (CHECK constraints are a third advanced type, defined in schema.sql.)
+-- On Cloud SQL, creating these needs the flag log_bin_trust_function_creators = On.
 
 DROP TRIGGER IF EXISTS trg_favmeal_before_insert;
 DROP TRIGGER IF EXISTS trg_favmeal_after_delete;
@@ -4348,76 +4307,48 @@ DROP PROCEDURE IF EXISTS get_restaurant_summary;
 
 DELIMITER $$
 
--- ----------------------------------------------------------------------------
--- TRIGGER 1: Meal is created the first time a dish is favorited.
--- The design states a Meal row is created the first time a user favorites that
--- dish. This BEFORE INSERT trigger auto-creates the (restaurant_id, meal_name)
--- Meal row if it does not yet exist, so the foreign key on Favorites_Meal is
--- satisfied and the app does not have to insert the Meal separately.
--- ----------------------------------------------------------------------------
+-- A Meal is created the first time a dish is favorited.
 CREATE TRIGGER trg_favmeal_before_insert
 BEFORE INSERT ON Favorites_Meal
 FOR EACH ROW
 BEGIN
     IF NOT EXISTS (
         SELECT 1 FROM Meal
-        WHERE restaurant_id = NEW.restaurant_id
-          AND meal_name = NEW.meal_name
+        WHERE restaurant_id = NEW.restaurant_id AND meal_name = NEW.meal_name
     ) THEN
         INSERT INTO Meal (restaurant_id, meal_name)
         VALUES (NEW.restaurant_id, NEW.meal_name);
     END IF;
 END$$
 
--- ----------------------------------------------------------------------------
--- TRIGGER 2: A dish with no remaining favorites disappears.
--- The design states dishes with no favorites left are hidden and a Meal only
--- exists because users favorite it. When the last favorite for a dish is
--- removed, this AFTER DELETE trigger deletes the now-orphaned Meal row.
--- ----------------------------------------------------------------------------
+-- A dish with no remaining favorites is removed.
 CREATE TRIGGER trg_favmeal_after_delete
 AFTER DELETE ON Favorites_Meal
 FOR EACH ROW
 BEGIN
     IF NOT EXISTS (
         SELECT 1 FROM Favorites_Meal
-        WHERE restaurant_id = OLD.restaurant_id
-          AND meal_name = OLD.meal_name
+        WHERE restaurant_id = OLD.restaurant_id AND meal_name = OLD.meal_name
     ) THEN
         DELETE FROM Meal
-        WHERE restaurant_id = OLD.restaurant_id
-          AND meal_name = OLD.meal_name;
+        WHERE restaurant_id = OLD.restaurant_id AND meal_name = OLD.meal_name;
     END IF;
 END$$
 
--- ----------------------------------------------------------------------------
--- TRIGGER 3: Every restaurant must keep at least one cuisine.
--- The design gives Serves total participation on the Restaurant side (every
--- restaurant serves >= 1 cuisine). This BEFORE DELETE trigger blocks removing
--- a restaurant's last cuisine by raising an error. Deleting a whole restaurant
--- still works: MySQL does not fire triggers for foreign-key CASCADE actions, so
--- this guard applies only to direct DELETEs issued by the app (query 7.6).
--- ----------------------------------------------------------------------------
+-- Every restaurant must keep at least one cuisine (Serves total participation).
+-- Full-restaurant deletes still work: MySQL skips triggers on FK cascade.
 CREATE TRIGGER trg_serves_before_delete
 BEFORE DELETE ON Serves
 FOR EACH ROW
 BEGIN
-    IF (SELECT COUNT(*) FROM Serves
-        WHERE restaurant_id = OLD.restaurant_id) <= 1
-       AND EXISTS (SELECT 1 FROM Restaurant
-                   WHERE restaurant_id = OLD.restaurant_id) THEN
+    IF (SELECT COUNT(*) FROM Serves WHERE restaurant_id = OLD.restaurant_id) <= 1
+       AND EXISTS (SELECT 1 FROM Restaurant WHERE restaurant_id = OLD.restaurant_id) THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'A restaurant must serve at least one cuisine.';
     END IF;
 END$$
 
--- ----------------------------------------------------------------------------
--- PROCEDURE 1: Add a restaurant with a cuisine, atomically.
--- Enforces the business rule that a new restaurant must have at least one
--- cuisine by inserting the Restaurant, its Cuisine (creating the Cuisine row if
--- new), and the Serves link in a single transaction. Optionally records the
--- submitting user in adds_restaurant. Returns the new restaurant_id.
--- ----------------------------------------------------------------------------
+-- Add a restaurant with a cuisine atomically; optionally record the submitter.
 CREATE PROCEDURE add_restaurant_with_cuisine(
     IN  p_name        VARCHAR(200),
     IN  p_street      VARCHAR(255),
@@ -4429,7 +4360,7 @@ CREATE PROCEDURE add_restaurant_with_cuisine(
     IN  p_lon         DECIMAL(10,6),
     IN  p_price       TINYINT,
     IN  p_cuisine     VARCHAR(100),
-    IN  p_user_id     INT,           -- NULL for imported/public restaurants
+    IN  p_user_id     INT,
     OUT p_restaurant_id INT
 )
 BEGIN
@@ -4448,16 +4379,13 @@ BEGIN
             p_lat, p_lon, p_price);
     SET p_restaurant_id = LAST_INSERT_ID();
 
-    -- Find or create the cuisine.
-    SELECT cuisine_id INTO v_cuisine_id
-    FROM Cuisine WHERE cuisine_name = p_cuisine;
+    SELECT cuisine_id INTO v_cuisine_id FROM Cuisine WHERE cuisine_name = p_cuisine;
     IF v_cuisine_id IS NULL THEN
         INSERT INTO Cuisine (cuisine_name) VALUES (p_cuisine);
         SET v_cuisine_id = LAST_INSERT_ID();
     END IF;
 
-    INSERT INTO Serves (restaurant_id, cuisine_id)
-    VALUES (p_restaurant_id, v_cuisine_id);
+    INSERT INTO Serves (restaurant_id, cuisine_id) VALUES (p_restaurant_id, v_cuisine_id);
 
     IF p_user_id IS NOT NULL THEN
         INSERT INTO adds_restaurant (restaurant_id, user_id, add_date)
@@ -4467,11 +4395,7 @@ BEGIN
     COMMIT;
 END$$
 
--- ----------------------------------------------------------------------------
--- PROCEDURE 2: Post a review with validation.
--- Rejects reviews for a nonexistent restaurant or user with a clear message
--- (beyond what the foreign keys report) and stamps today's date.
--- ----------------------------------------------------------------------------
+-- Post a review, validating the user and restaurant exist.
 CREATE PROCEDURE add_review(
     IN  p_user_id       INT,
     IN  p_restaurant_id INT,
@@ -4493,11 +4417,7 @@ BEGIN
     SET p_review_id = LAST_INSERT_ID();
 END$$
 
--- ----------------------------------------------------------------------------
--- PROCEDURE 3: Restaurant summary with all derived attributes.
--- Bundles the detail-page statistics (avg_rating, review_count,
--- favorite_count) that the schema deliberately does not store.
--- ----------------------------------------------------------------------------
+-- Return a restaurant's derived stats.
 CREATE PROCEDURE get_restaurant_summary(IN p_restaurant_id INT)
 BEGIN
     SELECT r.restaurant_id, r.name, r.price_range,
@@ -4513,67 +4433,28 @@ END$$
 
 DELIMITER ;
 
--- ============================================================================
--- Example calls (used by the app):
---   CALL add_restaurant_with_cuisine('Blue Door','55 Elm St','Charlottesville',
---        'VA','22901','+1 434-555-0170',38.03,-78.48,2,'american',1,@new_id);
---   SELECT @new_id;
---   CALL add_review(1, 2, 5, 'Great', 'Loved it', @rid);  SELECT @rid;
---   CALL get_restaurant_summary(1);
--- ============================================================================
+-- 4. Application queries
+-- Application SQL for Cville Eats (non-advanced: retrieve, add, update, delete).
+-- @vars are bound parameters in the app; set here so each statement runs standalone.
 
--- ############## 4. APPLICATION QUERIES (RETRIEVE/ADD/UPD/DEL) ##########
--- ============================================================================
--- Application SQL: all non-advanced commands the app uses.
--- Charlottesville restaurant review app (CS 4750 Milestone 2).
---
--- Parameters shown as @vars so each statement is runnable and testable on its
--- own. In the application these are bound parameters (prepared statements), not
--- string-concatenated values.
---
--- Covers: Retrieve, Add (INSERT), Update, Delete. Table creation lives in
--- schema.sql; the advanced commands (trigger + stored procedures) live in
--- advanced.sql.
--- ============================================================================
+-- Authentication / users
 
-
--- ============================================================================
--- SECTION 1: AUTHENTICATION / USERS
--- ============================================================================
-
--- 1.1 Register a new user (password already hashed by the app).
 SET @username = 'new_diner7', @password_hash = '$2b$12$examplehashexamplehashexamplehashexamplehashexampleX';
-INSERT INTO `User` (username, password_hash)
-VALUES (@username, @password_hash);
+INSERT INTO `User` (username, password_hash) VALUES (@username, @password_hash);
 
--- 1.2 Look up a user by username for login (app compares the hash itself).
-SET @username = 'new_diner7';
-SELECT user_id, username, password_hash
-FROM `User`
-WHERE username = @username;
+SELECT user_id, username, password_hash FROM `User` WHERE username = @username;
 
--- 1.3 Check whether a username is already taken (registration validation).
-SET @username = 'new_diner7';
 SELECT EXISTS(SELECT 1 FROM `User` WHERE username = @username) AS taken;
 
--- 1.4 Change a user's password.
 SET @user_id = 1, @password_hash = '$2b$12$newhashnewhashnewhashnewhashnewhashnewhashnewhashnewY';
-UPDATE `User`
-SET password_hash = @password_hash
-WHERE user_id = @user_id;
+UPDATE `User` SET password_hash = @password_hash WHERE user_id = @user_id;
 
--- 1.5 Delete a user account (cascades to their reviews, photos, favorites,
---     and add attributions via ON DELETE CASCADE).
 SET @user_id = 999999;
 DELETE FROM `User` WHERE user_id = @user_id;
 
+-- Restaurant search and browse
 
--- ============================================================================
--- SECTION 2: RESTAURANT SEARCH & BROWSE (RETRIEVE)
--- ============================================================================
-
--- 2.1 Search restaurants by name or cuisine, with optional price filter,
---     showing derived avg_rating and review_count, sorted by rating.
+-- Search by name or cuisine, with price filter and derived rating/review count.
 SET @q = 'pizza', @max_price = 4;
 SELECT r.restaurant_id, r.name, r.street, r.city, r.price_range,
        ROUND(AVG(rv.rating), 2) AS avg_rating,
@@ -4588,8 +4469,7 @@ GROUP BY r.restaurant_id
 ORDER BY avg_rating DESC, review_count DESC
 LIMIT 50;
 
--- 2.2 Nearby restaurants: derived distance (miles) from a reference point via
---     the haversine formula. 3958.8 = Earth radius in miles.
+-- Nearby restaurants: derived distance in miles (haversine).
 SET @ref_lat = 38.0293, @ref_lon = -78.4767, @radius_miles = 2.0;
 SELECT r.restaurant_id, r.name, r.street, r.price_range,
        ROUND(3958.8 * ACOS(
@@ -4602,7 +4482,7 @@ HAVING distance_miles <= @radius_miles
 ORDER BY distance_miles ASC
 LIMIT 50;
 
--- 2.3 Filter restaurants that serve a specific cuisine.
+-- Restaurants serving a given cuisine.
 SET @cuisine = 'thai';
 SELECT r.restaurant_id, r.name, r.city, r.price_range
 FROM Restaurant r
@@ -4611,8 +4491,7 @@ JOIN Cuisine c ON c.cuisine_id = s.cuisine_id
 WHERE c.cuisine_name = @cuisine
 ORDER BY r.name;
 
--- 2.4 Restaurants open right now (given a day-of-week 1-7 and a time).
---     Handles normal hours and ranges that close after midnight.
+-- Restaurants open now (day 1-7, time), handling after-midnight closing.
 SET @dow = 5, @now = '19:30:00';
 SELECT DISTINCT r.restaurant_id, r.name, h.open_time, h.close_time
 FROM Restaurant r
@@ -4622,10 +4501,9 @@ WHERE h.day_of_week = @dow
      OR (h.open_time >  h.close_time AND (@now >= h.open_time OR @now <= h.close_time)) )
 ORDER BY r.name;
 
--- 2.5 Top-rated restaurants overall (min 3 reviews to qualify).
+-- Top-rated restaurants (min 3 reviews).
 SELECT r.restaurant_id, r.name,
-       ROUND(AVG(rv.rating), 2) AS avg_rating,
-       COUNT(*) AS review_count
+       ROUND(AVG(rv.rating), 2) AS avg_rating, COUNT(*) AS review_count
 FROM Restaurant r
 JOIN Review rv ON rv.restaurant_id = r.restaurant_id
 GROUP BY r.restaurant_id
@@ -4633,119 +4511,71 @@ HAVING review_count >= 3
 ORDER BY avg_rating DESC, review_count DESC
 LIMIT 10;
 
+-- Restaurant detail page
 
--- ============================================================================
--- SECTION 3: RESTAURANT DETAIL PAGE (RETRIEVE)
--- ============================================================================
-
--- 3.1 Core restaurant record plus derived avg_rating, review_count,
---     favorite_count.
 SET @restaurant_id = 1;
+
+-- Core record plus derived avg_rating, review_count, favorite_count.
 SELECT r.*,
-       ROUND((SELECT AVG(rating) FROM Review WHERE restaurant_id = r.restaurant_id), 2)
-           AS avg_rating,
-       (SELECT COUNT(*) FROM Review WHERE restaurant_id = r.restaurant_id)
-           AS review_count,
-       (SELECT COUNT(*) FROM Favorites_Restaurant WHERE restaurant_id = r.restaurant_id)
-           AS favorite_count
+       ROUND((SELECT AVG(rating) FROM Review WHERE restaurant_id = r.restaurant_id), 2) AS avg_rating,
+       (SELECT COUNT(*) FROM Review WHERE restaurant_id = r.restaurant_id) AS review_count,
+       (SELECT COUNT(*) FROM Favorites_Restaurant WHERE restaurant_id = r.restaurant_id) AS favorite_count
 FROM Restaurant r
 WHERE r.restaurant_id = @restaurant_id;
 
--- 3.2 Cuisines served by a restaurant.
-SET @restaurant_id = 1;
 SELECT c.cuisine_name
-FROM Serves s
-JOIN Cuisine c ON c.cuisine_id = s.cuisine_id
+FROM Serves s JOIN Cuisine c ON c.cuisine_id = s.cuisine_id
 WHERE s.restaurant_id = @restaurant_id
 ORDER BY c.cuisine_name;
 
--- 3.3 Weekly hours for a restaurant (ordered Monday..Sunday).
-SET @restaurant_id = 1;
 SELECT day_of_week, open_time, close_time
-FROM Restaurant_Hours
-WHERE restaurant_id = @restaurant_id
-ORDER BY day_of_week;
+FROM Restaurant_Hours WHERE restaurant_id = @restaurant_id ORDER BY day_of_week;
 
--- 3.4 Reviews for a restaurant, newest first, with author username.
-SET @restaurant_id = 1;
 SELECT rv.review_id, u.username, rv.rating, rv.review_date, rv.title, rv.body
-FROM Review rv
-JOIN `User` u ON u.user_id = rv.user_id
+FROM Review rv JOIN `User` u ON u.user_id = rv.user_id
 WHERE rv.restaurant_id = @restaurant_id
 ORDER BY rv.review_date DESC, rv.review_id DESC;
 
--- 3.5 Photos attached to a single review.
 SET @review_id = 1;
-SELECT review_photo_url
-FROM Review_Photo
-WHERE review_id = @review_id;
+SELECT review_photo_url FROM Review_Photo WHERE review_id = @review_id;
 
--- 3.6 Restaurant photos uploaded by users.
-SET @restaurant_id = 1;
 SELECT p.photo_id, u.username, p.photo_url, p.caption, p.upload_date
-FROM Restaurant_Photo p
-JOIN `User` u ON u.user_id = p.user_id
+FROM Restaurant_Photo p JOIN `User` u ON u.user_id = p.user_id
 WHERE p.restaurant_id = @restaurant_id
 ORDER BY p.upload_date DESC;
 
--- 3.7 Popular dishes: top meals ranked by derived favorite_count.
---     Dishes with zero favorites never appear (INNER JOIN hides them).
-SET @restaurant_id = 1, @top_n = 5;
-SELECT m.meal_name, m.description,
-       COUNT(fm.user_id) AS favorite_count
+-- Popular dishes ranked by derived favorite_count.
+SELECT m.meal_name, m.description, COUNT(fm.user_id) AS favorite_count
 FROM Meal m
-JOIN Favorites_Meal fm
-     ON fm.restaurant_id = m.restaurant_id AND fm.meal_name = m.meal_name
+JOIN Favorites_Meal fm ON fm.restaurant_id = m.restaurant_id AND fm.meal_name = m.meal_name
 WHERE m.restaurant_id = @restaurant_id
 GROUP BY m.restaurant_id, m.meal_name
 ORDER BY favorite_count DESC
 LIMIT 5;
 
--- 3.8 Was this restaurant user-submitted, and by whom?
-SET @restaurant_id = 1;
 SELECT u.username, a.add_date
-FROM adds_restaurant a
-JOIN `User` u ON u.user_id = a.user_id
+FROM adds_restaurant a JOIN `User` u ON u.user_id = a.user_id
 WHERE a.restaurant_id = @restaurant_id;
 
+-- User profile
 
--- ============================================================================
--- SECTION 4: USER PROFILE (RETRIEVE)
--- ============================================================================
-
--- 4.1 A user's own reviews.
 SET @user_id = 1;
+
 SELECT rv.review_id, r.name AS restaurant, rv.rating, rv.review_date, rv.title
-FROM Review rv
-JOIN Restaurant r ON r.restaurant_id = rv.restaurant_id
-WHERE rv.user_id = @user_id
-ORDER BY rv.review_date DESC;
+FROM Review rv JOIN Restaurant r ON r.restaurant_id = rv.restaurant_id
+WHERE rv.user_id = @user_id ORDER BY rv.review_date DESC;
 
--- 4.2 A user's favorite restaurants.
-SET @user_id = 1;
 SELECT r.restaurant_id, r.name, r.city, r.price_range
-FROM Favorites_Restaurant f
-JOIN Restaurant r ON r.restaurant_id = f.restaurant_id
-WHERE f.user_id = @user_id
-ORDER BY r.name;
+FROM Favorites_Restaurant f JOIN Restaurant r ON r.restaurant_id = f.restaurant_id
+WHERE f.user_id = @user_id ORDER BY r.name;
 
--- 4.3 A user's favorite meals (dish + its restaurant).
-SET @user_id = 1;
 SELECT r.name AS restaurant, fm.meal_name
-FROM Favorites_Meal fm
-JOIN Restaurant r ON r.restaurant_id = fm.restaurant_id
-WHERE fm.user_id = @user_id
-ORDER BY r.name, fm.meal_name;
+FROM Favorites_Meal fm JOIN Restaurant r ON r.restaurant_id = fm.restaurant_id
+WHERE fm.user_id = @user_id ORDER BY r.name, fm.meal_name;
 
+-- Add data
 
--- ============================================================================
--- SECTION 5: ADD DATA (INSERT)
--- ============================================================================
-
--- 5.1 Add a restaurant via the Add Restaurant form, then attribute it to the
---     submitting user and give it at least one cuisine. (A stored procedure in
---     advanced.sql wraps this as a single transaction; these are the raw
---     statements.)
+-- Add a restaurant, attribute it to the user, give it a cuisine.
 SET @name = 'Test Kitchen', @street = '100 Main St', @city = 'Charlottesville',
     @state = 'VA', @zip = '22902', @phone = '+1 434-555-0100',
     @lat = 38.0300, @lon = -78.4800, @price = 2;
@@ -4758,118 +4588,78 @@ SET @user_id = 1;
 INSERT INTO adds_restaurant (restaurant_id, user_id, add_date)
 VALUES (@restaurant_id, @user_id, CURDATE());
 
--- Attach a cuisine, creating the Cuisine row if needed.
 SET @cuisine = 'american';
-INSERT INTO Cuisine (cuisine_name)
-VALUES (@cuisine)
+INSERT INTO Cuisine (cuisine_name) VALUES (@cuisine)
 ON DUPLICATE KEY UPDATE cuisine_id = LAST_INSERT_ID(cuisine_id);
-INSERT INTO Serves (restaurant_id, cuisine_id)
-VALUES (@restaurant_id, LAST_INSERT_ID());
+INSERT INTO Serves (restaurant_id, cuisine_id) VALUES (@restaurant_id, LAST_INSERT_ID());
 
--- 5.2 Add opening hours for one day.
-SET @restaurant_id = 1, @dow = 1, @open = '11:00:00', @close = '21:00:00';
+SET @dow = 1, @open = '11:00:00', @close = '21:00:00';
 INSERT INTO Restaurant_Hours (restaurant_id, day_of_week, open_time, close_time)
 VALUES (@restaurant_id, @dow, @open, @close);
 
--- 5.3 Post a review.
-SET @user_id = 1, @restaurant_id = 2, @rating = 5,
-    @title = 'Excellent', @body = 'Fresh food and quick service.';
+SET @user_id = 1, @rating = 5, @title = 'Excellent', @body = 'Fresh food and quick service.';
 INSERT INTO Review (user_id, restaurant_id, rating, review_date, title, body)
 VALUES (@user_id, @restaurant_id, @rating, CURDATE(), @title, @body);
 SET @review_id = LAST_INSERT_ID();
 
--- 5.4 Attach a photo to that review.
 SET @url = 'https://cdn.example.com/reviews/new_1.jpg';
-INSERT INTO Review_Photo (review_id, review_photo_url)
-VALUES (@review_id, @url);
+INSERT INTO Review_Photo (review_id, review_photo_url) VALUES (@review_id, @url);
 
--- 5.5 Upload a restaurant photo.
-SET @user_id = 1, @restaurant_id = 2,
-    @url = 'https://cdn.example.com/restaurants/2_new.jpg', @caption = 'Patio';
+SET @url = 'https://cdn.example.com/restaurants/new.jpg', @caption = 'Patio';
 INSERT INTO Restaurant_Photo (user_id, restaurant_id, photo_url, caption, upload_date)
 VALUES (@user_id, @restaurant_id, @url, @caption, CURDATE());
 
--- 5.6 Favorite a restaurant (idempotent: ignore if already favorited).
-SET @user_id = 1, @restaurant_id = 3;
 INSERT IGNORE INTO Favorites_Restaurant (user_id, restaurant_id)
 VALUES (@user_id, @restaurant_id);
 
--- 5.7 Favorite a dish. The Meal row is created the first time anyone favorites
---     it (a trigger in advanced.sql enforces this). App inserts the Meal, then
---     the favorite.
-SET @restaurant_id = 2, @meal_name = 'Margherita Pizza';
+-- Favoriting a dish; the Meal row is created by a trigger if it is new.
+SET @meal_name = 'Margherita Pizza';
 INSERT IGNORE INTO Meal (restaurant_id, meal_name) VALUES (@restaurant_id, @meal_name);
-SET @user_id = 1;
 INSERT IGNORE INTO Favorites_Meal (user_id, restaurant_id, meal_name)
 VALUES (@user_id, @restaurant_id, @meal_name);
 
+-- Update data
 
--- ============================================================================
--- SECTION 6: UPDATE DATA
--- ============================================================================
-
--- 6.1 Edit a review (only the author may edit; app checks user_id, and the
---     WHERE clause enforces it defensively).
 SET @review_id = 1, @user_id = 1, @rating = 4,
     @title = 'Updated after a second visit', @body = 'Still good.';
 UPDATE Review
 SET rating = @rating, title = @title, body = @body, review_date = CURDATE()
 WHERE review_id = @review_id AND user_id = @user_id;
 
--- 6.2 Update restaurant details (e.g. corrected phone / price).
 SET @restaurant_id = 1, @phone = '+1 434-555-0199', @price = 3;
-UPDATE Restaurant
-SET phone = @phone, price_range = @price
+UPDATE Restaurant SET phone = @phone, price_range = @price
 WHERE restaurant_id = @restaurant_id;
 
--- 6.3 Change hours for a given day.
 SET @restaurant_id = 1, @dow = 1, @open = '10:00:00', @close = '22:00:00';
-UPDATE Restaurant_Hours
-SET open_time = @open, close_time = @close
+UPDATE Restaurant_Hours SET open_time = @open, close_time = @close
 WHERE restaurant_id = @restaurant_id AND day_of_week = @dow;
 
--- 6.4 Edit a photo caption.
 SET @photo_id = 1, @user_id = 1, @caption = 'Updated caption';
-UPDATE Restaurant_Photo
-SET caption = @caption
+UPDATE Restaurant_Photo SET caption = @caption
 WHERE photo_id = @photo_id AND user_id = @user_id;
 
+-- Delete data
 
--- ============================================================================
--- SECTION 7: DELETE DATA
--- ============================================================================
-
--- 7.1 Delete a review (author only). Cascades to its Review_Photo rows.
 SET @review_id = 999999, @user_id = 1;
 DELETE FROM Review WHERE review_id = @review_id AND user_id = @user_id;
 
--- 7.2 Remove a single photo from a review.
 SET @review_id = 999999, @url = 'https://cdn.example.com/reviews/x.jpg';
 DELETE FROM Review_Photo WHERE review_id = @review_id AND review_photo_url = @url;
 
--- 7.3 Delete a restaurant photo (owner only).
 SET @photo_id = 999999, @user_id = 1;
 DELETE FROM Restaurant_Photo WHERE photo_id = @photo_id AND user_id = @user_id;
 
--- 7.4 Unfavorite a restaurant (deletes only the link).
 SET @user_id = 1, @restaurant_id = 3;
-DELETE FROM Favorites_Restaurant
-WHERE user_id = @user_id AND restaurant_id = @restaurant_id;
+DELETE FROM Favorites_Restaurant WHERE user_id = @user_id AND restaurant_id = @restaurant_id;
 
--- 7.5 Unfavorite a meal (deletes only the link; a trigger removes the Meal row
---     if it was the last favorite, per the design).
+-- A trigger removes the Meal row if this was its last favorite.
 SET @user_id = 1, @restaurant_id = 2, @meal_name = 'Margherita Pizza';
 DELETE FROM Favorites_Meal
-WHERE user_id = @user_id AND restaurant_id = @restaurant_id
-  AND meal_name = @meal_name;
+WHERE user_id = @user_id AND restaurant_id = @restaurant_id AND meal_name = @meal_name;
 
--- 7.6 Remove a cuisine from a restaurant. A trigger (advanced.sql) blocks this
---     when it is the restaurant's last cuisine; here restaurant 4 serves two.
+-- A trigger blocks this if it is the restaurant's last cuisine.
 SET @restaurant_id = 4, @cuisine_id = 4;
-DELETE FROM Serves
-WHERE restaurant_id = @restaurant_id AND cuisine_id = @cuisine_id;
+DELETE FROM Serves WHERE restaurant_id = @restaurant_id AND cuisine_id = @cuisine_id;
 
--- 7.7 Delete a restaurant entirely (cascades to hours, serves, reviews,
---     photos, meals, favorites, and add attribution).
 SET @restaurant_id = 999999;
 DELETE FROM Restaurant WHERE restaurant_id = @restaurant_id;
