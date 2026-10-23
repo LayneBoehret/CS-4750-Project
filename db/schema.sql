@@ -1,3 +1,5 @@
+-- Schema for Cville Eats (12 tables, BCNF). Derived values (avg_rating,
+-- review_count, favorite_count, distance) are computed in queries, not stored.
 
 CREATE TABLE `User` (
     user_id INT PRIMARY KEY AUTO_INCREMENT,
@@ -19,7 +21,7 @@ CREATE TABLE Restaurant (
     CONSTRAINT uq_restaurant_address UNIQUE (name, street, zip_code),
     CONSTRAINT chk_restaurant_latitude CHECK (latitude BETWEEN -90 AND 90),
     CONSTRAINT chk_restaurant_longitude CHECK (longitude BETWEEN -180 AND 180),
-    -- Proposed convention: 1 = $, 2 = $$, 3 = $$$, 4 = $$$$.
+    -- price_range: 1 = $, 2 = $$, 3 = $$$, 4 = $$$$.
     CONSTRAINT chk_restaurant_price CHECK (price_range BETWEEN 1 AND 4)
 );
 
@@ -28,8 +30,7 @@ CREATE TABLE Cuisine (
     cuisine_name VARCHAR(100) NOT NULL UNIQUE
 );
 
--- At most one submitting user per restaurant.
--- Imported restaurants have no row in this table.
+-- One submitting user per restaurant; imported restaurants have no row.
 CREATE TABLE adds_restaurant (
     restaurant_id INT PRIMARY KEY,
     user_id INT NOT NULL,
@@ -48,12 +49,10 @@ CREATE TABLE Restaurant_Hours (
     PRIMARY KEY (restaurant_id, day_of_week),
     CONSTRAINT fk_hours_restaurant FOREIGN KEY (restaurant_id)
         REFERENCES Restaurant (restaurant_id) ON DELETE CASCADE,
-    -- Proposed convention: Monday = 1 through Sunday = 7.
+    -- day_of_week: Monday = 1 through Sunday = 7. Closed days have no row.
     CONSTRAINT chk_hours_day CHECK (day_of_week BETWEEN 1 AND 7),
     CONSTRAINT chk_hours_open CHECK (open_time >= '00:00:00' AND open_time < '24:00:00'),
     CONSTRAINT chk_hours_close CHECK (close_time >= '00:00:00' AND close_time < '24:00:00')
-    -- Closed days have no row. An earlier close time means next-day closing.
-    -- Team must decide how to represent 24-hour opening versus equal times.
 );
 
 CREATE TABLE Serves (
@@ -62,7 +61,6 @@ CREATE TABLE Serves (
     PRIMARY KEY (restaurant_id, cuisine_id),
     CONSTRAINT fk_serves_restaurant FOREIGN KEY (restaurant_id)
         REFERENCES Restaurant (restaurant_id) ON DELETE CASCADE,
-    -- Prevent deleting a cuisine while restaurants still reference it.
     CONSTRAINT fk_serves_cuisine FOREIGN KEY (cuisine_id)
         REFERENCES Cuisine (cuisine_id) ON DELETE RESTRICT
 );
@@ -116,8 +114,7 @@ CREATE TABLE Favorites_Restaurant (
 
 CREATE TABLE Review_Photo (
     review_id INT NOT NULL,
-    -- Bound the URL length because it participates in the primary key.
-    -- Binary collation preserves case distinctions in URL paths.
+    -- Bounded length (part of the PK); binary collation keeps URL case distinct.
     review_photo_url VARCHAR(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
     PRIMARY KEY (review_id, review_photo_url),
     CONSTRAINT fk_review_photo_review FOREIGN KEY (review_id)
@@ -135,19 +132,3 @@ CREATE TABLE Favorites_Meal (
         REFERENCES Meal (restaurant_id, meal_name)
         ON DELETE CASCADE ON UPDATE CASCADE
 );
-
-
--- Implementation notes:
--- 1. Derive average ratings, review counts, favorite counts, and distance in queries.
--- 2. These foreign keys do NOT enforce that every restaurant has a cuisine.
---    Enforce restaurant creation with at least one Serves row, and prevent
---    removal of its last cuisine, through a controlled workflow.
--- 3. Review edit/delete authorization belongs in the application or a controlled
---    database access layer; a user_id foreign key does not check the acting user.
--- 4. Deleting a User also deletes their reviews, photos, favorites, and submission
---    attribution rows. Restaurants and meals remain. Review this proposed policy.
--- 5. Deleting the last favorite does not delete the Meal; hide it in app queries.
--- 6. Lengths, price/day encodings, and unspecified deletion rules are draft choices.
--- 7. CHECK constraints count as ONE advanced command type for the assignment.
---    A second distinct type (such as a trigger or stored procedure) is still needed.
--- 8. This is schema only: dataset inserts, app queries, and migrations are separate.
