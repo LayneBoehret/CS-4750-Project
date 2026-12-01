@@ -31,6 +31,13 @@ mysql -u root -p cville_eats < db/advanced.sql
 
 ## Run
 
+MySQL is a background service, not auto-start on this machine - turn it on before running the app, off when done:
+
+```powershell
+net start MySQL80
+net stop MySQL80
+```
+
 ```powershell
 .\.venv\Scripts\Activate.ps1
 flask --app app run --debug
@@ -47,6 +54,7 @@ Pages: `/` top rated, `/restaurants` all of them, `/restaurants/<id>` detail.
 - **`mysql` not recognized** - add `C:\Program Files\MySQL\MySQL Server 8.0\bin` to PATH,
   then fully restart VS Code (a new terminal tab is not enough).
 - **Database connection error** - MySQL isn't running: `net start MySQL80`
+- **`net start`/`net stop` says access denied** - run that PowerShell as Administrator
 - **Address already in use** - app already running, or use `--port 5001`
 - **Password with `$` or a backtick** - fine for the app, but don't `source .env` in bash, it mangles it.
 
