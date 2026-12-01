@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}All Restaurants - Cville Eats{% endblock %}
+{% block content %}
+<h2>All Restaurants ({{ restaurants|length }})</h2>
+<table border="1" cellpadding="4">
+  <tr><th>Name</th><th>City</th><th>Price</th></tr>
+  {% for r in restaurants %}
+  <tr>
+    <td><a href="{{ url_for('restaurant_detail', restaurant_id=r.restaurant_id) }}">{{ r.name }}</a></td>
+    <td>{{ r.city }}</td>
+    <td>{{ r.price_range }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

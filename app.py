@@ -1,0 +1,113 @@
+"""Cville Eats - minimal local Flask app.
+
+All SQL in this file is hand-written and copied from db/queries.sql.
+PyMySQL is a driver: it sends these statements to MySQL unchanged and
+substitutes only the %s parameter values. Nothing generates SQL.
+"""
+
+import os
+
+import pymysql
+from dotenv import load_dotenv
+from flask import Flask, abort, render_template
+
+load_dotenv()
+
+app = Flask(__name__)
+
+
+def get_conn():
+    return pymysql.connect(
+        host=os.environ.get("DB_HOST", "127.0.0.1"),
+        port=int(os.environ.get("DB_PORT", 3306)),
+        user=os.environ.get("DB_USER", "root"),
+        password=os.environ.get("DB_PASS", ""),
+        database=os.environ.get("DB_NAME", "cville_eats"),
+        charset="utf8mb4",
+        cursorclass=pymysql.cursors.DictCursor,
+    )
+
+
+def query(sql, params=()):
+    """Run a SELECT and return all rows. Params are bound, never interpolated."""
+    conn = get_conn()
+    try:
+        with conn.cursor() as cur:
+            cur.execute(sql, params)
+            return cur.fetchall()
+    finally:
+        conn.close()
+
+
+def query_one(sql, params=()):
+    rows = query(sql, params)
+    return rows[0] if rows else None
+
+
+# --- SQL (from db/queries.sql, @vars replaced by %s) ---------------------
+
+SQL_TOP_RATED = """
+SELECT r.restaurant_id, r.name,
+       ROUND(AVG(rv.rating), 2) AS avg_rating, COUNT(*) AS review_count
+FROM Restaurant r
+JOIN Review rv ON rv.restaurant_id = r.restaurant_id
+GROUP BY r.restaurant_id
+HAVING review_count >= 3
+ORDER BY avg_rating DESC, review_count DESC
+LIMIT 10
+"""
+
+SQL_ALL_RESTAURANTS = """
+SELECT restaurant_id, name, city, price_range
+FROM Restaurant
+ORDER BY name
+LIMIT 100
+"""
+
+SQL_RESTAURANT = """
+SELECT r.*,
+       ROUND((SELECT AVG(rating) FROM Review WHERE restaurant_id = r.restaurant_id), 2) AS avg_rating,
+       (SELECT COUNT(*) FROM Review WHERE restaurant_id = r.restaurant_id) AS review_count,
+       (SELECT COUNT(*) FROM Favorites_Restaurant WHERE restaurant_id = r.restaurant_id) AS favorite_count
+FROM Restaurant r
+WHERE r.restaurant_id = %s
+"""
+
+SQL_CUISINES = """
+SELECT c.cuisine_name
+FROM Serves s JOIN Cuisine c ON c.cuisine_id = s.cuisine_id
+WHERE s.restaurant_id = %s
+ORDER BY c.cuisine_name
+"""
+
+SQL_REVIEWS = """
+SELECT rv.review_id, u.username, rv.rating, rv.review_date, rv.title, rv.body
+FROM Review rv JOIN `User` u ON u.user_id = rv.user_id
+WHERE rv.restaurant_id = %s
+ORDER BY rv.review_date DESC, rv.review_id DESC
+"""
+
+
+# --- Routes -------------------------------------------------------------
+
+@app.route("/")
+def index():
+    return render_template("index.html", restaurants=query(SQL_TOP_RATED))
+
+
+@app.route("/restaurants")
+def restaurants():
+    return render_template("restaurants.html", restaurants=query(SQL_ALL_RESTAURANTS))
+
+
+@app.route("/restaurants/<int:restaurant_id>")
+def restaurant_detail(restaurant_id):
+    restaurant = query_one(SQL_RESTAURANT, (restaurant_id,))
+    if restaurant is None:
+        abort(404)
+    return render_template(
+        "detail.html",
+        restaurant=restaurant,
+        cuisines=query(SQL_CUISINES, (restaurant_id,)),
+        reviews=query(SQL_REVIEWS, (restaurant_id,)),
+    )

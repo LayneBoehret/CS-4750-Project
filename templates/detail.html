@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ restaurant.name }} - Cville Eats{% endblock %}
+{% block content %}
+<h2>{{ restaurant.name }}</h2>
+
+<p>
+  {{ restaurant.street }}, {{ restaurant.city }}, {{ restaurant.state }} {{ restaurant.zip_code }}<br>
+  Phone: {{ restaurant.phone or 'n/a' }}<br>
+  Price range: {{ restaurant.price_range }}<br>
+  Average rating: {{ restaurant.avg_rating or 'no ratings' }}
+  ({{ restaurant.review_count }} reviews, {{ restaurant.favorite_count }} favorites)
+</p>
+
+<h3>Cuisines</h3>
+<ul>
+  {% for c in cuisines %}<li>{{ c.cuisine_name }}</li>{% endfor %}
+</ul>
+
+<h3>Reviews ({{ reviews|length }})</h3>
+{% if reviews %}
+<ul>
+  {% for rv in reviews %}
+  <li>
+    <strong>{{ rv.title or '(no title)' }}</strong> &mdash;
+    {{ rv.rating }}/5 by {{ rv.username }} on {{ rv.review_date }}
+    {% if rv.body %}<br>{{ rv.body }}{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>No reviews yet.</p>
+{% endif %}
+{% endblock %}

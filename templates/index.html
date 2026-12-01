@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Top Rated - Cville Eats{% endblock %}
+{% block content %}
+<h2>Top Rated Restaurants</h2>
+<table border="1" cellpadding="4">
+  <tr><th>Name</th><th>Avg Rating</th><th>Reviews</th></tr>
+  {% for r in restaurants %}
+  <tr>
+    <td><a href="{{ url_for('restaurant_detail', restaurant_id=r.restaurant_id) }}">{{ r.name }}</a></td>
+    <td>{{ r.avg_rating }}</td>
+    <td>{{ r.review_count }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% if not restaurants %}<p>No restaurants found.</p>{% endif %}
+{% endblock %}
