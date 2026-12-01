@@ -1,13 +1,13 @@
 # Cville Eats
 
-Flask app over our MySQL database. Runs locally only. Does NOT touch the GCP database.
+Flask app over our MySQL database. Runs locally only. Doesn't touch the GCP database.
 
 ## Need installed
 
 - Python 3
 - MySQL Community Server 8.0 (Windows: "MySQL Installer", pick **Server only**)
 
-Flask renders the pages itself, so there is no separate front end to start. One command runs everything.
+Flask renders the pages, so there is no separate front end to start. One command runs everything.
 
 ## Setup (once)
 
@@ -60,4 +60,4 @@ Pages: `/` top rated, `/restaurants` all of them, `/restaurants/<id>` detail.
 
 ## Notes
 
-All SQL is hand-written in `app.py`, copied from `db/queries.sql`. No ORM - don't add one.
+All SQL is hand-written in `app.py`, copied from `db/queries.sql`. No ORM - don't add any cus the sql has to be ours (milestone 2).
