@@ -1,4 +1,4 @@
 Flask
 PyMySQL
 python-dotenv
-bcrypt
+
