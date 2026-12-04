@@ -10,6 +10,8 @@ import os
 import pymysql
 from dotenv import load_dotenv
 from flask import Flask, abort, render_template,request,flash, redirect
+import bcrypt
+
 
 
 load_dotenv()
@@ -43,6 +45,18 @@ def query(sql, params=()):
 def query_one(sql, params=()):
     rows = query(sql, params)
     return rows[0] if rows else None
+def query_insert(sql,params=()):
+    conn = get_conn()
+    try:
+        with conn.cursor() as cur:
+            cur.execute(sql, params)
+            conn.commit()
+    except Exception as e:
+        conn.rollback()
+
+    finally:
+        conn.close()
+
 
 
 # --- SQL (from db/queries.sql, @vars replaced by %s) ---------------------
@@ -94,12 +108,31 @@ WHERE rv.restaurant_id = %s
 ORDER BY rv.review_date DESC, rv.review_id DESC
 """
 
+INSERT_USER= """
+Insert into User (username,password_hash)
+Values (%s,%s)
+
+
+"""
+
 
 # --- Routes -------------------------------------------------------------
 
-@app.route("/")
+@app.route("/", methods=["POST","GET"])
 def login():
+    if request.method == "POST":
+            username= request.form.get("username").lower()
+            password= request.form.get("password").encode("utf-8")
+
+            check_user=query_one(SQL_USERS,(username,))
+            if(check_user and bcrypt.checkpw(password,check_user["password_hash"].encode("utf-8"))):
+                return render_template("index.html",restaurants=query(SQL_TOP_RATED))
+            else:
+                 return render_template("login.html", error = "Incorrect password or Username")
     return render_template("login.html")
+
+
+   
 @app.route("/home")
 def index():
     return render_template("index.html", restaurants=query(SQL_TOP_RATED))
@@ -107,7 +140,7 @@ def index():
 @app.route("/register", methods=["POST","GET"])
 def register():
     if request.method== "POST":
-        username= request.form.get("username")
+        username= request.form.get("username").lower()
         password= request.form.get("password")
         user_Taken=query_one(SQL_USERS,(username,))
         if user_Taken:
@@ -115,7 +148,11 @@ def register():
 
             return render_template("register.html", error= "Username already exists please try something different")
         else:
-            return redirect("/login")
+            hash= bcrypt.hashpw(password.encode("utf-8"),bcrypt.gensalt())
+            query_insert(INSERT_USER,(username,hash))
+
+
+            return render_template("register.html", success= "User added return to Login")
 
 
     return render_template("register.html", restaurants=query(SQL_TOP_RATED))

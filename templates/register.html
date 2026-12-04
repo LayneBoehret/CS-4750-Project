@@ -26,6 +26,14 @@
                         
                     
             {% endif %}
+            {% if success %}
+
+                
+                <h2 class ="card-body text-success p-1 mb-3"> {{success}}</h2>
+
+                        
+                    
+            {% endif %}
             <div class="card shadow border-0">
                 <div class="card-body p-4">
 
@@ -53,7 +61,7 @@
 
                     <p class="text-center mt-3 mb-0">
                         Already have an account?
-                        <a href="/login">Log In</a>
+                        <a href="/">Log In</a>
                     </p>
 
                 </div>
