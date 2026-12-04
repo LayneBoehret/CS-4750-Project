@@ -113,7 +113,7 @@ def register():
         if user_Taken:
             
 
-            return redirect("/register")
+            return render_template("register.html", error= "Username already exists please try something different")
         else:
             return redirect("/login")
 
