@@ -9,7 +9,8 @@ import os
 
 import pymysql
 from dotenv import load_dotenv
-from flask import Flask, abort, render_template
+from flask import Flask, abort, render_template,request,flash, redirect
+
 
 load_dotenv()
 
@@ -56,6 +57,12 @@ HAVING review_count >= 3
 ORDER BY avg_rating DESC, review_count DESC
 LIMIT 10
 """
+SQL_USERS ="""
+SELECT * From User
+Where username = %s
+"""
+
+
 
 SQL_ALL_RESTAURANTS = """
 SELECT restaurant_id, name, city, price_range
@@ -91,8 +98,27 @@ ORDER BY rv.review_date DESC, rv.review_id DESC
 # --- Routes -------------------------------------------------------------
 
 @app.route("/")
+def login():
+    return render_template("login.html")
+@app.route("/home")
 def index():
     return render_template("index.html", restaurants=query(SQL_TOP_RATED))
+
+@app.route("/register", methods=["POST","GET"])
+def register():
+    if request.method== "POST":
+        username= request.form.get("username")
+        password= request.form.get("password")
+        user_Taken=query_one(SQL_USERS,(username,))
+        if user_Taken:
+            
+
+            return redirect("/register")
+        else:
+            return redirect("/login")
+
+
+    return render_template("register.html", restaurants=query(SQL_TOP_RATED))
 
 
 @app.route("/restaurants")
