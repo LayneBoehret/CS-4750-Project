@@ -1,6 +1,26 @@
 {% extends "base.html" %}
+
 {% block title %}All Restaurants - Cville Eats{% endblock %}
 {% block content %}
+
+<form class="d-flex w-50 mx-auto mb-4"
+      action="{{ url_for('restaurants') }}"
+      method="GET">
+
+    <input
+        type="search"
+        class="form-control me-2"
+        name="res_name"
+        placeholder="Search restaurants..."
+        
+    >
+
+    <button type="submit" class="btn btn-primary">
+        Search
+    </button>
+</form>
+
+
 <h2>All Restaurants ({{ restaurants|length }})</h2>
 <table border="1" cellpadding="4">
   <tr><th>Name</th><th>City</th><th>Price</th></tr>
@@ -12,4 +32,5 @@
   </tr>
   {% endfor %}
 </table>
+
 {% endblock %}

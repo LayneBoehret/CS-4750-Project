@@ -76,13 +76,18 @@ SELECT * From User
 Where username = %s
 """
 
+SEARCH_RES= """
+SELECT restaurant_id, name, city, price_range 
+from Restaurant
+Where name LIKE %s
+"""
+
 
 
 SQL_ALL_RESTAURANTS = """
 SELECT restaurant_id, name, city, price_range
 FROM Restaurant
 ORDER BY name
-LIMIT 100
 """
 
 SQL_RESTAURANT = """
@@ -158,8 +163,20 @@ def register():
     return render_template("register.html", restaurants=query(SQL_TOP_RATED))
 
 
-@app.route("/restaurants")
+@app.route("/restaurants", methods=["GET"])
 def restaurants():
+    if request.method== "GET":
+        if(request.args.get("res_name")!= None):
+            restaurants= query(SEARCH_RES,params=(request.args.get("res_name")+"%"))
+            
+            
+            return render_template("restaurants.html", restaurants=restaurants)
+        else:
+            return render_template("restaurants.html", restaurants=query(SQL_ALL_RESTAURANTS))
+
+        
+
+        
     return render_template("restaurants.html", restaurants=query(SQL_ALL_RESTAURANTS))
 
 
