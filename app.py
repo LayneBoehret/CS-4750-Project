@@ -1,16 +1,9 @@
-"""Cville Eats - minimal local Flask app.
-
-All SQL in this file is hand-written and copied from db/queries.sql.
-PyMySQL is a driver: it sends these statements to MySQL unchanged and
-substitutes only the %s parameter values. Nothing generates SQL.
-"""
-
 import os
 
 import pymysql
 from dotenv import load_dotenv
 from flask import Flask, abort, render_template,request,flash, redirect
-#import bcrypt
+import bcrypt
 
 
 
@@ -32,7 +25,6 @@ def get_conn():
 
 
 def query(sql, params=()):
-    """Run a SELECT and return all rows. Params are bound, never interpolated."""
     conn = get_conn()
     try:
         with conn.cursor() as cur:
@@ -45,6 +37,7 @@ def query(sql, params=()):
 def query_one(sql, params=()):
     rows = query(sql, params)
     return rows[0] if rows else None
+
 def query_insert(sql,params=()):
     conn = get_conn()
     try:
@@ -59,7 +52,7 @@ def query_insert(sql,params=()):
 
 
 
-# --- SQL (from db/queries.sql, @vars replaced by %s) ---------------------
+
 
 SQL_TOP_RATED = """
 SELECT r.restaurant_id, r.name,
@@ -80,6 +73,14 @@ SEARCH_RES= """
 SELECT restaurant_id, name, city, price_range 
 from Restaurant
 Where name LIKE %s
+"""
+
+SEARCH_CUIS="""
+SELECT Restaurant.restaurant_id, Restaurant.name, Restaurant.city, Restaurant.price_range
+FROM Restaurant
+JOIN Serves ON Serves.restaurant_id = Restaurant.restaurant_id
+JOIN Cuisine ON Cuisine.cuisine_id = Serves.cuisine_id
+WHERE Cuisine.cuisine_name LIKE %s
 """
 
 
@@ -121,9 +122,10 @@ Values (%s,%s)
 """
 
 
-# --- Routes -------------------------------------------------------------
+
 
 @app.route("/", methods=["POST","GET"])
+
 def login():
     if request.method == "POST":
             username= request.form.get("username").lower()
@@ -164,13 +166,14 @@ def register():
 
 
 @app.route("/restaurants", methods=["GET"])
-def restaurants():
+def restaurants(cost = "$", cuisine = None):
     if request.method== "GET":
         if(request.args.get("res_name")!= None):
             restaurants= query(SEARCH_RES,params=(request.args.get("res_name")+"%"))
-            
-            
             return render_template("restaurants.html", restaurants=restaurants)
+        if(request.args.get("cuisine")):
+            restaurants = query(SEARCH_CUIS, params=(request.args.get("cuisine"),))
+            return render_template("restaurants.html", restaurants = restaurants)
         else:
             return render_template("restaurants.html", restaurants=query(SQL_ALL_RESTAURANTS))
 
