@@ -10,7 +10,7 @@ import os
 import pymysql
 from dotenv import load_dotenv
 from flask import Flask, abort, render_template,request,flash, redirect
-import bcrypt
+#import bcrypt
 
 
 
