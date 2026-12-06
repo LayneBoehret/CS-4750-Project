@@ -1,16 +1,12 @@
 # Cville Eats
 
-Flask app over our MySQL database. to run locally see below, otherwise https://cs4750db-512318.ue.r.appspot.com/home is the link to the gcp hosted app.
+A Flask + MySQL app for finding and reviewing Charlottesville restaurants.
 
+**Live app:** https://cs4750db-512318.ue.r.appspot.com
 
-## Need installed
+## Run locally
 
-- Python 3
-- MySQL Community Server 8.0 (Windows: "MySQL Installer", pick **Server only**)
-
-Flask renders the pages, so there is no separate front end to start. One command runs everything.
-
-## Setup (once)
+Needs Python 3 and MySQL 8.
 
 ```powershell
 python -m venv .venv
@@ -18,34 +14,34 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Copy `.env.example` to `.env` and put your MySQL root password in `DB_PASS=`.
-`.env` is gitignored - do not commit it.
-
-Load the database (deletes and rebuilds the local `cville_eats`):
+Copy `.env.example` to `.env` and set `DB_PASS`. Then load the database:
 
 ```powershell
-mysql -u root -p -e "DROP DATABASE IF EXISTS cville_eats; CREATE DATABASE cville_eats CHARACTER SET utf8mb4;"
+mysql -u root -p -e "CREATE DATABASE cville_eats CHARACTER SET utf8mb4;"
 mysql -u root -p cville_eats < db/schema.sql
 mysql -u root -p cville_eats < db/seed.sql
 mysql -u root -p cville_eats < db/advanced.sql
 ```
 
-## Run
-
-MySQL is a background service, not auto-start on this machine - turn it on before running the app, off when done:
+Run it:
 
 ```powershell
-net start MySQL80
-net stop MySQL80
-```
-
-```powershell
-.\.venv\Scripts\Activate.ps1
 flask --app app run --debug
 ```
 
-Open http://127.0.0.1:5000 . Ctrl+C to stop.
+Open http://127.0.0.1:5000
 
-## Notes
+## Deploy to GCP
 
-All SQL is hand-written in `app.py`, copied from `db/queries.sql`. No ORM - don't add any cus the sql has to be ours (milestone 2).
+See [docs/DEPLOY.md](docs/DEPLOY.md).
+
+## Files
+
+| Path | What |
+|---|---|
+| `app.py` | Flask routes and all SQL queries |
+| `templates/`, `static/` | Pages and styles |
+| `db/schema.sql` | Tables |
+| `db/seed.sql` | Sample data |
+| `db/advanced.sql` | Triggers and stored procedures |
+| `db/security.sql` | Database users and privileges (run on Cloud SQL) |

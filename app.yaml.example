@@ -1,0 +1,11 @@
+# App Engine config template. Copy to app.yaml (gitignored) and fill in.
+
+runtime: python313
+entrypoint: gunicorn -b :$PORT app:app
+
+env_variables:
+  DB_USER: "cville_app"
+  DB_PASS: "CHANGE_ME"
+  DB_NAME: "cville_eats"
+  INSTANCE_CONNECTION_NAME: "cs4750db-512318:us-east1:cs4750-db"
+  SECRET_KEY: "CHANGE_ME"
