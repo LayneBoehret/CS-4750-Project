@@ -29,7 +29,9 @@
 
       <div class="header-actions">
         {% if logged_in %}
-          <a href="{{ url_for('logout') }}" class="btn btn-secondary btn-sm">Log out</a>
+          <form method="POST" action="{{ url_for('logout') }}" style="display:inline">
+            <button type="submit" class="btn btn-secondary btn-sm" style="cursor:pointer">Log out</button>
+          </form>
         {% else %}
           <a href="{{ url_for('login') }}" class="btn btn-quiet btn-sm">Log in</a>
           <a href="{{ url_for('register') }}" class="btn btn-sm">Sign up</a>
