@@ -3,34 +3,32 @@
 {% block title %}All Restaurants - Cville Eats{% endblock %}
 {% block content %}
 
-<form class="d-flex w-50 mx-auto mb-4"
-      action="{{ url_for('restaurants') }}"
-      method="GET">
+<div class="container-fluid px-5 py-4">
+  {% if request.args.get('res_name') %}
+    <h2 class="mb-1">Results for "{{ request.args.get('res_name') }}"</h2>
+  {% elif request.args.get('cuisine') %}
+    <h2 class="mb-1">Results for "{{ request.args.get('cuisine') }}"</h2>
+  {% else %}
+    <h2 class="mb-1">All Restaurants</h2>
+  {% endif %}
+  <p class="text-muted mb-4">{{ restaurants|length }} result{{ "s" if restaurants|length != 1 else "" }}</p>
 
-    <input
-        type="search"
-        class="form-control me-2"
-        name="res_name"
-        placeholder="Search restaurants..."
-        
-    >
+  <table class="table table-hover align-middle">
+    <thead>
+      <tr><th>Name</th><th>City</th><th>Price</th></tr>
+    </thead>
+    <tbody>
+      {% for r in restaurants %}
+      <tr>
+        <td><a href="{{ url_for('restaurant_detail', restaurant_id=r.restaurant_id) }}" class="text-decoration-none fw-semibold">{{ r.name }}</a></td>
+        <td>{{ r.city }}</td>
+        <td>{{ r.price_range }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
 
-    <button type="submit" class="btn btn-primary">
-        Search
-    </button>
-</form>
-
-
-<h2>All Restaurants ({{ restaurants|length }})</h2>
-<table border="1" cellpadding="4">
-  <tr><th>Name</th><th>City</th><th>Price</th></tr>
-  {% for r in restaurants %}
-  <tr>
-    <td><a href="{{ url_for('restaurant_detail', restaurant_id=r.restaurant_id) }}">{{ r.name }}</a></td>
-    <td>{{ r.city }}</td>
-    <td>{{ r.price_range }}</td>
-  </tr>
-  {% endfor %}
-</table>
+  {% if not restaurants %}<p class="text-muted">No restaurants found.</p>{% endif %}
+</div>
 
 {% endblock %}
