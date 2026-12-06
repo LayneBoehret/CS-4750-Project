@@ -5,7 +5,14 @@
  <form class="d-flex flex-grow-1" style="max-width: 520px;" role="search"
             action="{{ url_for('restaurants') }}" method="GET">
         <input class="form-control border-0 bg-light px-3 py-2" style="border-radius: 10px 0 0 10px;" type="search"
-               name="res_name" placeholder="Search restaurants..." aria-label="Search">
+               name="res_name" placeholder="Search restaurants..." aria-label="Search" value="{{ request.args.get('res_name') or '' }}">
+          {% if request.args.get('cuisine') %}
+              <input type="hidden" name="cuisine" value="{{ request.args.get('cuisine') or '' }}">
+          {% endif %}
+
+          {% if request.args.get('cost') %}
+              <input type="hidden" name="cost" value="{{ request.args.get('cost') or '' }}">
+          {% endif %}
         <button type="submit" class="btn btn-dark px-4" style="border-radius: 0 10px 10px 0;">
           Search
         </button>
@@ -13,28 +20,39 @@
 
 
       <div class="dropdown">
-        <button class="btn btn-sm text-dark px-0 dropdown-toggle" type="button" data-bs-toggle="dropdown">
-          Food Type
-        </button>
-        <ul class="dropdown-menu">
-          <li><a class="dropdown-item" href="{{ url_for('restaurants', cuisine='American') }}">American</a></li>
-          <li><a class="dropdown-item" href="{{ url_for('restaurants', cuisine='Italian') }}">Italian</a></li>
-          <li><a class="dropdown-item" href="{{ url_for('restaurants', cuisine='Mexican') }}">Mexican</a></li>
-          <li><a class="dropdown-item" href="{{ url_for('restaurants', cuisine='Asian') }}">Asian</a></li>
-          <li><a class="dropdown-item" href="{{ url_for('restaurants', cuisine='Other') }}">Other</a></li>
-        </ul>
+          <button class="btn btn-sm text-dark px-0 dropdown-toggle"
+                  type="button" data-bs-toggle="dropdown">
+              {{ request.args.get('cuisine') or 'Food Type' }}
+          </button>
+
+          <ul class="dropdown-menu">
+              {% for c in cuisines %}
+              <li>
+                  <a class="dropdown-item"
+                    href="/restaurants?cuisine={{ c.cuisine_name }}&res_name={{ request.args.get('res_name') or '' }}&cost={{ request.args.get('cost') or '' }}">
+                      {{ c.cuisine_name }}
+                  </a>
+              </li>
+              {% endfor %}
+          </ul>
       </div>
 
       <div class="dropdown">
-        <button class="btn btn-sm text-dark px-0 dropdown-toggle" type="button" data-bs-toggle="dropdown">
-          Cost
-        </button>
-        <ul class="dropdown-menu">
-          <li><a class="dropdown-item" href="#">$</a></li>
-          <li><a class="dropdown-item" href="#">$$</a></li>
-          <li><a class="dropdown-item" href="#">$$$</a></li>
-          <li><a class="dropdown-item" href="#">$$$$</a></li>
-        </ul>
+          <button class="btn btn-sm text-dark px-0 dropdown-toggle"
+                  type="button" data-bs-toggle="dropdown">
+              {{ request.args.get('cost') or 'Cost' }}
+          </button>
+
+          <ul class="dropdown-menu">
+              {% for price in range(1, 5) %}
+              <li>
+                  <a class="dropdown-item"
+                    href="/restaurants?cost={{ price }}&res_name={{ request.args.get('res_name') or '' }}&cuisine={{ request.args.get('cuisine') or '' }}">
+                      {{ '$' * price }}
+                  </a>
+              </li>
+              {% endfor %}
+          </ul>
       </div>
     </div>
   </nav>

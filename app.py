@@ -99,6 +99,9 @@ SQL_USERS_BY_ID ="""
 SELECT * From User
 Where user_id = %s
 """
+SEL_CUISINE ="""
+SELECT DISTINCT cuisine_name From Cuisine
+"""
 
 SEARCH_RES= """
 SELECT restaurant_id, name, city, price_range 
@@ -112,6 +115,40 @@ FROM Restaurant
 JOIN Serves ON Serves.restaurant_id = Restaurant.restaurant_id
 JOIN Cuisine ON Cuisine.cuisine_id = Serves.cuisine_id
 WHERE Cuisine.cuisine_name LIKE %s
+"""
+SEARCH_BY_ALL="""
+SELECT Restaurant.restaurant_id, Restaurant.name, Restaurant.city, Restaurant.price_range
+FROM Restaurant
+JOIN Serves ON Serves.restaurant_id = Restaurant.restaurant_id
+JOIN Cuisine ON Cuisine.cuisine_id = Serves.cuisine_id
+WHERE Cuisine.cuisine_name LIKE %s AND Restaurant.name like %s AND Restaurant.price_range = %s
+"""
+SEARCH_PRICE="""
+SELECT Restaurant.restaurant_id, Restaurant.name, Restaurant.city, Restaurant.price_range
+FROM Restaurant
+WHERE Restaurant.price_range = %s
+"""
+
+SEARCH_BY_CUIS_AND_PRICE="""
+SELECT Restaurant.restaurant_id, Restaurant.name, Restaurant.city, Restaurant.price_range
+FROM Restaurant
+JOIN Serves ON Serves.restaurant_id = Restaurant.restaurant_id
+JOIN Cuisine ON Cuisine.cuisine_id = Serves.cuisine_id
+WHERE Cuisine.cuisine_name LIKE %s AND Restaurant.price_range = %s
+"""
+SEARCH_BY_RES_AND_CUIS="""
+SELECT Restaurant.restaurant_id, Restaurant.name, Restaurant.city, Restaurant.price_range
+FROM Restaurant
+JOIN Serves ON Serves.restaurant_id = Restaurant.restaurant_id
+JOIN Cuisine ON Cuisine.cuisine_id = Serves.cuisine_id
+WHERE Cuisine.cuisine_name LIKE %s AND Restaurant.name like %s
+"""
+SEARCH_BY_RES_AND_PRICE="""
+SELECT Restaurant.restaurant_id, Restaurant.name, Restaurant.city, Restaurant.price_range
+FROM Restaurant
+JOIN Serves ON Serves.restaurant_id = Restaurant.restaurant_id
+JOIN Cuisine ON Cuisine.cuisine_id = Serves.cuisine_id
+WHERE Restaurant.name like %s AND Restaurant.price_range = %s
 """
 
 
@@ -243,21 +280,57 @@ def register():
 
 
 @app.route("/restaurants", methods=["GET"])
-def restaurants(cost = "$", cuisine = None):
+def restaurants(cost = None, cuisine = None, restaurant= None):
+    cuisines=query(SEL_CUISINE)
+    print(request.args.get("res_name"))
+    print(request.args.get("cost"))
+    print(request.args.get("cuisine"))
     if request.method== "GET":
-        if(request.args.get("res_name")!= None):
-            restaurants= query(SEARCH_RES,params=(request.args.get("res_name")+"%"))
-            return render_template("restaurants.html", restaurants=restaurants)
-        if(request.args.get("cuisine")):
-            restaurants = query(SEARCH_CUIS, params=(request.args.get("cuisine"),))
-            return render_template("restaurants.html", restaurants = restaurants)
+        if(request.args.get("res_name")!= None and request.args.get("res_name") != ''):
+    
+                if(request.args.get("cuisine") != None and request.args.get("cuisine") != ''):
+                    if(request.args.get("cost")!= None and request.args.get("cost") != ''):
+                            restaurants = query(SEARCH_BY_ALL, params=(request.args.get("cuisine"),request.args.get("res_name")+"%",request.args.get("cost")))
+                            return render_template("restaurants.html", restaurants = restaurants,cuisines=cuisines)
+                    else:
+                        restaurants = query(SEARCH_BY_RES_AND_CUIS, params=(request.args.get("cuisine"),request.args.get("res_name")+"%",))
+                        return render_template("restaurants.html", restaurants = restaurants,cuisines=cuisines)
+                         
+                elif (request.args.get("cost")!= None and request.args.get("cost") != ''):
+                    restaurants = query(SEARCH_BY_RES_AND_PRICE, params=(request.args.get("res_name")+"%",request.args.get("cost")))
+                    return render_template("restaurants.html", restaurants = restaurants,cuisines=cuisines)
+                else:
+                    restaurants= query(SEARCH_RES,params=(request.args.get("res_name")+"%"))
+                    return render_template("restaurants.html", restaurants=restaurants,cuisines=cuisines)
+        elif(request.args.get("cuisine") != None and request.args.get("cuisine") != ''):
+                if(request.args.get("cost")!= None and request.args.get("cost") != ''):
+                    restaurants = query(SEARCH_BY_CUIS_AND_PRICE, params=(request.args.get("cuisine"),request.args.get("cost")))
+                    return render_template("restaurants.html", restaurants = restaurants,cuisines=cuisines)
+
+                     
+                else:
+                    restaurants = query(SEARCH_CUIS, params=(request.args.get("cuisine"),))
+                    
+                    return render_template("restaurants.html", restaurants = restaurants,cuisines=cuisines)
+        elif (request.args.get("cost")!= None and request.args.get("cost") != ''):
+            restaurants = query(SEARCH_PRICE, params=(request.args.get("cost"),))
+            return render_template("restaurants.html", restaurants = restaurants,cuisines=cuisines)
         else:
-            return render_template("restaurants.html", restaurants=query(SQL_ALL_RESTAURANTS))
+            restaurants= query(SQL_ALL_RESTAURANTS)
+            return render_template("restaurants.html", restaurants=restaurants,cuisines=cuisines)
+        
+    
+     
+            
+        
 
+
+            
         
 
         
-    return render_template("restaurants.html", restaurants=query(SQL_ALL_RESTAURANTS))
+
+     
 
 
 @app.route("/restaurants/<int:restaurant_id>")
