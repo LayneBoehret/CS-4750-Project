@@ -9,14 +9,17 @@ import os
 
 import pymysql
 from dotenv import load_dotenv
-from flask import Flask, abort, render_template,request,flash, redirect
+from flask import Flask, abort, render_template,request,flash, redirect,session
 import bcrypt
+import datetime 
+
 
 
 
 load_dotenv()
 
 app = Flask(__name__)
+app.secret_key = "secret"
 
 
 def get_conn():
@@ -46,6 +49,17 @@ def query_one(sql, params=()):
     rows = query(sql, params)
     return rows[0] if rows else None
 def query_insert(sql,params=()):
+    conn = get_conn()
+    try:
+        with conn.cursor() as cur:
+            cur.execute(sql, params)
+            conn.commit()
+    except Exception as e:
+        conn.rollback()
+
+    finally:
+        conn.close()
+def query_del(sql,params=()):
     conn = get_conn()
     try:
         with conn.cursor() as cur:
@@ -119,6 +133,29 @@ Values (%s,%s)
 
 
 """
+INSERT_REVIEW="""
+INSERT INTO Review (user_id, restaurant_id, rating, review_date, title, body)
+VALUES (%s, %s, %s, %s, %s, %s);
+
+"""
+INSERT_FAV_RES="""
+INSERT INTO Favorites_Restaurant (user_id, restaurant_id)
+VALUES (%s, %s);
+
+"""
+IS_FAVORITE="""
+SELECT * FROM Favorites_Restaurant
+WHERE user_id = %s AND restaurant_id= %s;
+
+"""
+DELETE_FAV_RES="""
+DELETE FROM Favorites_Restaurant 
+WHERE user_id = %s AND restaurant_id= %s;
+"""
+
+
+
+
 
 
 # --- Routes -------------------------------------------------------------
@@ -131,6 +168,7 @@ def login():
 
             check_user=query_one(SQL_USERS,(username,))
             if(check_user and bcrypt.checkpw(password,check_user["password_hash"].encode("utf-8"))):
+                session["user_id"]=check_user["user_id"]
                 return render_template("index.html",restaurants=query(SQL_TOP_RATED))
             else:
                  return render_template("login.html", error = "Incorrect password or Username")
@@ -183,11 +221,58 @@ def restaurants():
 @app.route("/restaurants/<int:restaurant_id>")
 def restaurant_detail(restaurant_id):
     restaurant = query_one(SQL_RESTAURANT, (restaurant_id,))
+    user=session.get('user_id')
+        
+    if user == None:
+            return redirect("login.html")
+
     if restaurant is None:
         abort(404)
+    favorite=query_one(sql=IS_FAVORITE,params=(user,restaurant_id))
+    isFavorite=False
+    if(favorite != None):
+        isFavorite= True
     return render_template(
         "detail.html",
         restaurant=restaurant,
         cuisines=query(SQL_CUISINES, (restaurant_id,)),
         reviews=query(SQL_REVIEWS, (restaurant_id,)),
+        fav= not isFavorite
     )
+@app.route("/restaurants/<int:restaurant_id>/review",methods=["POST"])
+def add_review(restaurant_id):
+    user=session.get('user_id')
+    
+    if user == None:
+        return redirect("login.html")
+    if request.method == "POST":
+        review_date=datetime.date.today()
+        title=request.form.get("title")
+        body=request.form.get("body")
+        rating=request.form.get("rating")
+        query_insert(sql=INSERT_REVIEW,params=(user,restaurant_id,rating,review_date,title,body))
+        return redirect(f"/restaurants/{restaurant_id}")
+
+@app.route("/restaurants/<int:restaurant_id>/favorite",methods=["POST"])
+def add_favorite(restaurant_id):
+    user=session.get('user_id')
+    
+    if user == None:
+        return redirect("login.html")
+    if request.method == "POST":
+       
+        query_insert(sql=INSERT_FAV_RES,params=(user,restaurant_id))
+        return redirect(f"/restaurants/{restaurant_id}")
+
+
+
+@app.route("/restaurants/<int:restaurant_id>/notfavorite",methods=["POST"])
+def unfavorite(restaurant_id):
+    user=session.get('user_id')
+    
+    if user == None:
+        return redirect("login.html")
+    if request.method == "POST":
+       
+        query_del(sql=DELETE_FAV_RES,params=(user,restaurant_id))
+        return redirect(f"/restaurants/{restaurant_id}")
