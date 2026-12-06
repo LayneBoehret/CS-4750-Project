@@ -4,5 +4,5 @@ __pycache__/
 *.pyc
 .pytest_cache/
 AI_USAGE.md
-# App Engine config with real secrets (template: app.yaml.example)
+# App Engine config with real secrets
 app.yaml

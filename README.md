@@ -2,8 +2,7 @@
 
 Flask app over our MySQL database. Runs locally only. Doesn't touch the GCP database rn.
 
-I added some hooks and rules for ai so it doesn't accidentally edit anything we're not supposed to without direct acceptance. This is for the sql and connecting the sql into the app mostly.
-
+AI-agent rules (course AI policy, protected SQL/DB files, hooks) live in `AGENTS.md`. Deployment notes are in `docs/DEPLOY.md`.
 
 
 ## Need installed

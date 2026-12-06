@@ -2,16 +2,9 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash",
+        "matcher": "Bash|Write|Edit|NotebookEdit",
         "hooks": [
-          { "type": "command", "command": "bash hooks/block-drop.sh" },
-          { "type": "command", "command": "bash hooks/protect-sql.sh" }
-        ]
-      },
-      {
-        "matcher": "Write|Edit|NotebookEdit",
-        "hooks": [
-          { "type": "command", "command": "bash hooks/protect-sql.sh" }
+          { "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py\"" }
         ]
       }
     ]

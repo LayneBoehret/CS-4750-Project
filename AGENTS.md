@@ -28,7 +28,7 @@ categories: templates (presentation only, no DB calls), Flask routing
 scaffolding that doesn't touch the database, hooks, deployment config,
 docs, and reviewing/explaining code the person wrote.
 
-`.claude/settings.json` wires up `hooks/protect-sql.sh`, which asks for
+`.claude/settings.json` wires up `.claude/hooks/guard.py`, which asks for
 confirmation before an Edit/Write/Bash-redirect touches `db/*.sql` or
 `app.py`. Treat an "ask" on `app.py` as a near-automatic no — the hook is a
 backstop reminder, not a device for getting around the rule above.
@@ -42,7 +42,7 @@ backstop reminder, not a device for getting around the rule above.
 - Never run `DROP DATABASE` / `DROP TABLE` against anything but a local test
   database. Never point scripts or commands at the shared GCP Cloud SQL
   instance unless the user explicitly asks for that.
-- `hooks/block-drop.sh` blocks an unsafe `DROP` via Bash; it does not cover
+- The same `guard.py` hook blocks an unsafe `DROP` via Bash; it does not cover
   dropping through a GUI client.
 
 ## Local dev

@@ -17,16 +17,12 @@ __pycache__/
 data/
 scripts/
 db/
-hooks/
+docs/
 README.md
-REPORT.md
-DEPLOY.md
 AI_USAGE.md
-app.yaml.example
 
 # AI tool config
 .claude/
 .gemini/
-.codex/
 AGENTS.md
 CLAUDE.md
