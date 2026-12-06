@@ -1,7 +1,6 @@
 # Cville Eats
 
 Flask app over our MySQL database. to run locally see below, otherwise https://cs4750db-512318.ue.r.appspot.com/home is the link to the gcp hosted app.
-AI-agent rules (course AI policy, protected SQL/DB files, hooks) live in `AGENTS.md`. Deployment notes are in `docs/DEPLOY.md`.
 
 
 ## Need installed
