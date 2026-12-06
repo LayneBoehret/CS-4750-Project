@@ -23,8 +23,26 @@
   <li>
     <strong>{{ rv.title or '(no title)' }}</strong> &mdash;
     {{ rv.rating }}/5 by {{ rv.username }} on {{ rv.review_date }}
-    {% if rv.body %}<br>{{ rv.body }}{% endif %}
+    {% if rv.body %}
+    <br>{{ rv.body }}{% endif %}
+    
+    
+    
   </li>
+    {% if user == rv.user_id %}
+      <form action="/restaurants/{{ restaurant.restaurant_id }}/deletereview" method="POST">
+
+      
+
+        <button type="submit" class="btn btn-danger btn-sm">
+            Delete review
+        </button>
+        <input type = "hidden" name="review_id" value = "{{rv.review_id}}"></input>
+
+      </form>
+    {% endif %}
+    
+    
   {% endfor %}
 </ul>
 {% else %}

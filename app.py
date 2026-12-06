@@ -122,7 +122,7 @@ ORDER BY c.cuisine_name
 """
 
 SQL_REVIEWS = """
-SELECT rv.review_id, u.username, rv.rating, rv.review_date, rv.title, rv.body
+SELECT rv.user_id, rv.review_id, u.username, rv.rating, rv.review_date, rv.title, rv.body
 FROM Review rv JOIN `User` u ON u.user_id = rv.user_id
 WHERE rv.restaurant_id = %s
 ORDER BY rv.review_date DESC, rv.review_id DESC
@@ -152,6 +152,10 @@ WHERE user_id = %s AND restaurant_id= %s;
 DELETE_FAV_RES="""
 DELETE FROM Favorites_Restaurant 
 WHERE user_id = %s AND restaurant_id= %s;
+"""
+DELETE_REVIEW="""
+DELETE FROM Review 
+WHERE review_id = %s;
 """
 
 
@@ -223,7 +227,7 @@ def restaurants():
 def restaurant_detail(restaurant_id):
     restaurant = query_one(SQL_RESTAURANT, (restaurant_id,))
     user=session.get('user_id')
-        
+    
     if user == None:
             return redirect("login.html")
 
@@ -238,7 +242,8 @@ def restaurant_detail(restaurant_id):
         restaurant=restaurant,
         cuisines=query(SQL_CUISINES, (restaurant_id,)),
         reviews=query(SQL_REVIEWS, (restaurant_id,)),
-        fav= not isFavorite
+        fav= not isFavorite,
+        user=user,
     )
 @app.route("/restaurants/<int:restaurant_id>/review",methods=["POST"])
 def add_review(restaurant_id):
@@ -271,9 +276,23 @@ def add_favorite(restaurant_id):
 def unfavorite(restaurant_id):
     user=session.get('user_id')
     
+    
     if user == None:
         return redirect("login.html")
     if request.method == "POST":
        
         query_del(sql=DELETE_FAV_RES,params=(user,restaurant_id))
+        return redirect(f"/restaurants/{restaurant_id}")
+@app.route("/restaurants/<int:restaurant_id>/deletereview",methods=["POST"])
+def del_review(restaurant_id):
+    user=session.get('user_id')
+    
+    if user == None:
+        return redirect("login.html")
+    if request.method == "POST":
+        review_id= request.form.get("review_id")
+        print(review_id)
+
+       
+        query_del(sql=DELETE_REVIEW,params=(review_id))
         return redirect(f"/restaurants/{restaurant_id}")
