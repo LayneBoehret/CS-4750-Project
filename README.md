@@ -1,7 +1,6 @@
 # Cville Eats
 
-Flask app over our MySQL database. Runs locally only. Doesn't touch the GCP database rn.
-
+Flask app over our MySQL database. to run locally see below, otherwise https://cs4750db-512318.ue.r.appspot.com/home is the link to the gcp hosted app.
 AI-agent rules (course AI policy, protected SQL/DB files, hooks) live in `AGENTS.md`. Deployment notes are in `docs/DEPLOY.md`.
 
 
@@ -47,19 +46,6 @@ flask --app app run --debug
 ```
 
 Open http://127.0.0.1:5000 . Ctrl+C to stop.
-
-Pages: `/` top rated, `/restaurants` all of them, `/restaurants/<id>` detail.
-
-## If it breaks
-
-- **`flask` not recognized** - venv isn't active, prompt should say `(.venv)`.
-  If activation is blocked: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
-- **`mysql` not recognized** - add `C:\Program Files\MySQL\MySQL Server 8.0\bin` to PATH,
-  then fully restart VS Code (a new terminal tab is not enough).
-- **Database connection error** - MySQL isn't running: `net start MySQL80`
-- **`net start`/`net stop` says access denied** - run that PowerShell as Administrator
-- **Address already in use** - app already running, or use `--port 5001`
-- **Password with `$` or a backtick** - fine for the app, but don't `source .env` in bash, it mangles it.
 
 ## Notes
 
