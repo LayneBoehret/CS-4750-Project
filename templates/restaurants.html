@@ -2,6 +2,42 @@
 
 {% block title %}All Restaurants - Cville Eats{% endblock %}
 {% block content %}
+ <form class="d-flex flex-grow-1" style="max-width: 520px;" role="search"
+            action="{{ url_for('restaurants') }}" method="GET">
+        <input class="form-control border-0 bg-light px-3 py-2" style="border-radius: 10px 0 0 10px;" type="search"
+               name="res_name" placeholder="Search restaurants..." aria-label="Search">
+        <button type="submit" class="btn btn-dark px-4" style="border-radius: 0 10px 10px 0;">
+          Search
+        </button>
+      </form>
+
+
+      <div class="dropdown">
+        <button class="btn btn-sm text-dark px-0 dropdown-toggle" type="button" data-bs-toggle="dropdown">
+          Food Type
+        </button>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="{{ url_for('restaurants', cuisine='American') }}">American</a></li>
+          <li><a class="dropdown-item" href="{{ url_for('restaurants', cuisine='Italian') }}">Italian</a></li>
+          <li><a class="dropdown-item" href="{{ url_for('restaurants', cuisine='Mexican') }}">Mexican</a></li>
+          <li><a class="dropdown-item" href="{{ url_for('restaurants', cuisine='Asian') }}">Asian</a></li>
+          <li><a class="dropdown-item" href="{{ url_for('restaurants', cuisine='Other') }}">Other</a></li>
+        </ul>
+      </div>
+
+      <div class="dropdown">
+        <button class="btn btn-sm text-dark px-0 dropdown-toggle" type="button" data-bs-toggle="dropdown">
+          Cost
+        </button>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="#">$</a></li>
+          <li><a class="dropdown-item" href="#">$$</a></li>
+          <li><a class="dropdown-item" href="#">$$$</a></li>
+          <li><a class="dropdown-item" href="#">$$$$</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 
 <div class="container-fluid px-5 py-4">
   {% if request.args.get('res_name') %}
