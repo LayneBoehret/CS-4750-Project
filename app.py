@@ -2,14 +2,18 @@ import os
 
 import pymysql
 from dotenv import load_dotenv
-from flask import Flask, abort, render_template,request,flash, redirect
+from flask import Flask, abort, render_template,request,flash, redirect,session
 import bcrypt
+import datetime 
+
+
 
 
 
 load_dotenv()
 
 app = Flask(__name__)
+app.secret_key = "secret"
 
 
 def get_conn():
@@ -49,6 +53,29 @@ def query_insert(sql,params=()):
 
     finally:
         conn.close()
+def query_del(sql,params=()):
+    conn = get_conn()
+    try:
+        with conn.cursor() as cur:
+            cur.execute(sql, params)
+            conn.commit()
+    except Exception as e:
+        conn.rollback()
+
+    finally:
+        conn.close()
+
+def query_update(sql,params=()):
+    conn = get_conn()
+    try:
+        with conn.cursor() as cur:
+            cur.execute(sql, params)
+            conn.commit()
+    except Exception as e:
+        conn.rollback()
+
+    finally:
+        conn.close()
 
 
 
@@ -66,7 +93,14 @@ LIMIT 10
 """
 SQL_USERS ="""
 SELECT * From User
-Where username = %s
+Where LOWER(username) = %s
+"""
+SQL_USERS_BY_ID ="""
+SELECT * From User
+Where user_id = %s
+"""
+SEL_CUISINE ="""
+SELECT DISTINCT cuisine_name From Cuisine
 """
 
 SEARCH_RES= """
@@ -81,6 +115,40 @@ FROM Restaurant
 JOIN Serves ON Serves.restaurant_id = Restaurant.restaurant_id
 JOIN Cuisine ON Cuisine.cuisine_id = Serves.cuisine_id
 WHERE Cuisine.cuisine_name LIKE %s
+"""
+SEARCH_BY_ALL="""
+SELECT Restaurant.restaurant_id, Restaurant.name, Restaurant.city, Restaurant.price_range
+FROM Restaurant
+JOIN Serves ON Serves.restaurant_id = Restaurant.restaurant_id
+JOIN Cuisine ON Cuisine.cuisine_id = Serves.cuisine_id
+WHERE Cuisine.cuisine_name LIKE %s AND Restaurant.name like %s AND Restaurant.price_range = %s
+"""
+SEARCH_PRICE="""
+SELECT Restaurant.restaurant_id, Restaurant.name, Restaurant.city, Restaurant.price_range
+FROM Restaurant
+WHERE Restaurant.price_range = %s
+"""
+
+SEARCH_BY_CUIS_AND_PRICE="""
+SELECT Restaurant.restaurant_id, Restaurant.name, Restaurant.city, Restaurant.price_range
+FROM Restaurant
+JOIN Serves ON Serves.restaurant_id = Restaurant.restaurant_id
+JOIN Cuisine ON Cuisine.cuisine_id = Serves.cuisine_id
+WHERE Cuisine.cuisine_name LIKE %s AND Restaurant.price_range = %s
+"""
+SEARCH_BY_RES_AND_CUIS="""
+SELECT Restaurant.restaurant_id, Restaurant.name, Restaurant.city, Restaurant.price_range
+FROM Restaurant
+JOIN Serves ON Serves.restaurant_id = Restaurant.restaurant_id
+JOIN Cuisine ON Cuisine.cuisine_id = Serves.cuisine_id
+WHERE Cuisine.cuisine_name LIKE %s AND Restaurant.name like %s
+"""
+SEARCH_BY_RES_AND_PRICE="""
+SELECT Restaurant.restaurant_id, Restaurant.name, Restaurant.city, Restaurant.price_range
+FROM Restaurant
+JOIN Serves ON Serves.restaurant_id = Restaurant.restaurant_id
+JOIN Cuisine ON Cuisine.cuisine_id = Serves.cuisine_id
+WHERE Restaurant.name like %s AND Restaurant.price_range = %s
 """
 
 
@@ -108,7 +176,7 @@ ORDER BY c.cuisine_name
 """
 
 SQL_REVIEWS = """
-SELECT rv.review_id, u.username, rv.rating, rv.review_date, rv.title, rv.body
+SELECT rv.user_id, rv.review_id, u.username, rv.rating, rv.review_date, rv.title, rv.body
 FROM Review rv JOIN `User` u ON u.user_id = rv.user_id
 WHERE rv.restaurant_id = %s
 ORDER BY rv.review_date DESC, rv.review_id DESC
@@ -120,6 +188,51 @@ Values (%s,%s)
 
 
 """
+INSERT_REVIEW="""
+INSERT INTO Review (user_id, restaurant_id, rating, review_date, title, body)
+VALUES (%s, %s, %s, %s, %s, %s);
+
+"""
+USER_FAV_RES="""SELECT r.restaurant_id, r.name, r.city, r.price_range
+FROM Favorites_Restaurant f JOIN Restaurant r ON r.restaurant_id = f.restaurant_id
+WHERE f.user_id = %s ORDER BY r.name;
+"""
+
+INSERT_FAV_RES="""
+INSERT INTO Favorites_Restaurant (user_id, restaurant_id)
+VALUES (%s, %s);
+
+"""
+IS_FAVORITE="""
+SELECT * FROM Favorites_Restaurant
+WHERE user_id = %s AND restaurant_id= %s;
+
+"""
+DELETE_FAV_RES="""
+DELETE FROM Favorites_Restaurant 
+WHERE user_id = %s AND restaurant_id= %s;
+"""
+DELETE_REVIEW="""
+DELETE FROM Review 
+WHERE review_id = %s;
+"""
+
+UPDATE_USERNAME="""
+UPDATE User
+Set username= %s
+Where user_id = %s
+
+"""
+UPDATE_PASS="""
+UPDATE User
+Set password_hash= %s
+Where user_id = %s
+
+"""
+
+
+
+
 
 
 
@@ -128,11 +241,12 @@ Values (%s,%s)
 
 def login():
     if request.method == "POST":
-            username= request.form.get("username").lower()
+            username= request.form.get("username")
             password= request.form.get("password").encode("utf-8")
 
-            check_user=query_one(SQL_USERS,(username,))
+            check_user=query_one(SQL_USERS,(username.lower(),))
             if(check_user and bcrypt.checkpw(password,check_user["password_hash"].encode("utf-8"))):
+                session["user_id"]=check_user["user_id"]
                 return render_template("index.html",restaurants=query(SQL_TOP_RATED))
             else:
                  return render_template("login.html", error = "Incorrect password or Username")
@@ -147,7 +261,7 @@ def index():
 @app.route("/register", methods=["POST","GET"])
 def register():
     if request.method== "POST":
-        username= request.form.get("username").lower()
+        username= request.form.get("username")
         password= request.form.get("password")
         user_Taken=query_one(SQL_USERS,(username,))
         if user_Taken:
@@ -166,27 +280,184 @@ def register():
 
 
 @app.route("/restaurants", methods=["GET"])
-def restaurants():
+def restaurants(cost = None, cuisine = None, restaurant= None):
+    cuisines=query(SEL_CUISINE)
+    print(request.args.get("res_name"))
+    print(request.args.get("cost"))
+    print(request.args.get("cuisine"))
     if request.method== "GET":
-        if(request.args.get("res_name")!= None):
-            restaurants= query(SEARCH_RES,params=(request.args.get("res_name")+"%"))
-            return render_template("restaurants.html", restaurants=restaurants)
-        if(request.args.get("cuisine")):
-            restaurants = query(SEARCH_CUIS, params=(request.args.get("cuisine"),))
-            return render_template("restaurants.html", restaurants = restaurants)
+        if(request.args.get("res_name")!= None and request.args.get("res_name") != ''):
+    
+                if(request.args.get("cuisine") != None and request.args.get("cuisine") != ''):
+                    if(request.args.get("cost")!= None and request.args.get("cost") != ''):
+                            restaurants = query(SEARCH_BY_ALL, params=(request.args.get("cuisine"),request.args.get("res_name")+"%",request.args.get("cost")))
+                            return render_template("restaurants.html", restaurants = restaurants,cuisines=cuisines)
+                    else:
+                        restaurants = query(SEARCH_BY_RES_AND_CUIS, params=(request.args.get("cuisine"),request.args.get("res_name")+"%",))
+                        return render_template("restaurants.html", restaurants = restaurants,cuisines=cuisines)
+                         
+                elif (request.args.get("cost")!= None and request.args.get("cost") != ''):
+                    restaurants = query(SEARCH_BY_RES_AND_PRICE, params=(request.args.get("res_name")+"%",request.args.get("cost")))
+                    return render_template("restaurants.html", restaurants = restaurants,cuisines=cuisines)
+                else:
+                    restaurants= query(SEARCH_RES,params=(request.args.get("res_name")+"%"))
+                    return render_template("restaurants.html", restaurants=restaurants,cuisines=cuisines)
+        elif(request.args.get("cuisine") != None and request.args.get("cuisine") != ''):
+                if(request.args.get("cost")!= None and request.args.get("cost") != ''):
+                    restaurants = query(SEARCH_BY_CUIS_AND_PRICE, params=(request.args.get("cuisine"),request.args.get("cost")))
+                    return render_template("restaurants.html", restaurants = restaurants,cuisines=cuisines)
+
+                     
+                else:
+                    restaurants = query(SEARCH_CUIS, params=(request.args.get("cuisine"),))
+                    
+                    return render_template("restaurants.html", restaurants = restaurants,cuisines=cuisines)
+        elif (request.args.get("cost")!= None and request.args.get("cost") != ''):
+            restaurants = query(SEARCH_PRICE, params=(request.args.get("cost"),))
+            return render_template("restaurants.html", restaurants = restaurants,cuisines=cuisines)
         else:
-            return render_template("restaurants.html", restaurants=query(SQL_ALL_RESTAURANTS))  
-    return render_template("restaurants.html", restaurants=query(SQL_ALL_RESTAURANTS))
+            restaurants= query(SQL_ALL_RESTAURANTS)
+            return render_template("restaurants.html", restaurants=restaurants,cuisines=cuisines)
+        
+    
+     
+            
+        
+
+
+            
+        
+
+        
+
+     
 
 
 @app.route("/restaurants/<int:restaurant_id>")
 def restaurant_detail(restaurant_id):
     restaurant = query_one(SQL_RESTAURANT, (restaurant_id,))
+    user=session.get('user_id')
+    
+    if user == None:
+            return redirect("login.html")
+
     if restaurant is None:
         abort(404)
+    favorite=query_one(sql=IS_FAVORITE,params=(user,restaurant_id))
+    isFavorite=False
+    if(favorite != None):
+        isFavorite= True
     return render_template(
         "detail.html",
         restaurant=restaurant,
         cuisines=query(SQL_CUISINES, (restaurant_id,)),
         reviews=query(SQL_REVIEWS, (restaurant_id,)),
+        fav= not isFavorite,
+        user=user,
     )
+@app.route("/restaurants/<int:restaurant_id>/review",methods=["POST"])
+def add_review(restaurant_id):
+    user=session.get('user_id')
+    
+    if user == None:
+        return redirect("login.html")
+    if request.method == "POST":
+        review_date=datetime.date.today()
+        title=request.form.get("title")
+        body=request.form.get("body")
+        rating=request.form.get("rating")
+        query_insert(sql=INSERT_REVIEW,params=(user,restaurant_id,rating,review_date,title,body))
+        return redirect(f"/restaurants/{restaurant_id}")
+
+@app.route("/restaurants/<int:restaurant_id>/favorite",methods=["POST"])
+def add_favorite(restaurant_id):
+    user=session.get('user_id')
+    
+    if user == None:
+        return redirect("login.html")
+    if request.method == "POST":
+       
+        query_insert(sql=INSERT_FAV_RES,params=(user,restaurant_id))
+        return redirect(f"/restaurants/{restaurant_id}")
+
+
+
+@app.route("/restaurants/<int:restaurant_id>/notfavorite",methods=["POST"])
+def unfavorite(restaurant_id):
+    user=session.get('user_id')
+    
+    
+    if user == None:
+        return redirect("login.html")
+    if request.method == "POST":
+       
+        query_del(sql=DELETE_FAV_RES,params=(user,restaurant_id))
+        return redirect(f"/restaurants/{restaurant_id}")
+@app.route("/restaurants/<int:restaurant_id>/deletereview",methods=["POST"])
+def del_review(restaurant_id):
+    user=session.get('user_id')
+    
+    if user == None:
+        return redirect("login.html")
+    if request.method == "POST":
+        review_id= request.form.get("review_id")
+        print(review_id)
+
+       
+        query_del(sql=DELETE_REVIEW,params=(review_id))
+        return redirect(f"/restaurants/{restaurant_id}")
+    
+@app.route("/profile",methods=["GET","POST"])
+def profile():
+    user=session.get('user_id')
+        
+    if user == None:
+            return redirect("login.html")
+    user_info=query_one(sql=SQL_USERS_BY_ID,params=(user))
+    user_favorite_restraunts=query(sql=USER_FAV_RES,params=(user))
+    
+    
+    return render_template("profile.html", user_info=user_info,restaurants=user_favorite_restraunts)
+@app.route("/profile/update_username",methods=["GET","POST"])
+def update_username():
+    user=session.get('user_id')
+        
+    if user == None:
+            return redirect("login.html")
+    user_info=query_one(sql=SQL_USERS_BY_ID,params=(user))
+    user_favorite_restraunts=query(sql=USER_FAV_RES,params=(user))
+    
+    if request.method== "POST":
+        new_name= request.form.get("username")
+        user_Taken=query_one(SQL_USERS,(new_name,))
+        if user_Taken:
+            return render_template("profile.html", user_info=user_info,restaurants=user_favorite_restraunts,error="Username Taken try again")
+        print(new_name)
+        query_update(sql=UPDATE_USERNAME,params=(new_name,user))
+        return redirect("/profile")
+    
+
+    
+    
+@app.route("/profile/update_password",methods=["GET","POST"])
+def update_password():
+    user=session.get('user_id')
+        
+    if user == None:
+            return redirect("login.html")
+    user_info=query_one(sql=SQL_USERS_BY_ID,params=(user))
+    user_favorite_restraunts=query(sql=USER_FAV_RES,params=(user))
+    
+    if request.method== "POST":
+        new_pass= request.form.get("password")
+        hash= bcrypt.hashpw(new_pass.encode("utf-8"),bcrypt.gensalt())
+            
+        
+         
+       
+        query_update(sql=UPDATE_PASS,params=(hash,user))
+        return redirect("/profile")
+    
+
+
+

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Welcome {{ user_info.username }}{% endblock %}
+{% block content %}
+
+<h2>Welcome {{ user_info.username }}</h2>
+
+<h2>Favorite Restaurants </h2>
+<table border="1" cellpadding="4">
+  <tr><th>Name</th><th>City</th><th>Price</th></tr>
+  {% for r in restaurants %}
+  <tr>
+    <td><a href="{{ url_for('restaurant_detail', restaurant_id=r.restaurant_id) }}">{{ r.name }}</a></td>
+    <td>{{ r.city }}</td>
+    <td>{{ r.price_range }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<br></br>
+{%if error%}
+    <h2 class ="card-body text-danger p-1 mb-3">{{error}}</h2>
+{%endif%}
+<div class="col-md-5 justify-content- left align-items-left min-vh-100">
+        <div class="row-md-5">
+            <form action="/profile/update_username"method="POST">
+                <div class="mb-3">
+                    <label class="form-label">New Username</label>
+                    <input type="text" name="username"
+                            class="form-control" maxlength="25" required>
+                </div>
+
+
+                <button type="submit" class="btn btn-success w-50">
+                    Change Username
+                </button>
+            </form>
+        </div>
+        <div class="row-md-5">
+            <form action="/profile/update_password"method="POST">
+                <div class="mb-3">
+                    <label class="form-label">New password</label>
+                    <input type="password" name="password"
+                            class="form-control" maxlength="25" required>
+                </div>
+
+
+                <button type="submit" class="btn btn-success w-50">
+                    Change Password
+                </button>
+            </form>
+        </div>
+</div>
+
+
+
+{% endblock %}
