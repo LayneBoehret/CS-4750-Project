@@ -1,7 +1,7 @@
 Critical
-- [ ] Use 10+ tables. Only 6 used now; 6 untouched.
+- [ ] Use 10+ tables. Only 10; 2 untouched.
 - [ ] DB-level security: GRANT/REVOKE. None written.
-- [ ] Fix redirect("login.html"). Breaks navigation.
+- [x] Fix redirect("login.html"). Breaks navigation.
 - [x] Add logout route. Button 404s.
 - [ ] Use advanced SQL in app. Triggers/procs not called.
 - [ ] Test add/update/delete on live GCP.
