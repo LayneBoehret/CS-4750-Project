@@ -72,6 +72,18 @@ def query_del(sql,params=()):
     finally:
         conn.close()
 
+def query_update(sql,params=()):
+    conn = get_conn()
+    try:
+        with conn.cursor() as cur:
+            cur.execute(sql, params)
+            conn.commit()
+    except Exception as e:
+        conn.rollback()
+
+    finally:
+        conn.close()
+
 
 
 # --- SQL (from db/queries.sql, @vars replaced by %s) ---------------------
@@ -88,7 +100,11 @@ LIMIT 10
 """
 SQL_USERS ="""
 SELECT * From User
-Where username = %s
+Where LOWER(username) = %s
+"""
+SQL_USERS_BY_ID ="""
+SELECT * From User
+Where user_id = %s
 """
 
 SEARCH_RES= """
@@ -139,6 +155,11 @@ INSERT INTO Review (user_id, restaurant_id, rating, review_date, title, body)
 VALUES (%s, %s, %s, %s, %s, %s);
 
 """
+USER_FAV_RES="""SELECT r.restaurant_id, r.name, r.city, r.price_range
+FROM Favorites_Restaurant f JOIN Restaurant r ON r.restaurant_id = f.restaurant_id
+WHERE f.user_id = %s ORDER BY r.name;
+"""
+
 INSERT_FAV_RES="""
 INSERT INTO Favorites_Restaurant (user_id, restaurant_id)
 VALUES (%s, %s);
@@ -158,6 +179,19 @@ DELETE FROM Review
 WHERE review_id = %s;
 """
 
+UPDATE_USERNAME="""
+UPDATE User
+Set username= %s
+Where user_id = %s
+
+"""
+UPDATE_PASS="""
+UPDATE User
+Set password_hash= %s
+Where user_id = %s
+
+"""
+
 
 
 
@@ -168,10 +202,10 @@ WHERE review_id = %s;
 @app.route("/", methods=["POST","GET"])
 def login():
     if request.method == "POST":
-            username= request.form.get("username").lower()
+            username= request.form.get("username")
             password= request.form.get("password").encode("utf-8")
 
-            check_user=query_one(SQL_USERS,(username,))
+            check_user=query_one(SQL_USERS,(username.lower(),))
             if(check_user and bcrypt.checkpw(password,check_user["password_hash"].encode("utf-8"))):
                 session["user_id"]=check_user["user_id"]
                 return render_template("index.html",restaurants=query(SQL_TOP_RATED))
@@ -188,7 +222,7 @@ def index():
 @app.route("/register", methods=["POST","GET"])
 def register():
     if request.method== "POST":
-        username= request.form.get("username").lower()
+        username= request.form.get("username")
         password= request.form.get("password")
         user_Taken=query_one(SQL_USERS,(username,))
         if user_Taken:
@@ -296,3 +330,58 @@ def del_review(restaurant_id):
        
         query_del(sql=DELETE_REVIEW,params=(review_id))
         return redirect(f"/restaurants/{restaurant_id}")
+    
+@app.route("/profile",methods=["GET","POST"])
+def profile():
+    user=session.get('user_id')
+        
+    if user == None:
+            return redirect("login.html")
+    user_info=query_one(sql=SQL_USERS_BY_ID,params=(user))
+    user_favorite_restraunts=query(sql=USER_FAV_RES,params=(user))
+    
+    
+    return render_template("profile.html", user_info=user_info,restaurants=user_favorite_restraunts)
+@app.route("/profile/update_username",methods=["GET","POST"])
+def update_username():
+    user=session.get('user_id')
+        
+    if user == None:
+            return redirect("login.html")
+    user_info=query_one(sql=SQL_USERS_BY_ID,params=(user))
+    user_favorite_restraunts=query(sql=USER_FAV_RES,params=(user))
+    
+    if request.method== "POST":
+        new_name= request.form.get("username")
+        user_Taken=query_one(SQL_USERS,(new_name,))
+        if user_Taken:
+            return render_template("profile.html", user_info=user_info,restaurants=user_favorite_restraunts,error="Username Taken try again")
+        print(new_name)
+        query_update(sql=UPDATE_USERNAME,params=(new_name,user))
+        return redirect("/profile")
+    
+
+    
+    
+@app.route("/profile/update_password",methods=["GET","POST"])
+def update_password():
+    user=session.get('user_id')
+        
+    if user == None:
+            return redirect("login.html")
+    user_info=query_one(sql=SQL_USERS_BY_ID,params=(user))
+    user_favorite_restraunts=query(sql=USER_FAV_RES,params=(user))
+    
+    if request.method== "POST":
+        new_pass= request.form.get("password")
+        hash= bcrypt.hashpw(new_pass.encode("utf-8"),bcrypt.gensalt())
+            
+        
+         
+       
+        query_update(sql=UPDATE_PASS,params=(hash,user))
+        return redirect("/profile")
+    
+
+
+
