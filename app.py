@@ -166,7 +166,7 @@ def register():
 
 
 @app.route("/restaurants", methods=["GET"])
-def restaurants(cost = "$", cuisine = None):
+def restaurants():
     if request.method== "GET":
         if(request.args.get("res_name")!= None):
             restaurants= query(SEARCH_RES,params=(request.args.get("res_name")+"%"))
@@ -175,11 +175,7 @@ def restaurants(cost = "$", cuisine = None):
             restaurants = query(SEARCH_CUIS, params=(request.args.get("cuisine"),))
             return render_template("restaurants.html", restaurants = restaurants)
         else:
-            return render_template("restaurants.html", restaurants=query(SQL_ALL_RESTAURANTS))
-
-        
-
-        
+            return render_template("restaurants.html", restaurants=query(SQL_ALL_RESTAURANTS))  
     return render_template("restaurants.html", restaurants=query(SQL_ALL_RESTAURANTS))
 
 
