@@ -9,10 +9,10 @@ Critical
 Report (PDF)
 - [ ] Names + computing IDs
 - [ ] ER diagram (not in repo)
-- [ ] Schema statements (likely done)
-- [ ] Where DB hosted (likely done)
-- [ ] Where app hosted + URL (likely done)
-- [ ] Deploy/run steps (likely done)
+- [ ] Schema statements
+- [ ] Where DB hosted 
+- [ ] Where app hosted + URL
+- [ ] Deploy/run steps
 - [ ] Advanced SQL discussion
 - [ ] DB security discussion + GRANT SQL
 - [ ] Fix redirect("login.html"). Breaks navigation.
@@ -22,10 +22,10 @@ Report (PDF)
 
 Names + computing IDs
 - [ ] ER diagram (not in repo)
-- [ ] Schema statements (likely done)
-- [ ] Where DB hosted (likely done)
-- [ ] Where app hosted + URL (likely done)
-- [ ] Deploy/run steps (likely done)
+- [ ] Schema statements
+- [ ] Where DB hosted
+- [ ] Where app hosted + URL
+- [ ] Deploy/run steps
 - [ ] Advanced SQL discussion
 - [ ] DB security discussion + GRANT SQL
 - [ ] App security discussion + code snippets
@@ -33,24 +33,18 @@ Names + computing IDs
 - [ ] GitHub link, repo access for graders
 
 App features
-- [ ] Retrieve (likely done)
-- [ ] Add (likely done)
+- [x] Retrieve (likely done)
+- [x] Add (likely done)
 date (likely done)
-- [ ] Delete (likely done)
-- [ ] Search/filter (likely done)
-- [ ] Multiple users (likely done)
-- [ ] Returning users (likely done)
-- [ ] App-level security (likely done)
-- [ ] Dynamic behavior (likely done)
+- [x] Delete (likely done)
+- [x] Search/filter (likely done)
+- [ ] Multiple users (check this)
+- [x] Returning users (likely done)
+- [x] App-level security (likely done)
+- [x] Dynamic behavior (likely done)
 - [ ] All proposed features
 
-Extra credit
-- [ ] DB on GCP (likely done)
-- [ ] App on GCP (likely done)
-
 Submission
-- [ ] Gradescope upload
-- [ ] Link partners
+- [ ] Submit to Gradescope
 - [ ] Peer evaluation form (each person)
-- [ ] Demo sign-up
-- [ ] Rehearse demo (15 min)
+- [x] Demo sign-up
