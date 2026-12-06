@@ -311,6 +311,11 @@ def login():
 def index():
     return render_template("index.html", restaurants=query(SQL_TOP_RATED))
 
+@app.route("/logout", methods=["POST"])
+def logout():
+    session.clear()
+    return redirect("/")
+
 @app.route("/register", methods=["POST","GET"])
 def register():
     if request.method== "POST":
