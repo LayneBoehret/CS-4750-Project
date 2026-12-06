@@ -306,7 +306,13 @@ def login():
     return render_template("login.html")
 
 
-   
+@app.route("/logout")
+def logout():
+    # No database access: just forget who is logged in and go back to login.
+    session.clear()
+    return redirect("/")
+
+
 @app.route("/home")
 def index():
     return render_template("index.html", restaurants=query(SQL_TOP_RATED))
@@ -392,7 +398,7 @@ def restaurant_detail(restaurant_id):
     user=session.get('user_id')
     
     if user == None:
-            return redirect("login.html")
+            return redirect("/")
 
     if restaurant is None:
         abort(404)
@@ -444,7 +450,7 @@ def add_review(restaurant_id):
     user=session.get('user_id')
     
     if user == None:
-        return redirect("login.html")
+        return redirect("/")
     if request.method == "POST":
         review_date=datetime.date.today()
         title=request.form.get("title")
@@ -458,7 +464,7 @@ def add_favorite(restaurant_id):
     user=session.get('user_id')
     
     if user == None:
-        return redirect("login.html")
+        return redirect("/")
     if request.method == "POST":
        
         query_insert(sql=INSERT_FAV_RES,params=(user,restaurant_id))
@@ -472,7 +478,7 @@ def unfavorite(restaurant_id):
     
     
     if user == None:
-        return redirect("login.html")
+        return redirect("/")
     if request.method == "POST":
        
         query_del(sql=DELETE_FAV_RES,params=(user,restaurant_id))
@@ -482,7 +488,7 @@ def del_review(restaurant_id):
     user=session.get('user_id')
     
     if user == None:
-        return redirect("login.html")
+        return redirect("/")
     if request.method == "POST":
         review_id= request.form.get("review_id")
         print(review_id)
@@ -496,7 +502,7 @@ def profile():
     user=session.get('user_id')
         
     if user == None:
-            return redirect("login.html")
+            return redirect("/")
     user_info=query_one(sql=SQL_USERS_BY_ID,params=(user))
     user_favorite_restraunts=query(sql=USER_FAV_RES,params=(user))
     
@@ -507,7 +513,7 @@ def update_username():
     user=session.get('user_id')
         
     if user == None:
-            return redirect("login.html")
+            return redirect("/")
     user_info=query_one(sql=SQL_USERS_BY_ID,params=(user))
     user_favorite_restraunts=query(sql=USER_FAV_RES,params=(user))
     
@@ -528,7 +534,7 @@ def update_password():
     user=session.get('user_id')
         
     if user == None:
-            return redirect("login.html")
+            return redirect("/")
     user_info=query_one(sql=SQL_USERS_BY_ID,params=(user))
     user_favorite_restraunts=query(sql=USER_FAV_RES,params=(user))
     
@@ -548,7 +554,7 @@ def add_favorite_meal(restaurant_id):
     user=session.get('user_id')
     meal_name = request.form.get("meal_name")
     if user == None:
-        return redirect("login.html")
+        return redirect("/")
     if request.method == "POST":
        
         query_insert(sql=INSERT_FAV_MEAL,params=(user,restaurant_id,meal_name))
@@ -560,7 +566,7 @@ def del_favorite_meal(restaurant_id):
     user=session.get('user_id')
     meal_name = request.form.get("meal_name")
     if user == None:
-        return redirect("login.html")
+        return redirect("/")
     if request.method == "POST":
        
         query_del(sql=DELETE_FAV_MEAL,params=(user,restaurant_id,meal_name))
