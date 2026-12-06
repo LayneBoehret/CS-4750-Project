@@ -27,15 +27,9 @@
 
       <div class="header-actions">
         {% if logged_in %}
-          {#
-            TODO(app.py): there is no logout route yet. Add one (no SQL needed), e.g.
-                @app.route("/logout")
-                def logout():
-                    session.clear()
-                    return redirect("/")
-            Until then this link 404s.
-          #}
-          <a href="/logout" class="btn btn-secondary btn-sm">Log out</a>
+          <form method="POST" action="{{ url_for('logout') }}" style="display:inline">
+            <button type="submit" class="btn btn-secondary btn-sm" style="cursor:pointer">Log out</button>
+          </form>
         {% else %}
           <a href="{{ url_for('login') }}" class="btn btn-quiet btn-sm">Log in</a>
           <a href="{{ url_for('register') }}" class="btn btn-sm">Sign up</a>
