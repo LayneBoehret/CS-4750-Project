@@ -639,6 +639,6 @@ def add_photo_review(restaurant_id, review_id):
     mine = query_one(sql=IS_MY_REVIEW, params=(review_id, user))
     if not mine:
         return redirect(f"/restaurants/{restaurant_id}")
-    query_insert(sql=INSERT_REVIEW_PHOTO, params=(review_id, user))
+    query_insert(sql=INSERT_REVIEW_PHOTO, params=(review_id, photo_url))
 
     return redirect(f"/restaurants/{restaurant_id}")
