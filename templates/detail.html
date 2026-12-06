@@ -42,6 +42,28 @@
   TODO(sql + app.py) adds_restaurant — pass  added_by=
     one row with username, add_date (join adds_restaurant -> User), or None.
     Imported restaurants have no row, so None is normal.
+
+  TODO(sql + app.py) Restaurant_Photo — pass  photos=
+    rows of photo_id, user_id, username, photo_url, caption, upload_date for
+    this restaurant (join Restaurant_Photo -> User), newest first.
+    Routes to add:
+      POST /restaurants/<id>/photos          fields: photo_url, caption (optional)
+           insert with the session user_id and today's date
+      POST /restaurants/<id>/photos/delete   field: photo_id
+           only delete if the photo's user_id is the session user (check it in
+           the WHERE, not just in the template)
+    Validate photo_url starts with "http://" or "https://" before inserting.
+
+  TODO(sql + app.py) Review_Photo — pass  review_photos=
+    rows of review_id, review_photo_url for this restaurant's reviews
+    (join Review_Photo -> Review, filter on Review.restaurant_id).
+    The template groups them under the right review itself.
+    Route to add:
+      POST /restaurants/<id>/reviews/<review_id>/photo   field: photo_url
+           only allow it if that review belongs to the session user.
+
+  Seed photo URLs point at cdn.example.com (not real images); they show an
+  "Image unavailable" tile. Add a real image URL through the form to demo it.
 #}
 {% set days = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] %}
 
@@ -84,6 +106,60 @@
 
 <div class="detail-grid">
   <div>
+    {% if photos is defined %}
+    {% set rid = restaurant.restaurant_id %}
+    <section style="margin-bottom:48px">
+      <div class="section-head">
+        <h2>Photos</h2>
+        <span class="muted small">{{ photos|length }} total</span>
+      </div>
+
+      {% if photos %}
+      <div class="photo-grid">
+        {% for ph in photos %}
+        <figure class="photo">
+          <a href="{{ ph.photo_url }}" target="_blank" rel="noopener noreferrer">
+            <img src="{{ ph.photo_url }}" alt="{{ ph.caption or 'Photo of ' ~ restaurant.name }}"
+                 loading="lazy" referrerpolicy="no-referrer"
+                 onerror="this.closest('.photo').classList.add('broken')">
+            <span class="photo-fallback">Image unavailable</span>
+          </a>
+          <figcaption>
+            {% if ph.caption %}<span>{{ ph.caption }}</span>{% endif %}
+            <span class="muted">{{ ph.username }} &middot; {{ ph.upload_date }}</span>
+            {% if user == ph.user_id %}
+            <form action="/restaurants/{{ rid }}/photos/delete" method="POST"
+                  onsubmit="return confirm('Delete this photo?');">
+              <input type="hidden" name="photo_id" value="{{ ph.photo_id }}">
+              <button type="submit" class="link-danger">Delete</button>
+            </form>
+            {% endif %}
+          </figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty">No photos yet.</div>
+      {% endif %}
+
+      <details class="add-photo">
+        <summary>Add a photo</summary>
+        <form action="/restaurants/{{ rid }}/photos" method="POST" class="add-photo-form">
+          <div class="field">
+            <label for="photo_url">Image URL</label>
+            <input class="input" type="url" id="photo_url" name="photo_url" maxlength="2048"
+                   pattern="https?://.+" placeholder="https://…" required>
+          </div>
+          <div class="field">
+            <label for="caption">Caption <span class="muted">(optional)</span></label>
+            <input class="input" type="text" id="caption" name="caption" maxlength="500">
+          </div>
+          <button type="submit" class="btn btn-sm">Add photo</button>
+        </form>
+      </details>
+    </section>
+    {% endif %}
+
     <section>
       <div class="section-head">
         <h2>Reviews</h2>
@@ -114,6 +190,36 @@
             {% endif %}
           </div>
           {% if rv.body %}<p class="body">{{ rv.body }}</p>{% endif %}
+
+          {% if review_photos is defined %}
+          {% set rv_photos = review_photos | selectattr('review_id', 'equalto', rv.review_id) | list %}
+          {% if rv_photos %}
+          <div class="photo-grid photo-grid-sm">
+            {% for ph in rv_photos %}
+            <figure class="photo">
+              <a href="{{ ph.review_photo_url }}" target="_blank" rel="noopener noreferrer">
+                <img src="{{ ph.review_photo_url }}" alt="Photo from {{ rv.username }}'s review"
+                     loading="lazy" referrerpolicy="no-referrer"
+                     onerror="this.closest('.photo').classList.add('broken')">
+                <span class="photo-fallback">Image unavailable</span>
+              </a>
+            </figure>
+            {% endfor %}
+          </div>
+          {% endif %}
+          {% if user == rv.user_id %}
+          <details class="add-photo">
+            <summary>Add a photo to your review</summary>
+            <form action="/restaurants/{{ restaurant.restaurant_id }}/reviews/{{ rv.review_id }}/photo"
+                  method="POST" class="add-photo-form add-photo-inline">
+              <label for="rv-photo-{{ rv.review_id }}" class="visually-hidden">Image URL</label>
+              <input class="input" type="url" id="rv-photo-{{ rv.review_id }}" name="photo_url"
+                     maxlength="512" pattern="https?://.+" placeholder="https://…" required>
+              <button type="submit" class="btn btn-secondary btn-sm">Add</button>
+            </form>
+          </details>
+          {% endif %}
+          {% endif %}
         </article>
         {% endfor %}
       </div>

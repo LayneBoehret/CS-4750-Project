@@ -219,6 +219,23 @@ WHERE rv.restaurant_id = %s
 ORDER BY rv.review_date DESC, rv.review_id DESC
 """
 
+SQL_PHOTOS = """
+SELECT rp.photo_id, rp.photo_url, rp.caption, rp.upload_date, u.username, u.user_id
+FROM Restaurant_Photo rp JOIN `User` u ON u.user_id = rp.user_id
+WHERE rp.restaurant_id = %s
+ORDER BY rp.upload_date DESC
+"""
+REVIEW_PHOTOS = """
+SELECT rp.review_id, rp.review_photo_url
+FROM Review_Photo rp JOIN Review r ON rp.review_id = r.review_id
+where r.restaurant_id = %s
+"""
+
+INSERT_PHOTOS = """
+INSERT INTO Restaurant_Photo (user_id, restaurant_id, photo_url, caption, upload_date)
+VALUES (%s, %s, %s, %s, %s)
+"""
+
 ADDED_BY= """
 SELECT u.username, ar.add_date
 FROM adds_restaurant ar JOIN `User` u ON u.user_id = ar.user_id
@@ -246,9 +263,20 @@ INSERT INTO Favorites_Restaurant (user_id, restaurant_id)
 VALUES (%s, %s);
 
 """
+
+INSERT_REVIEW_PHOTO="""
+INSERT INTO Review_Photo (review_id, review_photo_url)
+VALUES(%s, %s);
+"""
+
 IS_FAVORITE="""
 SELECT * FROM Favorites_Restaurant
 WHERE user_id = %s AND restaurant_id= %s;
+"""
+
+IS_MY_REVIEW="""
+SELECT * FROM Review
+WHERE review_id = %s AND user_id = %s
 
 """
 MY_MEALS="""
@@ -261,6 +289,12 @@ DELETE_FAV_RES="""
 DELETE FROM Favorites_Restaurant 
 WHERE user_id = %s AND restaurant_id= %s;
 """
+
+DELETE_PHOTO="""
+DELETE FROM Restaurant_Photo
+WHERE photo_id = %s AND user_id = %s
+"""
+
 DELETE_REVIEW="""
 DELETE FROM Review 
 WHERE review_id = %s;
@@ -411,8 +445,10 @@ def restaurant_detail(restaurant_id):
         reviews=query(SQL_REVIEWS, (restaurant_id,)),
         hours=query(SQL_HOURS,(restaurant_id,)),
         meals=query(SQL_MEALS, (restaurant_id,)),
-        ADDED_BY=query(ADDED_BY, (restaurant_id,)),
+        added_by=query_one(ADDED_BY, (restaurant_id,)),
         my_meals=query(MY_MEALS,(user, restaurant_id)),
+        photos=query(SQL_PHOTOS, (restaurant_id,)),
+        review_photos=query(REVIEW_PHOTOS, (restaurant_id,)),
         fav= not isFavorite,
         user=user,
     )
@@ -570,3 +606,39 @@ def del_favorite_meal(restaurant_id):
         query_del(sql=DELETE_FAV_MEAL,params=(user,restaurant_id,meal_name))
 
         return redirect(f"/restaurants/{restaurant_id}")
+
+@app.route("/restaurants/<int:restaurant_id>/photos", methods = ["POST"])
+def add_photo(restaurant_id):
+    user=session.get('user_id')
+    photo_url = request.form.get('photo_url')
+    caption = request.form.get('caption')
+    caption = caption or None
+    if not photo_url or not user or not photo_url.startswith(('http://', 'https://')):
+        return redirect("/")
+    query_insert(sql=INSERT_PHOTOS,params=(user,restaurant_id,photo_url,caption,datetime.date.today()))
+    return redirect(f"/restaurants/{restaurant_id}")
+
+
+@app.route("/restaurants/<int:restaurant_id>/photos/delete", methods = ["POST"])
+def delete_photo(restaurant_id):
+    user=session.get('user_id')
+    photo_id = request.form.get("photo_id")
+    if not user or not photo_id:
+        return redirect("/")
+
+    query_del(sql=DELETE_PHOTO, params=(photo_id, user))
+    return redirect(f"/restaurants/{restaurant_id}")
+
+
+@app.route("/restaurants/<int:restaurant_id>/reviews/<int:review_id>/photo", methods = ["POST"])
+def add_photo_review(restaurant_id, review_id):
+    user=session.get('user_id')
+    photo_url = request.form.get("photo_url")
+    if not user or not photo_url or not photo_url.startswith(('http://', 'https://')):
+        return redirect("/")
+    mine = query_one(sql=IS_MY_REVIEW, params=(review_id, user))
+    if not mine:
+        return redirect(f"/restaurants/{restaurant_id}")
+    query_insert(sql=INSERT_REVIEW_PHOTO, params=(review_id, user))
+
+    return redirect(f"/restaurants/{restaurant_id}")

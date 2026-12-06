@@ -417,6 +417,33 @@ main { padding: 40px 0 80px; }
 .form-card { max-width: 720px; }
 .form-actions { display: flex; gap: 10px; margin-top: 8px; }
 
+
+/* Photos (detail page) */
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.photo-grid-sm { grid-template-columns: repeat(auto-fill, 96px); gap: 8px; margin-top: 12px; }
+.photo { margin: 0; }
+.photo a {
+  position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden;
+  border-radius: var(--radius-sm); background: var(--paper); border: 1px solid var(--line);
+}
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .2s; }
+.photo a:hover img { transform: scale(1.03); }
+.photo-fallback {
+  display: none; position: absolute; inset: 0; place-items: center;
+  font-size: 0.78rem; color: var(--muted); text-align: center; padding: 8px;
+}
+.photo.broken img { display: none; }
+.photo.broken .photo-fallback { display: grid; }
+.photo figcaption { display: flex; flex-direction: column; gap: 1px; margin-top: 6px; font-size: 0.8rem; }
+.link-danger { all: unset; cursor: pointer; color: var(--danger); font-size: 0.78rem; }
+.link-danger:hover { text-decoration: underline; }
+.add-photo { margin-top: 14px; }
+.add-photo summary { cursor: pointer; color: var(--accent); font-size: 0.88rem; font-weight: 500; width: max-content; }
+.add-photo summary:hover { color: var(--accent-hover); }
+.add-photo-form { margin-top: 12px; max-width: 460px; }
+.add-photo-inline { display: flex; gap: 8px; }
+.add-photo-inline .input { height: 34px; font-size: 0.9rem; }
+
 /* ---------- Profile ---------- */
 
 .profile-head { display: flex; align-items: center; gap: 18px; margin-bottom: 8px; }
