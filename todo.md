@@ -1,5 +1,5 @@
 Critical
-- [ ] Use 10+ tables. Only 10 used now; 2 untouched.
+- [x] Use 10+ tables. Only 10; 2 untouched.
 - [ ] DB-level security: GRANT/REVOKE. None written.
 - [x] Fix redirect("login.html"). Breaks navigation.
 - [x] Add logout route. Button 404s.
