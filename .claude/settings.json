@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "bash hooks/block-drop.sh" },
+          { "type": "command", "command": "bash hooks/protect-sql.sh" }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "bash hooks/protect-sql.sh" }
+        ]
+      }
+    ]
+  }
+}
