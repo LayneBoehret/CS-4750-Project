@@ -1,88 +1,108 @@
 {% extends "base.html" %}
+{% from "_macros.html" import stars, price, messages %}
+{% block title %}Restaurants · Cville Eats{% endblock %}
 
-{% block title %}All Restaurants - Cville Eats{% endblock %}
 {% block content %}
- <form class="d-flex flex-grow-1" style="max-width: 520px;" role="search"
-            action="{{ url_for('restaurants') }}" method="GET">
-        <input class="form-control border-0 bg-light px-3 py-2" style="border-radius: 10px 0 0 10px;" type="search"
-               name="res_name" placeholder="Search restaurants..." aria-label="Search" value="{{ request.args.get('res_name') or '' }}">
-          {% if request.args.get('cuisine') %}
-              <input type="hidden" name="cuisine" value="{{ request.args.get('cuisine') or '' }}">
-          {% endif %}
+{#
+  Expects (from app.py `restaurants`):
+    restaurants – rows with restaurant_id, name, city, price_range
+    cuisines    – rows with cuisine_name (SEL_CUISINE)
+  Reads these query-string params (same names the route already uses):
+    res_name, cuisine, cost  — empty string means "any"
+  OPTIONAL(sql): if your search queries also return avg_rating (and
+    review_count), a Rating column appears automatically. Could be a LEFT JOIN
+    on Review + GROUP BY, or a view you write.
+  OPTIONAL(sql): SEL_CUISINE has no ORDER BY, so the dropdown order is
+    whatever MySQL returns — add ORDER BY cuisine_name.
+#}
+{% set q_name = request.args.get('res_name', '') %}
+{% set q_cuisine = request.args.get('cuisine', '') %}
+{% set q_cost = request.args.get('cost', '') %}
+{% set filtered = q_name or q_cuisine or q_cost %}
+{% set show_rating = restaurants and restaurants[0].avg_rating is defined %}
 
-          {% if request.args.get('cost') %}
-              <input type="hidden" name="cost" value="{{ request.args.get('cost') or '' }}">
-          {% endif %}
-        <button type="submit" class="btn btn-dark px-4" style="border-radius: 0 10px 10px 0;">
-          Search
-        </button>
-      </form>
+{{ messages() }}
 
+<div class="page-head">
+  <h1>Restaurants</h1>
+  <p class="muted">Search by name, or narrow it down by cuisine and price.</p>
+</div>
 
-      <div class="dropdown">
-          <button class="btn btn-sm text-dark px-0 dropdown-toggle"
-                  type="button" data-bs-toggle="dropdown">
-              {{ request.args.get('cuisine') or 'Food Type' }}
-          </button>
+<form class="filters" action="{{ url_for('restaurants') }}" method="GET" role="search" id="filters">
+  <div class="field">
+    <label for="res_name">Name</label>
+    <input class="input" type="search" id="res_name" name="res_name"
+           placeholder="Starts with…" value="{{ q_name }}">
+  </div>
 
-          <ul class="dropdown-menu">
-              {% for c in cuisines %}
-              <li>
-                  <a class="dropdown-item"
-                    href="/restaurants?cuisine={{ c.cuisine_name }}&res_name={{ request.args.get('res_name') or '' }}&cost={{ request.args.get('cost') or '' }}">
-                      {{ c.cuisine_name }}
-                  </a>
-              </li>
-              {% endfor %}
-          </ul>
-      </div>
+  <div class="field">
+    <label for="cuisine">Cuisine</label>
+    <select class="select" id="cuisine" name="cuisine" data-autosubmit>
+      <option value="">Any cuisine</option>
+      {% for c in cuisines %}
+      <option value="{{ c.cuisine_name }}" {{ 'selected' if c.cuisine_name == q_cuisine }}>{{ c.cuisine_name }}</option>
+      {% endfor %}
+    </select>
+  </div>
 
-      <div class="dropdown">
-          <button class="btn btn-sm text-dark px-0 dropdown-toggle"
-                  type="button" data-bs-toggle="dropdown">
-              {{ request.args.get('cost') or 'Cost' }}
-          </button>
+  <div class="field">
+    <label for="cost">Price</label>
+    <select class="select" id="cost" name="cost" data-autosubmit>
+      <option value="">Any price</option>
+      {% for p in range(1, 5) %}
+      <option value="{{ p }}" {{ 'selected' if q_cost == p|string }}>{{ '$' * p }}</option>
+      {% endfor %}
+    </select>
+  </div>
 
-          <ul class="dropdown-menu">
-              {% for price in range(1, 5) %}
-              <li>
-                  <a class="dropdown-item"
-                    href="/restaurants?cost={{ price }}&res_name={{ request.args.get('res_name') or '' }}&cuisine={{ request.args.get('cuisine') or '' }}">
-                      {{ '$' * price }}
-                  </a>
-              </li>
-              {% endfor %}
-          </ul>
-      </div>
-    </div>
-  </nav>
+  <button type="submit" class="btn">Search</button>
+</form>
 
-<div class="container-fluid px-5 py-4">
-  {% if request.args.get('res_name') %}
-    <h2 class="mb-1">Results for "{{ request.args.get('res_name') }}"</h2>
-  {% elif request.args.get('cuisine') %}
-    <h2 class="mb-1">Results for "{{ request.args.get('cuisine') }}"</h2>
-  {% else %}
-    <h2 class="mb-1">All Restaurants</h2>
+<div class="filter-summary">
+  <span>{{ restaurants|length }} result{{ 's' if restaurants|length != 1 }}</span>
+  {% if filtered %}
+    <a href="{{ url_for('restaurants') }}">Clear filters</a>
   {% endif %}
-  <p class="text-muted mb-4">{{ restaurants|length }} result{{ "s" if restaurants|length != 1 else "" }}</p>
+</div>
 
-  <table class="table table-hover align-middle">
+{% if restaurants %}
+<div class="table-wrap">
+  <table class="table">
     <thead>
-      <tr><th>Name</th><th>City</th><th>Price</th></tr>
+      <tr>
+        <th>Name</th>
+        <th class="hide-sm">City</th>
+        {% if show_rating %}<th>Rating</th>{% endif %}
+        <th class="num">Price</th>
+      </tr>
     </thead>
     <tbody>
       {% for r in restaurants %}
       <tr>
-        <td><a href="{{ url_for('restaurant_detail', restaurant_id=r.restaurant_id) }}" class="text-decoration-none fw-semibold">{{ r.name }}</a></td>
-        <td>{{ r.city }}</td>
-        <td>{{ r.price_range }}</td>
+        <td class="name"><a href="{{ url_for('restaurant_detail', restaurant_id=r.restaurant_id) }}">{{ r.name }}</a></td>
+        <td class="hide-sm muted">{{ r.city }}</td>
+        {% if show_rating %}
+        <td>{% if r.avg_rating %}{{ stars(r.avg_rating) }} <span class="muted small">{{ r.avg_rating }}</span>{% else %}<span class="muted small">No reviews</span>{% endif %}</td>
+        {% endif %}
+        <td class="num">{{ price(r.price_range) }}</td>
       </tr>
       {% endfor %}
     </tbody>
   </table>
-
-  {% if not restaurants %}<p class="text-muted">No restaurants found.</p>{% endif %}
 </div>
+{% else %}
+<div class="empty">
+  No restaurants match those filters.
+  {% if filtered %}<a href="{{ url_for('restaurants') }}">Clear filters</a>{% endif %}
+</div>
+{% endif %}
+{% endblock %}
 
+{% block scripts %}
+<script>
+  // Changing a dropdown re-runs the search right away; the button still works without JS.
+  document.querySelectorAll('#filters [data-autosubmit]').forEach(function (el) {
+    el.addEventListener('change', function () { el.form.submit(); });
+  });
+</script>
 {% endblock %}

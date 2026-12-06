@@ -1,55 +1,122 @@
 {% extends "base.html" %}
-{% block title %}Welcome {{ user_info.username }}{% endblock %}
+{% from "_macros.html" import stars, price, messages %}
+{% block title %}{{ user_info.username }} · Cville Eats{% endblock %}
+
 {% block content %}
+{#
+  Expects (from app.py `profile`, `update_username`, `update_password`):
+    user_info   – User row (username, user_id; password_hash is also in there
+                  because SQL_USERS_BY_ID is SELECT * — never print it)
+    restaurants – favorites: restaurant_id, name, city, price_range
+    error       – optional, e.g. "Username Taken try again"
 
-<h2>Welcome {{ user_info.username }}</h2>
+  NOTE(app.py): update_username / update_password accept GET but only return
+    on POST, so visiting those URLs directly crashes. Either make them
+    methods=["POST"] only or `return redirect("/profile")` at the end.
+  NOTE(app.py): the username-taken check passes new_name as-is; SQL_USERS
+    compares against LOWER(username), so pass new_name.lower().
+  NOTE(app.py): to show a confirmation after a change, call
+    flash("Username updated", "success") before the redirect — base messages()
+    already renders flashed messages here.
 
-<h2>Favorite Restaurants </h2>
-<table border="1" cellpadding="4">
-  <tr><th>Name</th><th>City</th><th>Price</th></tr>
-  {% for r in restaurants %}
-  <tr>
-    <td><a href="{{ url_for('restaurant_detail', restaurant_id=r.restaurant_id) }}">{{ r.name }}</a></td>
-    <td>{{ r.city }}</td>
-    <td>{{ r.price_range }}</td>
-  </tr>
-  {% endfor %}
-</table>
-<br></br>
-{%if error%}
-    <h2 class ="card-body text-danger p-1 mb-3">{{error}}</h2>
-{%endif%}
-<div class="col-md-5 justify-content- left align-items-left min-vh-100">
-        <div class="row-md-5">
-            <form action="/profile/update_username"method="POST">
-                <div class="mb-3">
-                    <label class="form-label">New Username</label>
-                    <input type="text" name="username"
-                            class="form-control" maxlength="25" required>
-                </div>
-
-
-                <button type="submit" class="btn btn-success w-50">
-                    Change Username
-                </button>
-            </form>
-        </div>
-        <div class="row-md-5">
-            <form action="/profile/update_password"method="POST">
-                <div class="mb-3">
-                    <label class="form-label">New password</label>
-                    <input type="password" name="password"
-                            class="form-control" maxlength="25" required>
-                </div>
-
-
-                <button type="submit" class="btn btn-success w-50">
-                    Change Password
-                </button>
-            </form>
-        </div>
+  OPTIONAL(sql + app.py): pass  my_reviews=[{restaurant_id, name, rating,
+    review_date, title}, ...]  and a "Your reviews" section appears below.
+#}
+<div class="page-head">
+  <div class="profile-head">
+    <div class="avatar" aria-hidden="true">{{ user_info.username[:1] }}</div>
+    <div>
+      <h1 style="margin-bottom:2px">{{ user_info.username }}</h1>
+      <p class="muted">{{ restaurants|length }} saved restaurant{{ 's' if restaurants|length != 1 }}</p>
+    </div>
+  </div>
 </div>
 
+{{ messages(error=error) }}
 
+<section>
+  <div class="section-head">
+    <h2>Saved restaurants</h2>
+    <a class="small" href="{{ url_for('restaurants') }}">Find more</a>
+  </div>
 
+  {% if restaurants %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr><th>Name</th><th class="hide-sm">City</th><th class="num">Price</th></tr>
+      </thead>
+      <tbody>
+        {% for r in restaurants %}
+        <tr>
+          <td class="name"><a href="{{ url_for('restaurant_detail', restaurant_id=r.restaurant_id) }}">{{ r.name }}</a></td>
+          <td class="hide-sm muted">{{ r.city }}</td>
+          <td class="num">{{ price(r.price_range) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty">
+    You haven't saved anything yet. Open a restaurant and hit <strong>Save to favorites</strong>.
+  </div>
+  {% endif %}
+</section>
+
+{% if my_reviews is defined %}
+<section class="section">
+  <div class="section-head"><h2>Your reviews</h2></div>
+  {% if my_reviews %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Restaurant</th><th>Rating</th><th class="hide-sm">Title</th><th class="num">Date</th></tr></thead>
+      <tbody>
+        {% for rv in my_reviews %}
+        <tr>
+          <td class="name"><a href="{{ url_for('restaurant_detail', restaurant_id=rv.restaurant_id) }}">{{ rv.name }}</a></td>
+          <td>{{ stars(rv.rating) }}</td>
+          <td class="hide-sm muted">{{ rv.title or '—' }}</td>
+          <td class="num muted small">{{ rv.review_date }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty">You haven't written any reviews yet.</div>
+  {% endif %}
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="section-head"><h2>Account settings</h2></div>
+  <div class="settings-grid">
+    <div class="card">
+      <h3>Username</h3>
+      <p class="muted">Currently <strong>{{ user_info.username }}</strong>.</p>
+      <form action="{{ url_for('update_username') }}" method="POST">
+        <div class="field">
+          <label for="new-username">New username</label>
+          <input class="input" type="text" id="new-username" name="username"
+                 maxlength="25" autocomplete="username" required>
+        </div>
+        <button type="submit" class="btn btn-secondary">Update username</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Password</h3>
+      <p class="muted">Choose something you don't use elsewhere.</p>
+      <form action="{{ url_for('update_password') }}" method="POST">
+        <div class="field">
+          <label for="new-password">New password</label>
+          <input class="input" type="password" id="new-password" name="password"
+                 autocomplete="new-password" required>
+        </div>
+        <button type="submit" class="btn btn-secondary">Update password</button>
+      </form>
+    </div>
+  </div>
+</section>
 {% endblock %}

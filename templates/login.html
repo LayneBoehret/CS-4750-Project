@@ -1,111 +1,41 @@
+{% extends "base.html" %}
+{% from "_macros.html" import messages %}
+{% block title %}Log in · Cville Eats{% endblock %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login - Cville Eats</title>
+{% block main %}
+<main class="auth">
+  <div class="card auth-card">
+    <h1>Welcome back</h1>
+    <p class="lede">Log in to rate, review, and save your favorite spots.</p>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-</head>
+    {#
+      Expects (from app.py `login`):
+        error  – optional string shown on a failed login
+      NOTE(app.py): on a successful login the route currently does
+        render_template("index.html", ...) — the URL stays at "/" and refreshing
+        re-submits the form. Consider `return redirect("/home")` instead.
+    #}
+    {{ messages(error=error) }}
 
-<body class="bg-light">
+    <form action="{{ url_for('login') }}" method="POST" novalidate>
+      <div class="field">
+        <label for="username">Username</label>
+        <input class="input" type="text" id="username" name="username"
+               maxlength="25" autocomplete="username" autofocus required>
+      </div>
 
-   
-    <nav class="navbar navbar-dark bg-success">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="/">
-                Cville Eats
-            </a>
-        </div>
-    </nav>
-    {% if error %}
+      <div class="field">
+        <label for="password">Password</label>
+        <input class="input" type="password" id="password" name="password"
+               autocomplete="current-password" required>
+      </div>
 
-                
-      <h2 class ="card-body text-danger p-1 mb-3"> {{error}}</h2>
+      <button type="submit" class="btn btn-block">Log in</button>
+    </form>
 
-                        
-                    
-    {% endif %}
-
-    
-    <div class="container">
-        <div class="row justify-content-center align-items-center min-vh-100">
-
-            <div class="col-md-5 col-lg-4">
-
-                <div class="card shadow border-0">
-                    <div class="card-body p-4">
-
-                        <h2 class="text-center text-success mb-2">
-                            Welcome Back!
-                        </h2>
-
-                        <p class="text-center text-muted mb-4">
-                            Log in to your Cville Eats account
-                        </p>
-
-                        <form action="/" method="POST">
-
-                            
-                            <div class="mb-3">
-                                <label for="username" class="form-label">
-                                    Username
-                                </label>
-
-                                <input
-                                    type="text"
-                                    class="form-control"
-                                    id="username"
-                                    name="username"
-                                    placeholder="Enter username"
-                                    maxlength="25"
-                                    required>
-                            </div>
-
-                            
-                            <div class="mb-3">
-                                <label for="password" class="form-label">
-                                    Password
-                                </label>
-
-                                <input
-                                    type="password"
-                                    class="form-control"
-                                    id="password"
-                                    name="password"
-                                    placeholder="Enter password"
-                                    required>
-                            </div>
-
-
-                            
-                            <button type="submit"
-                                    class="btn btn-success w-100">
-                                Log In
-                            </button>
-
-                        </form>
-
-                        <hr>
-
-                        <p class="text-center mb-0">
-                            Don't have an account?
-                            <a href="/register"
-                               class="text-success fw-bold">
-                                Sign Up
-                            </a>
-                        </p>
-
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
+    <p class="switch">
+      New here? <a href="{{ url_for('register') }}">Create an account</a>
+    </p>
+  </div>
+</main>
+{% endblock %}

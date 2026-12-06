@@ -1,21 +1,52 @@
 {% extends "base.html" %}
-{% block title %}Top Rated - Cville Eats{% endblock %}
+{% from "_macros.html" import stars, price, messages %}
+{% block title %}Top rated · Cville Eats{% endblock %}
+
 {% block content %}
+{#
+  Expects (from app.py `index`, and `login` on success):
+    restaurants – rows from SQL_TOP_RATED:
+                  restaurant_id, name, avg_rating, review_count
+  OPTIONAL(sql): add r.city and r.price_range to SQL_TOP_RATED's SELECT
+    (and GROUP BY) and they'll show under each name automatically.
+#}
+{{ messages() }}
 
-<h2>Top Rated Restaurants</h2>
-<table border="1" cellpadding="4">
-  <tr><th>Name</th><th>Avg Rating</th><th>Reviews</th></tr>
-  {% for r in restaurants %}
-  <tr>
-    <td><a href="{{ url_for('restaurant_detail', restaurant_id=r.restaurant_id) }}">{{ r.name }}</a></td>
-    <td>{{ r.avg_rating }}</td>
-    <td>{{ r.review_count }}</td>
-  </tr>
-  {% endfor %}
-</table>
+<div class="page-head">
+  <h1>Top rated in Charlottesville</h1>
+  <p class="muted">The ten highest-rated restaurants with at least three reviews.</p>
+</div>
 
+{% if restaurants %}
+<div class="table-wrap">
+  <ol class="ranked">
+    {% for r in restaurants %}
+    <li>
+      <span class="rank">{{ loop.index }}</span>
+      <div>
+        <div class="title">
+          <a href="{{ url_for('restaurant_detail', restaurant_id=r.restaurant_id) }}">{{ r.name }}</a>
+        </div>
+        {% if r.city is defined or r.price_range is defined %}
+        <div class="sub">
+          {% if r.city is defined %}{{ r.city }}{% endif %}
+          {% if r.price_range is defined %} &middot; {{ price(r.price_range) }}{% endif %}
+        </div>
+        {% endif %}
+      </div>
+      <div class="score">
+        <div>{{ stars(r.avg_rating) }} <strong>{{ r.avg_rating }}</strong></div>
+        <div class="sub">{{ r.review_count }} review{{ 's' if r.review_count != 1 }}</div>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</div>
+{% else %}
+<div class="empty">No restaurants have enough reviews yet.</div>
+{% endif %}
 
-{% if not restaurants %}<p>No restaurants found.</p>{% endif %}
+<p class="muted small" style="margin-top:20px">
+  Looking for something specific? <a href="{{ url_for('restaurants') }}">Browse all restaurants</a>.
+</p>
 {% endblock %}
-
-

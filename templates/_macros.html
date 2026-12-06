@@ -1,0 +1,31 @@
+{# Small display helpers. Presentation only — no DB access. #}
+
+{# Five stars, filled to the nearest whole star. `value` may be None/Decimal. #}
+{% macro stars(value) -%}
+  {%- set n = (value or 0) | float | round | int -%}
+  <span class="stars" aria-label="{{ value or 'No' }} out of 5 stars">
+    {%- for i in range(1, 6) -%}
+      {%- if i <= n %}★{% else %}<span class="off">★</span>{% endif -%}
+    {%- endfor -%}
+  </span>
+{%- endmacro %}
+
+{# price_range 1–4 rendered as $$·· #}
+{% macro price(level) -%}
+  {%- set n = (level or 0) | int -%}
+  <span class="price" aria-label="Price level {{ n }} of 4">
+    {{- '$' * n -}}<span class="off">{{ '$' * (4 - n) }}</span>
+  </span>
+{%- endmacro %}
+
+{# Renders error / success / info messages passed into render_template,
+   plus anything sent with flask.flash(msg, category). #}
+{% macro messages(error=None, success=None) -%}
+  {% if error %}<div class="alert alert-error" role="alert">{{ error }}</div>{% endif %}
+  {% if success %}<div class="alert alert-success" role="status">{{ success }}</div>{% endif %}
+  {% with flashed = get_flashed_messages(with_categories=true) %}
+    {% for category, msg in flashed %}
+      <div class="alert alert-{{ 'error' if category in ('error', 'danger') else ('success' if category == 'success' else 'info') }}" role="status">{{ msg }}</div>
+    {% endfor %}
+  {% endwith %}
+{%- endmacro %}
