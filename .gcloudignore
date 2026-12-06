@@ -1,0 +1,32 @@
+# Files NOT uploaded by `gcloud app deploy`.
+
+.gcloudignore
+.git/
+.gitignore
+
+# Python / local env
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+
+# Not used by the running web app
+data/
+scripts/
+db/
+hooks/
+README.md
+REPORT.md
+DEPLOY.md
+AI_USAGE.md
+app.yaml.example
+
+# AI tool config
+.claude/
+.gemini/
+.codex/
+AGENTS.md
+CLAUDE.md

@@ -13,19 +13,30 @@ import datetime
 load_dotenv()
 
 app = Flask(__name__)
-app.secret_key = "secret"
+app.secret_key = os.environ.get("SECRET_KEY", "secret")
 
 
 def get_conn():
-    return pymysql.connect(
-        host=os.environ.get("DB_HOST", "127.0.0.1"),
-        port=int(os.environ.get("DB_PORT", 3306)),
-        user=os.environ.get("DB_USER", "root"),
-        password=os.environ.get("DB_PASS", ""),
-        database=os.environ.get("DB_NAME", "cville_eats"),
-        charset="utf8mb4",
-        cursorclass=pymysql.cursors.DictCursor,
-    )
+    instance_connection_name = os.environ.get("INSTANCE_CONNECTION_NAME")
+    if instance_connection_name:
+        return pymysql.connect(
+                user=os.environ.get("DB_USER", "root"),
+                password=os.environ.get("DB_PASS", ""),
+                database=os.environ.get("DB_NAME", "cville_eats"),
+                charset="utf8mb4",
+                cursorclass=pymysql.cursors.DictCursor,
+                unix_socket=f"/cloudsql/{instance_connection_name}"
+        )
+    else:
+        return pymysql.connect(
+            host=os.environ.get("DB_HOST", "127.0.0.1"),
+            port=int(os.environ.get("DB_PORT", 3306)),
+            user=os.environ.get("DB_USER", "root"),
+            password=os.environ.get("DB_PASS", ""),
+            database=os.environ.get("DB_NAME", "cville_eats"),
+            charset="utf8mb4",
+            cursorclass=pymysql.cursors.DictCursor,
+        )
 
 
 def query(sql, params=()):
