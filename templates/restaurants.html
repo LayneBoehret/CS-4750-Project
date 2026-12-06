@@ -23,9 +23,14 @@
 
 {{ messages() }}
 
-<div class="page-head">
-  <h1>Restaurants</h1>
-  <p class="muted">Search by name, or narrow it down by cuisine and price.</p>
+<div class="page-head section-head" style="align-items:flex-end">
+  <div>
+    <h1>Restaurants</h1>
+    <p class="muted">Search by name, or narrow it down by cuisine and price.</p>
+  </div>
+  {% if session.get('user_id') is not none %}
+  <a class="btn btn-secondary" href="/restaurants/new">+ Add a restaurant</a>
+  {% endif %}
 </div>
 
 <form class="filters" action="{{ url_for('restaurants') }}" method="GET" role="search" id="filters">

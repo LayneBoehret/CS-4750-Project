@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import stars, price, messages %}
+{% from "_macros.html" import stars, price, messages, clock %}
 {% block title %}{{ restaurant.name }} · Cville Eats{% endblock %}
 
 {% block content %}
@@ -18,10 +18,30 @@
     redirect("login.html") — that's a relative URL that 404s. Use redirect("/")
     (or redirect(url_for("login"))).
 
-  OPTIONAL(sql + app.py): the schema has Restaurant_Hours and Meal tables.
-    Pass  hours=[{day_of_week, open_time, close_time}, ...]  and/or
-          meals=[{meal_name, description}, ...]
-    into render_template and the "Hours" / "Menu" cards below appear on their own.
+  ---- New tables (each card below stays hidden until you pass its variable) ----
+
+  TODO(sql + app.py) Restaurant_Hours — pass  hours=
+    rows of day_of_week, open_time, close_time for this restaurant,
+    ordered by day_of_week. Empty list shows "Hours not listed".
+
+  TODO(sql + app.py) Meal — pass  meals=
+    rows of meal_name, description for this restaurant. Optionally add a
+    fav_count column (how many users favorited it) and it's shown as "♥ n".
+
+  TODO(sql + app.py) Favorites_Meal — pass  my_meals=
+    rows with meal_name = the dishes THIS user favorited at this restaurant.
+    The forms post to two routes you need to add:
+      POST /restaurants/<id>/meals/favorite    form field: meal_name
+      POST /restaurants/<id>/meals/unfavorite  form field: meal_name
+    Both also send a hidden  next  field (where to go back to); redirect there
+    if it starts with "/", otherwise back to this page.
+    Your triggers do the rest: favoriting a new dish name creates the Meal row
+    (trg_favmeal_before_insert); removing its last favorite deletes it
+    (trg_favmeal_after_delete). Good thing to point out in the demo/report.
+
+  TODO(sql + app.py) adds_restaurant — pass  added_by=
+    one row with username, add_date (join adds_restaurant -> User), or None.
+    Imported restaurants have no row, so None is normal.
 #}
 {% set days = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] %}
 
@@ -41,6 +61,9 @@
       <span class="dot">{{ price(restaurant.price_range) }}</span>
       <span class="dot">{{ restaurant.city }}</span>
     </div>
+    {% if added_by is defined and added_by %}
+    <p class="muted small" style="margin-top:8px">Added by {{ added_by.username }} on {{ added_by.add_date }}</p>
+    {% endif %}
     {% if cuisines %}
     <div class="tags">
       {% for c in cuisines %}<span class="tag">{{ c.cuisine_name }}</span>{% endfor %}
@@ -149,25 +172,63 @@
       </ul>
     </div>
 
-    {% if hours is defined and hours %}
+    {% if hours is defined %}
     <div class="card">
       <h3 style="margin-bottom:8px">Hours</h3>
+      {% if hours %}
       <ul class="stat-list">
         {% for h in hours %}
-        <li><span>{{ days[h.day_of_week] }}</span><span>{{ h.open_time }} – {{ h.close_time }}</span></li>
+        <li><span>{{ days[h.day_of_week] }}</span><span>{{ clock(h.open_time) }} – {{ clock(h.close_time) }}</span></li>
         {% endfor %}
       </ul>
+      {% else %}
+      <p class="muted small">Hours not listed.</p>
+      {% endif %}
     </div>
     {% endif %}
 
-    {% if meals is defined and meals %}
+    {% if meals is defined %}
+    {% set mine = (my_meals | map(attribute='meal_name') | list) if my_meals is defined and my_meals else [] %}
+    {% set rid = restaurant.restaurant_id %}
     <div class="card">
-      <h3 style="margin-bottom:8px">Menu highlights</h3>
-      <ul class="stat-list">
+      <h3 style="margin-bottom:4px">Favorite dishes</h3>
+      <p class="muted small" style="margin-bottom:12px">What people here keep ordering.</p>
+      {% if meals %}
+      <ul class="dish-list">
         {% for m in meals %}
-        <li style="display:block"><strong>{{ m.meal_name }}</strong>{% if m.description %}<br><span class="muted small">{{ m.description }}</span>{% endif %}</li>
+        <li>
+          <div>
+            <strong>{{ m.meal_name }}</strong>
+            {% if m.description %}<br><span class="muted small">{{ m.description }}</span>{% endif %}
+          </div>
+          {# Hardcoded URLs: url_for() would crash until these routes exist. #}
+          {% if m.meal_name in mine %}
+          <form action="/restaurants/{{ rid }}/meals/unfavorite" method="POST">
+            <input type="hidden" name="meal_name" value="{{ m.meal_name }}">
+            <input type="hidden" name="next" value="/restaurants/{{ rid }}">
+            <button type="submit" class="heart on" title="Remove from your dishes">♥{% if m.fav_count is defined %} {{ m.fav_count }}{% endif %}</button>
+          </form>
+          {% else %}
+          <form action="/restaurants/{{ rid }}/meals/favorite" method="POST">
+            <input type="hidden" name="meal_name" value="{{ m.meal_name }}">
+            <input type="hidden" name="next" value="/restaurants/{{ rid }}">
+            <button type="submit" class="heart" title="Add to your dishes">♡{% if m.fav_count is defined %} {{ m.fav_count }}{% endif %}</button>
+          </form>
+          {% endif %}
+        </li>
         {% endfor %}
       </ul>
+      {% else %}
+      <p class="muted small" style="margin-bottom:12px">No favorite dishes yet.</p>
+      {% endif %}
+
+      <form class="dish-add" action="/restaurants/{{ rid }}/meals/favorite" method="POST">
+        <input type="hidden" name="next" value="/restaurants/{{ rid }}">
+        <label for="meal_name" class="visually-hidden">Dish name</label>
+        <input class="input" type="text" id="meal_name" name="meal_name" maxlength="200"
+               placeholder="A dish you love…" required>
+        <button type="submit" class="btn btn-secondary btn-sm">Add</button>
+      </form>
     </div>
     {% endif %}
   </aside>

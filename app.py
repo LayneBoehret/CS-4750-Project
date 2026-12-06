@@ -64,6 +64,20 @@ def query_insert(sql,params=()):
 
     finally:
         conn.close()
+
+def call_add_restaurant(params=()):
+    conn = get_conn()
+    try:
+        with conn.cursor() as cur:
+            cur.callproc("add_restaurant_with_cuisine", params)
+            cur.execute("SELECT @_add_restaurant_with_cuisine_11")
+            row = cur.fetchone()
+            new_id = row["@_add_restaurant_with_cuisine_11"]
+            conn.commit()
+            return new_id
+    finally:
+        conn.close()
+
 def query_del(sql,params=()):
     conn = get_conn()
     try:
@@ -186,11 +200,29 @@ WHERE s.restaurant_id = %s
 ORDER BY c.cuisine_name
 """
 
+SQL_HOURS = """
+SELECT day_of_week, open_time, close_time
+FROM Restaurant_Hours
+WHERE restaurant_id = %s
+ORDER BY day_of_week """
+
+SQL_MEALS = """
+SELECT meal_name, description
+FROM Meal
+WHERE restaurant_id = %s
+"""
+
 SQL_REVIEWS = """
 SELECT rv.user_id, rv.review_id, u.username, rv.rating, rv.review_date, rv.title, rv.body
 FROM Review rv JOIN `User` u ON u.user_id = rv.user_id
 WHERE rv.restaurant_id = %s
 ORDER BY rv.review_date DESC, rv.review_id DESC
+"""
+
+ADDED_BY= """
+SELECT u.username, ar.add_date
+FROM adds_restaurant ar JOIN `User` u ON u.user_id = ar.user_id
+WHERE ar.restaurant_id = %s
 """
 
 INSERT_USER= """
@@ -219,6 +251,12 @@ SELECT * FROM Favorites_Restaurant
 WHERE user_id = %s AND restaurant_id= %s;
 
 """
+MY_MEALS="""
+SELECT meal_name FROM Favorites_Meal
+WHERE user_id = %s AND restaurant_id = %s;
+"""
+
+
 DELETE_FAV_RES="""
 DELETE FROM Favorites_Restaurant 
 WHERE user_id = %s AND restaurant_id= %s;
@@ -241,11 +279,15 @@ Where user_id = %s
 
 """
 
+INSERT_FAV_MEAL="""
+INSERT INTO Favorites_Meal (user_id, restaurant_id, meal_name)
+VALUES (%s, %s, %s)
+"""
 
-
-
-
-
+DELETE_FAV_MEAL="""
+DELETE FROM Favorites_Meal 
+WHERE user_id = %s AND restaurant_id= %s AND meal_name = %s;
+"""
 
 
 @app.route("/", methods=["POST","GET"])
@@ -363,9 +405,40 @@ def restaurant_detail(restaurant_id):
         restaurant=restaurant,
         cuisines=query(SQL_CUISINES, (restaurant_id,)),
         reviews=query(SQL_REVIEWS, (restaurant_id,)),
+        hours=query(SQL_HOURS,(restaurant_id,)),
+        meals=query(SQL_MEALS, (restaurant_id,)),
+        ADDED_BY=query(ADDED_BY, (restaurant_id,)),
+        my_meals=query(MY_MEALS,(user, restaurant_id)),
         fav= not isFavorite,
         user=user,
     )
+
+@app.route("/restaurants/new", methods=["GET", "POST"])
+def add_restaurant():
+    user = session.get('user_id')
+    if user:
+        if request.method == "POST":
+            name=request.form.get("name")
+            street=request.form.get("street")
+            city=request.form.get("city")
+            state=request.form.get("state")
+            zip_code=request.form.get("zip_code")
+            phone=request.form.get("phone")
+            phone = phone or None
+            latitude=request.form.get("latitude")
+            longitude=request.form.get("longitude")
+            price_range=request.form.get("price_range")
+            cuisine=request.form.get("cuisine")
+            params = (name,street,city,state,zip_code, phone, latitude, longitude, price_range, cuisine,user,None)
+            try:
+                new_id = call_add_restaurant(params)
+                return redirect(f"/restaurants/{new_id}")
+            except Exception:
+                return render_template('add_restaurant.html', cuisine=query(SEL_CUISINE),error="Couldn't add that restaurant. It may already exist")
+        return render_template("add_restaurant.html", cuisines = query(SEL_CUISINE))
+    return redirect('/')
+        
+
 @app.route("/restaurants/<int:restaurant_id>/review",methods=["POST"])
 def add_review(restaurant_id):
     user=session.get('user_id')
@@ -470,5 +543,26 @@ def update_password():
         return redirect("/profile")
     
 
+@app.route("/restaurants/<int:restaurant_id>/meals/favorite",methods=["POST"])
+def add_favorite_meal(restaurant_id):
+    user=session.get('user_id')
+    meal_name = request.form.get("meal_name")
+    if user == None:
+        return redirect("login.html")
+    if request.method == "POST":
+       
+        query_insert(sql=INSERT_FAV_MEAL,params=(user,restaurant_id,meal_name))
+        return redirect(f"/restaurants/{restaurant_id}")
 
 
+@app.route("/restaurants/<int:restaurant_id>/meals/unfavorite",methods=["POST"])
+def del_favorite_meal(restaurant_id):
+    user=session.get('user_id')
+    meal_name = request.form.get("meal_name")
+    if user == None:
+        return redirect("login.html")
+    if request.method == "POST":
+       
+        query_del(sql=DELETE_FAV_MEAL,params=(user,restaurant_id,meal_name))
+
+        return redirect(f"/restaurants/{restaurant_id}")

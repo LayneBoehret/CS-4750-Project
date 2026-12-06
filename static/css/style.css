@@ -394,6 +394,29 @@ main { padding: 40px 0 80px; }
 .review .by { font-size: 0.85rem; color: var(--muted); }
 .review .body { margin-top: 10px; color: var(--ink-soft); white-space: pre-line; }
 
+
+/* Favorite dishes (detail page) */
+.dish-list { list-style: none; margin: 0 0 14px; padding: 0; }
+.dish-list li {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 0.92rem;
+}
+.dish-list li:last-child { border-bottom: 0; }
+.heart {
+  font: inherit; font-size: 0.85rem; white-space: nowrap;
+  padding: 3px 10px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-soft);
+}
+.heart:hover { border-color: var(--accent); color: var(--accent); }
+.heart.on { background: var(--accent-tint); border-color: #edd3c9; color: var(--accent-ink); }
+.dish-add { display: flex; gap: 8px; }
+.dish-add .input { height: 34px; font-size: 0.9rem; }
+
+/* Two-column form rows (add restaurant) */
+.form-row { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 0 14px; }
+.form-card { max-width: 720px; }
+.form-actions { display: flex; gap: 10px; margin-top: 8px; }
+
 /* ---------- Profile ---------- */
 
 .profile-head { display: flex; align-items: center; gap: 18px; margin-bottom: 8px; }
@@ -421,6 +444,7 @@ main { padding: 40px 0 80px; }
 @media (max-width: 860px) {
   .detail-grid { grid-template-columns: 1fr; }
   .settings-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
   .filters { grid-template-columns: 1fr 1fr; }
   .filters .field:first-child { grid-column: 1 / -1; }
 }

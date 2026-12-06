@@ -18,6 +18,15 @@
   </span>
 {%- endmacro %}
 
+{# MySQL TIME -> "11:30 AM". PyMySQL returns TIME as a timedelta; strings pass through. #}
+{% macro clock(t) -%}
+  {%- if t.seconds is defined -%}
+    {%- set h = (t.seconds // 3600) % 24 -%}
+    {%- set m = (t.seconds % 3600) // 60 -%}
+    {{- (h % 12) or 12 }}:{{ '%02d' % m }} {{ 'AM' if h < 12 else 'PM' -}}
+  {%- else -%}{{ t }}{%- endif -%}
+{%- endmacro %}
+
 {# Renders error / success / info messages passed into render_template,
    plus anything sent with flask.flash(msg, category). #}
 {% macro messages(error=None, success=None) -%}

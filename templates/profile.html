@@ -21,6 +21,15 @@
 
   OPTIONAL(sql + app.py): pass  my_reviews=[{restaurant_id, name, rating,
     review_date, title}, ...]  and a "Your reviews" section appears below.
+
+  TODO(sql + app.py) Favorites_Meal — pass  fav_meals=
+    rows of restaurant_id, name (restaurant name), meal_name for this user
+    (join Favorites_Meal -> Restaurant). "Remove" posts to
+    /restaurants/<id>/meals/unfavorite with next=/profile (see detail.html).
+
+  TODO(sql + app.py) adds_restaurant — pass  added_restaurants=
+    rows of restaurant_id, name, add_date for restaurants this user added
+    (join adds_restaurant -> Restaurant).
 #}
 <div class="page-head">
   <div class="profile-head">
@@ -63,6 +72,62 @@
   </div>
   {% endif %}
 </section>
+
+{% if fav_meals is defined %}
+<section class="section">
+  <div class="section-head"><h2>Favorite dishes</h2></div>
+  {% if fav_meals %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Dish</th><th>Restaurant</th><th class="num"></th></tr></thead>
+      <tbody>
+        {% for m in fav_meals %}
+        <tr>
+          <td><strong>{{ m.meal_name }}</strong></td>
+          <td class="name"><a href="{{ url_for('restaurant_detail', restaurant_id=m.restaurant_id) }}">{{ m.name }}</a></td>
+          <td class="num">
+            <form action="/restaurants/{{ m.restaurant_id }}/meals/unfavorite" method="POST">
+              <input type="hidden" name="meal_name" value="{{ m.meal_name }}">
+              <input type="hidden" name="next" value="/profile">
+              <button type="submit" class="btn btn-danger-quiet">Remove</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty">No favorite dishes yet. Add one from any restaurant's page.</div>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if added_restaurants is defined %}
+<section class="section">
+  <div class="section-head">
+    <h2>Restaurants you added</h2>
+    <a class="small" href="/restaurants/new">Add another</a>
+  </div>
+  {% if added_restaurants %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Name</th><th class="num">Added</th></tr></thead>
+      <tbody>
+        {% for r in added_restaurants %}
+        <tr>
+          <td class="name"><a href="{{ url_for('restaurant_detail', restaurant_id=r.restaurant_id) }}">{{ r.name }}</a></td>
+          <td class="num muted small">{{ r.add_date }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty">You haven't added any restaurants. <a href="/restaurants/new">Add one</a>.</div>
+  {% endif %}
+</section>
+{% endif %}
 
 {% if my_reviews is defined %}
 <section class="section">

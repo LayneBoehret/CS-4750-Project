@@ -19,8 +19,10 @@
 
       <nav class="site-nav" aria-label="Main">
         <a href="{{ url_for('index') }}" class="{{ 'active' if ep == 'index' }}">Top rated</a>
-        <a href="{{ url_for('restaurants') }}" class="{{ 'active' if ep in ('restaurants', 'restaurant_detail') }}">Restaurants</a>
+        <a href="{{ url_for('restaurants') }}" class="{{ 'active' if ep in ('restaurants', 'restaurant_detail') and request.path != '/restaurants/new' }}">Restaurants</a>
         {% if logged_in %}
+        {# TODO(app.py): link works once the /restaurants/new route exists (see add_restaurant.html). #}
+        <a href="/restaurants/new" class="{{ 'active' if request.path == '/restaurants/new' }}">Add restaurant</a>
         <a href="{{ url_for('profile') }}" class="{{ 'active' if ep and ep.startswith('profile') or ep in ('update_username', 'update_password') }}">Profile</a>
         {% endif %}
       </nav>
